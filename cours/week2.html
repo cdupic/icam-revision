@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 2 — Introduction : culture, safety culture et intercultural competence</title>
+<style>
+  :root{
+    --bg:#f6f5f1; --card:#fff; --ink:#1f2328; --mut:#5b626b; --line:#dcd9d0;
+    --acc:#1f5f8b; --acc-soft:#e7f0f7; --warn:#8a5a00; --warn-soft:#fdf3dc;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#15171a; --card:#1d2024; --ink:#e6e6e3; --mut:#a1a8b0; --line:#34393f;
+      --acc:#7fbbe6; --acc-soft:#1d2d3a; --warn:#e8c06a; --warn-soft:#332a14; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Segoe UI",system-ui,sans-serif}
+  .wrap{display:grid;grid-template-columns:240px minmax(0,820px);gap:36px;max-width:1140px;margin:0 auto;padding:28px 20px 80px}
+  nav{position:sticky;top:20px;align-self:start;font-size:14px;max-height:calc(100vh - 40px);overflow:auto}
+  nav ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+  nav a{display:block;padding:4px 12px;color:var(--mut);text-decoration:none}
+  nav a:hover{color:var(--acc);background:var(--acc-soft)}
+  nav .sub a{padding-left:24px;font-size:13px}
+  header{margin-bottom:28px}
+  h1{font-size:30px;line-height:1.25;margin:0 0 6px}
+  h2{font-size:22px;margin:42px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--acc)}
+  h3{font-size:18px;margin:30px 0 8px;color:var(--acc)}
+  h4{font-size:16px;margin:18px 0 6px}
+  .meta{color:var(--mut);margin:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:14px 0}
+  .key{border-left:5px solid var(--acc);background:var(--acc-soft);border-radius:0 8px 8px 0;padding:12px 18px;margin:16px 0}
+  .note{border-left:5px solid var(--warn);background:var(--warn-soft);border-radius:0 8px 8px 0;padding:12px 18px;margin:16px 0;font-size:15px}
+  .note strong:first-child{color:var(--warn)}
+  .tbl{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--card)}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--acc-soft)}
+  figure{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+  figcaption{font-size:13.5px;color:var(--mut);margin-top:10px}
+  svg{width:100%;height:auto;display:block;font-family:inherit}
+  svg .box{fill:var(--acc-soft);stroke:var(--acc);stroke-width:1.2}
+  svg text{fill:var(--ink);font-size:13px}
+  svg text.b{font-weight:700}
+  svg text.s{font-size:11.5px;fill:var(--mut)}
+  svg .ar{stroke:var(--mut);stroke-width:1.4;fill:none}
+  svg .head{fill:var(--mut)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .grid .card{margin:0}
+  .stages{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .stages div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card);font-size:14px}
+  .stages b{display:block}
+  .timeline{list-style:none;padding:0;margin:0 0 0 8px;border-left:3px solid var(--acc)}
+  .timeline li{position:relative;padding:0 0 14px 20px}
+  .timeline li::before{content:"";position:absolute;left:-8px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--acc)}
+  .timeline b{color:var(--acc)}
+  em.en{color:var(--mut);font-style:italic}
+  .t{color:var(--acc);font-weight:600}
+  @media (max-width:900px){ .wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;max-height:none} .stages{grid-template-columns:1fr} }
+  @media print{ nav{display:none} .wrap{display:block;padding:0} body{background:#fff;font-size:11pt} figure,.card,tr{break-inside:avoid} }
+</style>
+<style>
+  .exam{border-left:5px solid #b3261e;background:rgba(179,38,30,.09);border-radius:0 8px 8px 0;padding:12px 18px;margin:16px 0}
+  .exam strong:first-child{color:#d0463c}
+  details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 14px;margin:8px 0}
+  summary{cursor:pointer;font-weight:600}
+  details p{margin:8px 0 2px}
+  blockquote{margin:8px 0;padding:8px 16px;border-left:3px solid var(--acc);background:var(--card)}
+  .flow{list-style:none;padding:0;counter-reset:s}
+  .flow li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px 8px 46px;margin-bottom:18px;position:relative}
+  .flow li::before{content:counter(s);position:absolute;left:12px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--acc-soft);color:var(--acc);font-weight:700;text-align:center;line-height:24px;font-size:13px}
+  .flow li:not(:last-child)::after{content:"↓";position:absolute;left:19px;bottom:-21px;color:var(--mut)}
+  @media print{ details{break-inside:avoid} }
+</style>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="theme-color" content="#0f6b52">
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js");</script><style>
+.bar{display:flex;gap:6px;flex-basis:100%;width:100%;padding:8px 12px;background:#0f6b52;font:600 14px/1.2 system-ui,"Segoe UI",sans-serif}
+.bar a{color:#fff;text-decoration:none;padding:7px 10px;border-radius:6px;white-space:nowrap}
+.bar a.here{background:rgba(255,255,255,.2)}
+@media print{.bar{display:none}}
+</style><style>
+details.toc{background:none;border:0;padding:0;margin:0}
+details.toc>summary{cursor:pointer;font-weight:600;padding:6px 12px}
+@media (min-width:901px){details.toc>summary{display:none}}
+@media (max-width:900px){.wrap{padding:16px 14px 60px;gap:16px}details.toc{border:1px solid var(--line);border-radius:8px;padding:4px}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="../index.html">‹ Accueil</a><a href="../cours/week2.html" class="here">Cours</a><a href="../fiches/week2.html">Fiche</a><a href="../quiz/index.html?w=w2">Questions</a></div>
+<div class="wrap">
+
+<nav aria-label="Sommaire"><details class="toc"><summary>Sommaire</summary>
+<ol>
+  <li><a href="#fiche">1. Le cours</a></li>
+  <li><a href="#essentiel">2. L'essentiel et l'examen</a></li>
+  <li><a href="#culture">3. What is culture?</a></li>
+  <li><a href="#programme">4. Programme du semestre</a></li>
+  <li><a href="#icao">5. ICAO</a></li>
+  <li><a href="#safety">6. Safety, just, corporate culture</a></li>
+  <li><a href="#competence">7. Intercultural competence</a></li>
+  <li><a href="#modeles">8. Les modèles</a></li>
+  <li class="sub"><a href="#deardorff">Deardorff</a></li>
+  <li class="sub"><a href="#imicc">IMICC</a></li>
+  <li class="sub"><a href="#fantini">Fantini (hors examen)</a></li>
+  <li class="sub"><a href="#byram">Byram</a></li>
+  <li class="sub"><a href="#dmis">Bennett (DMIS)</a></li>
+  <li class="sub"><a href="#aum">Gudykunst (AUM)</a></li>
+  <li><a href="#defis">9. Quatre défis</a></li>
+  <li><a href="#revision">10. Questions de révision</a></li>
+  <li><a href="#references">11. Références</a></li>
+  <li><a href="#notions">12. Notions clés EN → FR</a></li>
+  <li><a href="#remarques">13. Points de vigilance</a></li>
+</ol>
+</details></nav>
+
+<main>
+<header>
+  <p class="meta">ICAM · ZHAW · Week 2 · Résumé de cours</p>
+  <h1>Introduction : culture, safety culture et intercultural competence</h1>
+  <p class="meta">D'après les diapositives de William Agius, <em>Intercultural Communication and Management</em>, datées du 21 septembre 2026.</p>
+  <p class="meta">Les notions clés sont données en anglais : <span class="t" lang="en">elles apparaissent ainsi</span>. Les ajouts qui ne viennent pas des diapos sont marqués « hors diapo ».</p>
+</header>
+
+<section id="fiche">
+<h2>1. Le cours</h2>
+<div class="tbl"><table>
+  <tr><th>Cours</th><td>ICAM — <em>Intercultural Communication and Management</em></td></tr>
+  <tr><th>Enseignant</th><td>William Agius</td></tr>
+  <tr><th>Supports</th><td><em>01 Introduction Arasaratnam</em> (avec les questions) et <em>01b Introduction Arasaratnam</em> (même contenu, avec les réponses), 37 diapos chacun</td></tr>
+  <tr><th>Objectif</th><td>Donner des outils de base pour interagir avec confiance dans un contexte interculturel.</td></tr>
+</table></div>
+<h3>Philosophie et règles</h3>
+<ul>
+  <li>L'<span class="t" lang="en">intercultural competence</span> ne s'apprend pas en étudiant seulement : elle s'acquiert par l'<span class="t" lang="en">experience</span> et la <span class="t" lang="en">reflection</span>.</li>
+  <li>Lire autant que possible les textes recommandés.</li>
+  <li><strong>Règle de participation :</strong> ne parler en classe que de sujets avec lesquels on est à l'aise.</li>
+</ul>
+
+</section>
+
+<section id="essentiel">
+<h2>2. L'essentiel et l'examen</h2>
+<div class="key"><strong>Fil conducteur :</strong> la culture façonne ce que l'on pense, fait et dit. Quand des valeurs ne sont pas partagées, il y a <span class="t" lang="en">cultural miscommunication</span>. L'<span class="t" lang="en">intercultural competence</span> se mesure à l'<span class="t" lang="en">effectiveness</span> et à l'<span class="t" lang="en">appropriateness</span> de la communication, et elle compte particulièrement dans un milieu comme l'aviation (<span class="t" lang="en">safety culture</span>).</div>
+<div class="exam">
+<strong>Signaux pour l'examen</strong>
+<ul>
+  <li><strong>Annoncé explicitement :</strong> le modèle à spirale de Fantini (p. 12 du chapitre) <strong>ne sera pas à l'examen</strong> (« <em>WILL NOT feature in the exam</em> »).</li>
+  <li><strong>Probable (déduction, hors diapo) :</strong> les questions posées dans les diapos (effective / appropriate, DMIS, AUM, quatre défis) ressemblent à des questions d'examen. Elles sont reprises en <a href="#revision">section 10</a>.</li>
+</ul>
+</div>
+</section>
+
+<section id="culture">
+<h2>3. What is culture?</h2>
+<h3>APA Dictionary of Psychology</h3>
+<blockquote lang="en">« the values, beliefs, language, rituals, traditions, and other behaviors that are passed from one generation to another within any social group. »</blockquote>
+<p>Au sens large, tout groupe socialement définissable ayant ses <span class="t" lang="en">values</span>, <span class="t" lang="en">behaviors</span> et <span class="t" lang="en">beliefs</span>. Des groupes culturels peuvent donc reposer sur des identités partagées :</p>
+<ul>
+  <li><span class="t" lang="en">ethnicity</span> ;</li>
+  <li><span class="t" lang="en">gender</span> (femmes, hommes, personnes trans, non conformes dans le genre) ;</li>
+  <li><span class="t" lang="en">sexual orientation</span> (gay, lesbienne, bisexuelle…) ;</li>
+  <li><span class="t" lang="en">socioeconomic class</span> (pauvre, ouvrière, moyenne, aisée).</li>
+</ul>
+<p>Second sens : les <span class="t" lang="en">characteristic attitudes and behaviors</span> d'un groupe particulier au sein de la société (profession, classe sociale, tranche d'âge). Renvois du dictionnaire : <span class="t" lang="en">counterculture</span>, <span class="t" lang="en">subculture</span>, <span class="t" lang="en">youth culture</span>, <span class="t" lang="en">cancel culture</span>.</p>
+
+<h3>Merriam-Webster : quatre définitions</h3>
+<div class="tbl"><table>
+  <tr><th>Définition (anglais)</th><th>En clair</th></tr>
+  <tr><td lang="en">the customary beliefs, social forms, and material traits of a racial, religious or social group</td><td>croyances, formes sociales et traits matériels d'un groupe</td></tr>
+  <tr><td lang="en">the characteristic features of everyday existence (such as diversions or a way of life) shared by people in a place or time</td><td>la vie quotidienne partagée en un lieu ou à une époque</td></tr>
+  <tr><td lang="en">the set of shared values, conventions or social practices associated with a particular field, activity or societal characteristic</td><td>valeurs et pratiques d'un domaine ou d'une activité</td></tr>
+  <tr><td lang="en">the integrated pattern of human knowledge, belief, and behavior that depends on the capacity for learning and transmitting knowledge to succeeding generations</td><td>ensemble de savoirs et comportements transmis entre générations</td></tr>
+</table></div>
+
+<h3>Les idées du cours</h3>
+<ul>
+  <li>La culture est un <span class="t" lang="en">collective phenomenon</span>, défini par l'accord de ceux qui y participent.</li>
+  <li>Elle est liée à l'<span class="t" lang="en">identity</span> : on choisit les groupes dont on est membre, selon les valeurs auxquelles on s'identifie et la perception de sa place dans la société.</li>
+  <li>Une personne peut appartenir à <strong>plusieurs cultures</strong> ; en passant d'un cadre à l'autre, elle ajuste et repriorise son <span class="t" lang="en">value system</span>.</li>
+</ul>
+
+<h3>Ce que la culture influence</h3>
+<p>Ce que l'on pense, comment on se comporte et comment on parle :</p>
+<div class="grid">
+  <div class="card"><h4>Parole</h4><span class="t" lang="en">topics</span> abordés et manière d'en parler ; <span class="t" lang="en">terms of address</span> et noms ; <span class="t" lang="en">greetings</span> ; <span class="t" lang="en">formulaic phrases</span> ; <span class="t" lang="en">idioms</span> et expressions idiomatiques.</div>
+  <div class="card"><h4>Limites</h4><span class="t" lang="en">taboos</span> et frontières de l'acceptable : <span class="t" lang="en">swearing</span>, <span class="t" lang="en">sarcasm</span>, <span class="t" lang="en">irony</span>.</div>
+  <div class="card"><h4>Non-verbal</h4><span class="t" lang="en">mannerisms</span> ; <span class="t" lang="en">hand gestures</span> ; <span class="t" lang="en">body language</span> ; et même les vêtements.</div>
+</div>
+
+<h3>Cultural miscommunication</h3>
+<blockquote lang="en">« A cultural miscommunication occurs, when values are not shared by interlocutors, are unknown by at least one interlocutor, or are marked differently. »</blockquote>
+<p>Trois causes à retenir : des valeurs <strong>non partagées</strong>, <strong>inconnues</strong> d'au moins un <span class="t" lang="en">interlocutor</span>, ou <strong><span class="t" lang="en">marked differently</span></strong> (signalées autrement). D'où l'idée que l'<span class="t" lang="en">intercultural competence</span> exige du <span class="t" lang="en">knowledge</span>.</p>
+<p>Les diapos 8 et 9 illustrent ce point par des portraits de personnes portant des couvre-chefs différents (casquette, chapeau, calotte brodée, turban). Lecture probable (hors diapo) : un même type d'objet peut signaler des choses différentes selon la culture.</p>
+</section>
+
+<section id="programme">
+<h2>4. Programme du semestre</h2>
+<p>Les diapos ne donnent que les noms ; la colonne de droite est un repère ajouté (hors diapo).</p>
+<div class="tbl"><table>
+  <tr><th>Sujet annoncé</th><th>Repère (hors diapo)</th></tr>
+  <tr><td><span class="t" lang="en">Hofstede's dimensions model</span></td><td>Comparaison des cultures selon six dimensions</td></tr>
+  <tr><td><span class="t" lang="en">Hall's high/low contexts model</span></td><td>Part du contexte dans la construction du sens</td></tr>
+  <tr><td><span class="t" lang="en">Grice's cooperative principle</span></td><td>Les attentes de coopération dans une conversation</td></tr>
+  <tr><td><span class="t" lang="en">Goffman's concept of face</span></td><td>L'image de soi que l'on cherche à préserver dans l'interaction</td></tr>
+  <tr><td><span class="t" lang="en">Brown and Levinson's politeness theory</span></td><td>La politesse comme gestion de la « face »</td></tr>
+  <tr><td><span class="t" lang="en">ICAO</span> (International Civil Aviation Organization)</td><td>Organisation de l'aviation civile internationale</td></tr>
+</table></div>
+
+<h3>Hall &amp; Hofstede en aperçu</h3>
+<h4>Hofstede : six <span class="t" lang="en">cultural dimensions</span></h4>
+<div class="tbl"><table>
+  <tr><th>Dimension</th><th>Question posée (hors diapo)</th></tr>
+  <tr><td><span class="t" lang="en">power distance</span></td><td>Accepte-t-on que le pouvoir soit réparti inégalement ?</td></tr>
+  <tr><td><span class="t" lang="en">uncertainty avoidance</span></td><td>À quel point l'incertitude dérange-t-elle ?</td></tr>
+  <tr><td><span class="t" lang="en">indulgence and restraint</span></td><td>Les désirs sont-ils librement satisfaits ou régulés ?</td></tr>
+  <tr><td><span class="t" lang="en">masculinity and femininity</span></td><td>Priorité à la compétition et à la réussite, ou à la qualité de vie et au soin des autres ?</td></tr>
+  <tr><td><span class="t" lang="en">long- and short-term orientation</span></td><td>Vise-t-on l'avenir ou le présent et la tradition ?</td></tr>
+  <tr><td><span class="t" lang="en">individualism and collectivism</span></td><td>Le « je » ou le « nous » d'abord ?</td></tr>
+</table></div>
+<h4>Hall : <span class="t" lang="en">high context culture</span> / <span class="t" lang="en">low context culture</span></h4>
+<p>La diapo met en relation <span class="t" lang="en">meaning</span> et <span class="t" lang="en">information</span> pour ces deux types de culture. Explication (hors diapo) :</p>
+<div class="grid">
+  <div class="card"><h4><span class="t" lang="en">High context</span></h4>Une grande part du sens vient du contexte (relations, situation, non-dit) ; peu est dit explicitement.</div>
+  <div class="card"><h4><span class="t" lang="en">Low context</span></h4>Le sens est surtout porté par l'information explicite, les mots eux-mêmes.</div>
+</div>
+</section>
+
+<section id="icao">
+<h2>5. ICAO — making an ICAO SARP</h2>
+<p>La diapo 13 montre comment l'<span class="t" lang="en">ICAO</span> élabore une <span class="t" lang="en">SARP</span> (<em>Standard and Recommended Practice</em>, développement du sigle hors diapo). Trois niveaux interviennent : les <span class="t" lang="en">States</span> (avec le <span class="t" lang="en">Council</span>), l'<span class="t" lang="en">ANC</span> (<em>Air Navigation Commission</em>, développement hors diapo) et les <span class="t" lang="en">Panels</span>.</p>
+<ol class="flow">
+  <li>Le <strong>Council</strong> définit un <span class="t" lang="en">Work Programme</span>.</li>
+  <li>L'<strong>ANC</strong> émet des <span class="t" lang="en">Job Cards</span> à destination des panels.</li>
+  <li>Les <strong>Panels</strong> remettent un <em>Panel Report &amp; SARP Proposal</em>, examiné par l'ANC.</li>
+  <li><strong>Première <span class="t" lang="en">State Letter</span></strong> : la proposition de SARP est envoyée aux États.</li>
+  <li>Les États répondent : A/C, A/NC, D/C ou D/NC (accord ou désaccord, avec ou sans commentaires — développement hors diapo).</li>
+  <li>L'ANC traite les réponses (étapes notées CGs, PDP, ANC) et recommande la SARP au Council.</li>
+  <li><strong><span class="t" lang="en">SARP Adoption</span></strong> par le Council.</li>
+  <li><strong>Seconde State Letter</strong>, puis réponses des États et déclaration des différences (<em>EFOD</em>, <em>Electronic Filing of Differences</em>, développement hors diapo).</li>
+</ol>
+<h3>Règles et délais</h3>
+<ul>
+  <li>Le Council adopte la proposition avec un soutien de <strong>2/3</strong>.</li>
+  <li>Dans les <strong>2 semaines</strong> suivant l'adoption, une édition provisoire est envoyée aux États.</li>
+  <li>Les États ont <strong>3 mois</strong> pour signaler leur désapprobation.</li>
+  <li><span class="t" lang="en">Effective Date</span> : environ <strong>4 mois</strong> après l'adoption. L'amendement devient effectif si une majorité d'États n'a pas désapprouvé.</li>
+  <li><span class="t" lang="en">Applicability Date</span> : <strong>4 mois</strong> après l'Effective Date.</li>
+  <li><strong>1 mois</strong> avant l'Applicability Date, les États doivent notifier leurs <span class="t" lang="en">differences</span> au Secrétariat.</li>
+  <li>Les différences sont publiées dans des suppléments aux <span class="t" lang="en">Annexes</span>.</li>
+</ul>
+</section>
+
+<section id="safety">
+<h2>6. Safety culture, just culture et corporate culture</h2>
+<figure>
+<svg viewBox="0 0 760 340" role="img" aria-label="Safety culture at the centre, linked to human factors, corporate culture, regulations, just culture and communication">
+  <path class="ar" d="M380,170 L380,45 M380,170 L590,125 M380,170 L520,290 M380,170 L240,290 M380,170 L170,125"/>
+  <ellipse class="box" style="fill:var(--card)" cx="380" cy="170" rx="100" ry="40"/><text class="b" x="380" y="175" text-anchor="middle">Safety Culture</text>
+  <ellipse class="box" style="fill:var(--card)" cx="380" cy="40" rx="90" ry="32"/><text x="380" y="45" text-anchor="middle">Human Factors</text>
+  <ellipse class="box" style="fill:var(--card)" cx="600" cy="122" rx="100" ry="32"/><text x="600" y="127" text-anchor="middle">Corporate Culture</text>
+  <ellipse class="box" style="fill:var(--card)" cx="530" cy="295" rx="90" ry="32"/><text x="530" y="300" text-anchor="middle">Regulations</text>
+  <ellipse class="box" style="fill:var(--card)" cx="230" cy="295" rx="90" ry="32"/><text x="230" y="300" text-anchor="middle">Just Culture</text>
+  <ellipse class="box" style="fill:var(--card)" cx="160" cy="122" rx="100" ry="32"/><text x="160" y="127" text-anchor="middle">Communication</text>
+</svg>
+<figcaption>D'après la diapo 14 : la safety culture au centre de cinq éléments.</figcaption>
+</figure>
+
+<h3>Safety</h3>
+<blockquote lang="en">« the state in which risks associated with aviation activities, related to, or in direct support of the operation of aircraft, are reduced and controlled to an acceptable level. » — ICAO (2016), Annex 19</blockquote>
+<p>La <span class="t" lang="en">safety</span> n'est pas l'absence de risque : les risques sont <strong>réduits et maîtrisés à un niveau acceptable</strong>.</p>
+
+<h3>Safety culture (ou safety awareness)</h3>
+<p>En aviation : les mesures mises en place par l'ICAO, et intégrées aux processus et procédures des organisations aéronautiques, sont <strong>respectées et strictement suivies</strong>. Organisations citées : <span class="t" lang="en">Operators</span>, <span class="t" lang="en">ANSPs</span>, <span class="t" lang="en">CAAs</span>, <span class="t" lang="en">MROs</span> (hors diapo : prestataires de services de navigation aérienne, autorités de l'aviation civile, organismes de maintenance).</p>
+
+<h3>Just culture</h3>
+<p>Sous-partie de la safety culture, « conçue dans la science de la sécurité » pour :</p>
+<ul>
+  <li>faciliter le signalement ouvert (<span class="t" lang="en">open reporting</span>) dans les <span class="t" lang="en">safety management systems</span> ;</li>
+  <li>contrer les effets négatifs de la <span class="t" lang="en">blame culture</span> et des <span class="t" lang="en">legal proceedings</span> (Woodlock).</li>
+</ul>
+</section>
+
+<section id="competence">
+<h2>7. Intercultural competence</h2>
+<p>C'est une sous-catégorie importante de la <span class="t" lang="en">communicative competence</span>. Dans la <span class="t" lang="en">corporate culture</span>, elle est très liée à la <span class="t" lang="en">professional socialisation</span>.</p>
+<div class="grid">
+  <div class="card"><h4><span class="t" lang="en">Soft skills</span> requises</h4>
+    <ul>
+      <li>meilleure <span class="t" lang="en">awareness</span> des situations et des symptômes physiques signalant un problème potentiel ;</li>
+      <li>capacité à être tolérant et ouvert à des perspectives inhabituelles ;</li>
+      <li><span class="t" lang="en">self reflection</span> et ajustement souple à des situations différentes et imprévues.</li>
+    </ul>
+  </div>
+  <div class="card"><h4><span class="t" lang="en">Mental or psychological skills</span></h4>
+    <ul>
+      <li><span class="t" lang="en">fortitude</span> : force intérieure face à des situations ambiguës, potentiellement menaçantes (pour la <span class="t" lang="en">face</span>) ;</li>
+      <li><span class="t" lang="en">resilience</span> : se remettre d'expériences difficiles (perte, traumatisme, échec), en tirer de la force et apprendre à y faire face ;</li>
+      <li>un <span class="t" lang="en">intercultural mind set</span> qui évolue avec le temps : <span class="t" lang="en">lifelong learning</span>.</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Ce que le cours retient du chapitre (Arasaratnam-Smith, 2017)</h3>
+<ul>
+  <li>Les modèles d'intercultural competence renseignent sur le processus qui rend compétent. Ils décrivent des méthodes d'<span class="t" lang="en">analytical thinking</span> et de <span class="t" lang="en">critical review</span> de l'expérience passée, conçues par des linguistes, anthropologues, sociologues et psychologues sociaux.</li>
+  <li>La compétence ne s'apprend pas : on se l'approprie par l'expérience. Bien comprendre sa <strong>propre culture</strong> et les attentes qui l'accompagnent aide.</li>
+  <li>Deux composantes fiables pour la mesurer : <span class="t" lang="en">effectiveness</span> et <span class="t" lang="en">appropriateness</span>.</li>
+</ul>
+<div class="exam">
+<strong>Réponses de l'enseignant (diapos 22 et 23)</strong>
+<p><strong>Effective :</strong> <span lang="en">« Intercultural communication is effective when it is achieved with the least potential for misunderstanding. »</span></p>
+<p><strong>Appropriate :</strong> <span lang="en">« Intercultural communication is appropriate when it is achieved without causing offence. »</span></p>
+</div>
+<div class="note"><strong>À savoir :</strong> la p. 9 du chapitre formule autrement : <span class="t" lang="en">effectiveness</span> = <span lang="en">« the ability to achieve one's goals in a particular exchange »</span> ; <span class="t" lang="en">appropriateness</span> = le faire d'une manière acceptable pour l'autre personne. La formule de l'enseignant sur le malentendu rejoint plutôt la définition de Gudykunst (p. 14).</div>
+</section>
+
+<section id="modeles">
+<h2>8. Les modèles</h2>
+<p>Le cours reprend les figures du chapitre. Les schémas sont simplifiés ; les détails (origine, évaluation, références) sont dans le <a href="../Week%201/resume_week1.html#modeles">résumé de la week 1</a>.</p>
+
+<h3 id="deardorff">8.1 <span class="t" lang="en">Process Model of Intercultural Competence</span> — Deardorff (p. 10)</h3>
+<p>Le cours le construit en quatre étapes :</p>
+<div class="tbl"><table>
+  <tr><th>Étape</th><th>Contenu</th></tr>
+  <tr><td>I. <span class="t" lang="en">Requisite attitudes</span></td><td><span class="t" lang="en">respect</span>, <span class="t" lang="en">openness</span>, <span class="t" lang="en">curiosity &amp; discovery</span></td></tr>
+  <tr><td>II. <span class="t" lang="en">Knowledge &amp; comprehension</span> (+ <span class="t" lang="en">skills</span>)</td><td><span class="t" lang="en">cultural self-awareness</span>, <span class="t" lang="en">deep cultural knowledge</span>, <span class="t" lang="en">sociolinguistic awareness</span> ; écouter, observer, évaluer, analyser, interpréter, relier</td></tr>
+  <tr><td>III. <span class="t" lang="en">Internal outcome</span></td><td><span class="t" lang="en">informed frame of reference shift</span> : adaptability, flexibility, ethnorelative view, empathy</td></tr>
+  <tr><td>IV. <span class="t" lang="en">External outcome</span></td><td><span class="t" lang="en">effective &amp; appropriate communication</span> et comportement en situation interculturelle</td></tr>
+</table></div>
+<figure>
+<svg viewBox="0 0 760 400" role="img" aria-label="Cycle: requisite attitudes, knowledge and skills, internal outcome, external outcome">
+  <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker></defs>
+  <rect class="box" x="10" y="20" width="270" height="140" rx="8"/>
+  <text class="b" x="24" y="44">Requisite attitudes</text>
+  <text x="24" y="70">• Respect (valuing other cultures)</text>
+  <text x="24" y="92">• Openness (withholding judgment)</text>
+  <text x="24" y="114">• Curiosity &amp; discovery</text>
+  <text x="36" y="134">(tolerating ambiguity)</text>
+  <rect class="box" x="480" y="20" width="270" height="160" rx="8"/>
+  <text class="b" x="494" y="44">Knowledge &amp; comprehension</text>
+  <text x="494" y="66">• Cultural self-awareness</text>
+  <text x="494" y="86">• Deep cultural knowledge</text>
+  <text x="494" y="106">• Sociolinguistic awareness</text>
+  <text class="b" x="494" y="130">Skills</text>
+  <text x="494" y="150">• To listen, observe &amp; evaluate</text>
+  <text x="494" y="170">• To analyze, interpret &amp; relate</text>
+  <rect class="box" x="480" y="250" width="270" height="130" rx="8"/>
+  <text class="b" x="494" y="276">Internal outcome</text>
+  <text x="494" y="302">Informed frame of reference shift:</text>
+  <text x="494" y="322">adaptability, flexibility, empathy,</text>
+  <text x="494" y="342">ethnorelative view</text>
+  <rect class="box" x="10" y="250" width="270" height="130" rx="8"/>
+  <text class="b" x="24" y="276">External outcome</text>
+  <text x="24" y="302">Effective &amp; appropriate</text>
+  <text x="24" y="322">communication &amp; behavior in an</text>
+  <text x="24" y="342">intercultural situation</text>
+  <path class="ar" d="M285,70 L475,70" marker-end="url(#m)"/>
+  <path class="ar" d="M615,185 L615,245" marker-end="url(#m)"/>
+  <path class="ar" d="M475,315 L285,315" marker-end="url(#m)"/>
+  <path class="ar" d="M100,245 L100,165" marker-end="url(#m)"/>
+  <path class="ar" d="M210,162 L210,245" marker-end="url(#m)"/>
+  <path class="ar" d="M478,150 L250,246" marker-end="url(#m)"/>
+  <text class="s" x="345" y="62">Individual</text>
+  <text class="s" x="320" y="150">Process orientation</text>
+  <text class="s" x="355" y="335">Interaction</text>
+</svg>
+<figcaption>D'après la fig. 1.1. Le cycle va des attitudes aux résultats puis recommence ; des raccourcis mènent directement des attitudes, ou des savoirs et aptitudes, au résultat externe.</figcaption>
+</figure>
+
+<h3 id="imicc">8.2 <span class="t" lang="en">Integrated Model of Intercultural Communication Competence</span> — IMICC (p. 11)</h3>
+<p>Modèle <span class="t" lang="en">causal</span> : <span class="t" lang="en">empathy</span>, <span class="t" lang="en">experience/training</span>, <span class="t" lang="en">global attitude</span>, <span class="t" lang="en">motivation</span> et <span class="t" lang="en">interaction involvement</span> mènent à l'ICC (<em>intercultural communication competence</em>).</p>
+<figure>
+<svg viewBox="0 0 760 330" role="img" aria-label="IMICC causal model: empathy, experience/training, global attitude, motivation, interaction involvement, ICC">
+  <rect class="box" x="30" y="130" width="140" height="40" rx="6"/><text x="100" y="155" text-anchor="middle">Empathy</text>
+  <rect class="box" x="10" y="230" width="180" height="40" rx="6"/><text x="100" y="255" text-anchor="middle">Experience / training</text>
+  <rect class="box" x="270" y="230" width="140" height="40" rx="6"/><text x="340" y="255" text-anchor="middle">Global attitude</text>
+  <rect class="box" x="450" y="230" width="120" height="40" rx="6"/><text x="510" y="255" text-anchor="middle">Motivation</text>
+  <rect class="box" x="360" y="55" width="190" height="40" rx="6"/><text x="455" y="80" text-anchor="middle">Interaction involvement</text>
+  <rect class="box" x="640" y="160" width="100" height="40" rx="6"/><text class="b" x="690" y="185" text-anchor="middle">ICC</text>
+  <path class="ar" d="M100,130 L100,20 L690,20 L690,156" marker-end="url(#m)"/>
+  <path class="ar" d="M170,140 L356,85" marker-end="url(#m)"/>
+  <path class="ar" d="M170,160 L285,228" marker-end="url(#m)"/>
+  <path class="ar" d="M190,250 L266,250" marker-end="url(#m)"/>
+  <path class="ar" d="M360,230 L420,99" marker-end="url(#m)"/>
+  <path class="ar" d="M410,250 L446,250" marker-end="url(#m)"/>
+  <path class="ar" d="M550,85 L655,157" marker-end="url(#m)"/>
+  <path class="ar" d="M570,240 L660,204" marker-end="url(#m)"/>
+  <path class="ar" d="M510,270 L510,310 L100,310 L100,274" marker-end="url(#m)"/>
+</svg>
+<figcaption>D'après la fig. 1.2. ICC = <em>intercultural communication competence</em>. L'<span class="t" lang="en">interaction involvement</span> correspond vraisemblablement à la variable <span class="t" lang="en">listening</span> (interprétation ; le texte ne le dit pas explicitement).</figcaption>
+</figure>
+
+<h3 id="fantini">8.3 Fantini (p. 12)</h3>
+<div class="exam"><strong>Hors examen :</strong> <span lang="en">« This WILL NOT feature in the exam because it's useless! »</span> La diapo montre la spirale de la figure 1.3 : <em>Awareness + Attitudes, Skill, Knowledge</em>.</div>
+
+<h3 id="byram">8.4 <span class="t" lang="en">Intercultural Competence Model</span> — Byram (pp. 12-13)</h3>
+<p>La langue y est centrale : <span class="t" lang="en">linguistic competence</span>, <span class="t" lang="en">sociolinguistic competence</span> et <span class="t" lang="en">discourse competence</span> sont reliées à l'intercultural competence, qui naît de cinq <span class="t" lang="en">savoirs</span>.</p>
+<figure>
+<svg viewBox="0 0 760 420" role="img" aria-label="Linguistic, sociolinguistic and discourse competence linked to intercultural competence, made of five savoirs">
+  <rect class="box" x="30" y="10" width="200" height="40" rx="6"/><text x="130" y="35" text-anchor="middle">Linguistic competence</text>
+  <rect class="box" x="280" y="10" width="200" height="40" rx="6"/><text x="380" y="35" text-anchor="middle">Sociolinguistic competence</text>
+  <rect class="box" x="530" y="10" width="200" height="40" rx="6"/><text x="630" y="35" text-anchor="middle">Discourse competence</text>
+  <rect class="box" x="280" y="90" width="200" height="40" rx="6"/><text class="b" x="380" y="115" text-anchor="middle">Intercultural competence</text>
+  <path class="ar" d="M234,30 L276,30" marker-start="url(#m)" marker-end="url(#m)"/>
+  <path class="ar" d="M484,30 L526,30" marker-start="url(#m)" marker-end="url(#m)"/>
+  <path class="ar" d="M180,52 L290,88" marker-start="url(#m)" marker-end="url(#m)"/>
+  <path class="ar" d="M380,54 L380,86" marker-start="url(#m)" marker-end="url(#m)"/>
+  <path class="ar" d="M580,52 L470,88" marker-start="url(#m)" marker-end="url(#m)"/>
+  <rect class="box" x="10" y="155" width="355" height="80" rx="8"/>
+  <text class="b" x="22" y="178">Interpreting / relating skills (savoir comprendre)</text>
+  <text x="22" y="200">Interpret symbols &amp; events of other culture</text>
+  <text x="22" y="220">and relate them to one's own culture &amp; experience</text>
+  <rect class="box" x="395" y="155" width="355" height="80" rx="8"/>
+  <text class="b" x="407" y="178">Discovery / interaction skills (savoir faire)</text>
+  <text x="407" y="200">Cultural practices knowledge acquisition</text>
+  <text x="407" y="220">and procedural application in real time</text>
+  <rect class="box" x="10" y="250" width="355" height="80" rx="8"/>
+  <text class="b" x="22" y="273">Knowledge (savoir)</text>
+  <text x="22" y="295">Social groups in own and other culture;</text>
+  <text x="22" y="315">general interaction process</text>
+  <rect class="box" x="395" y="250" width="355" height="80" rx="8"/>
+  <text class="b" x="407" y="273">Critical cultural awareness (savoir s'engager)</text>
+  <text x="407" y="295">Evaluate perspectives, practices &amp; products</text>
+  <text x="407" y="315">from multiple perspectives; identify criteria</text>
+  <rect class="box" x="140" y="342" width="480" height="74" rx="8"/>
+  <text class="b" x="380" y="364" text-anchor="middle">Attitudes (savoir être)</text>
+  <text x="380" y="386" text-anchor="middle">Curiosity &amp; openness; readiness to suspend disbelief re: other</text>
+  <text x="380" y="406" text-anchor="middle">cultures and belief re: own culture</text>
+  <path class="ar" d="M380,150 L380,134" marker-end="url(#m)"/>
+</svg>
+<figcaption>D'après la fig. 1.4. Les cinq « savoirs » s'entrelacent pour former l'<span class="t" lang="en">intercultural competence</span>. Études de cas qui l'utilisent : Corder, Lazarevic, Peck et al.</figcaption>
+</figure>
+
+<h3 id="dmis">8.5 <span class="t" lang="en">Developmental Model of Intercultural Sensitivity</span> — Bennett (pp. 13-14)</h3>
+<p><span class="t" lang="en">Ethnocentric</span> : vision du monde où sa propre culture est la référence absolue de comparaison. <span class="t" lang="en">Ethnorelative</span> : sa propre culture n'est qu'une parmi beaucoup.</p>
+<h4><span class="t" lang="en">Ethnocentric stages</span></h4>
+<div class="stages">
+  <div><b>1. <span class="t" lang="en">Denial</span></b><span lang="en">the conviction that one's own cultural view is the “real” one</span></div>
+  <div><b>2. <span class="t" lang="en">Defense</span></b><span lang="en">a binary view of one's culture versus others' cultures</span></div>
+  <div><b>3. <span class="t" lang="en">Minimization</span></b><span lang="en">seeing others' cultures with the frameworks that pre-exist in one's own culture</span></div>
+</div>
+<h4><span class="t" lang="en">Ethnorelative stages</span></h4>
+<div class="stages">
+  <div><b>4. <span class="t" lang="en">Acceptance</span></b><span lang="en">the recognition of one's own culture as one of many equally valid cultures</span></div>
+  <div><b>5. <span class="t" lang="en">Adaptation</span></b><span lang="en">modifying one's behaviour in order to accommodate others' cultural expectations</span></div>
+  <div><b>6. <span class="t" lang="en">Integration</span></b><span lang="en">internalising aspects of others' world views into one's own sense of identity</span></div>
+</div>
+
+<h3 id="aum">8.6 <span class="t" lang="en">Anxiety/Uncertainty Management Model</span> — AUM, Gudykunst (pp. 14-15)</h3>
+<div class="exam"><strong>Résumé en deux phrases (réponse de l'enseignant) :</strong><br><span lang="en">« The uncertainty of intercultural encounters leads to anxiety. Therefore, success in intercultural encounters is achieved by minimizing uncertainty through knowledge. »</span></div>
+<p>Le chapitre ajoute la <span class="t" lang="en">mindfulness</span> comme <span class="t" lang="en">mediating variable</span> : rester conscient des différences et s'ajuster au lieu d'agir en pilote automatique.</p>
+<figure>
+<svg viewBox="0 0 760 420" role="img" aria-label="Six groups of factors, uncertainty and anxiety management, mindfulness, communication effectiveness">
+  <g>
+    <rect class="box" x="10" y="10" width="330" height="56" rx="6"/><text class="b" x="22" y="32">Self and self-concept</text><text class="s" x="22" y="52">identities, self-esteem, shame…</text>
+    <rect class="box" x="10" y="78" width="330" height="56" rx="6"/><text class="b" x="22" y="100">Motivation to interact with strangers</text><text class="s" x="22" y="120">group inclusion, predictability, identity security</text>
+    <rect class="box" x="10" y="146" width="330" height="56" rx="6"/><text class="b" x="22" y="168">Reactions to strangers</text><text class="s" x="22" y="188">tolerate ambiguity, empathize, adapt behavior</text>
+    <rect class="box" x="10" y="214" width="330" height="56" rx="6"/><text class="b" x="22" y="236">Social categorizations of strangers</text><text class="s" x="22" y="256">perceived similarities, positive expectations</text>
+    <rect class="box" x="10" y="282" width="330" height="56" rx="6"/><text class="b" x="22" y="304">Situational processes</text><text class="s" x="22" y="324">cooperative tasks, informality, normative support</text>
+    <rect class="box" x="10" y="350" width="330" height="56" rx="6"/><text class="b" x="22" y="372">Connections with strangers</text><text class="s" x="22" y="392">attraction, contact, interdependence, intimacy</text>
+  </g>
+  <path class="ar" d="M340,38 L360,38 L360,378 L340,378 M340,106 L360,106 M340,174 L360,174 M340,242 L360,242 M340,310 L360,310"/>
+  <path class="ar" d="M360,120 L396,120" marker-end="url(#m)"/>
+  <path class="ar" d="M360,300 L396,300" marker-end="url(#m)"/>
+  <rect class="box" x="400" y="95" width="140" height="50" rx="6"/><text x="470" y="116" text-anchor="middle">Uncertainty</text><text x="470" y="134" text-anchor="middle">management</text>
+  <rect class="box" x="400" y="275" width="140" height="50" rx="6"/><text x="470" y="296" text-anchor="middle">Anxiety</text><text x="470" y="314" text-anchor="middle">management</text>
+  <path class="ar" d="M470,149 L470,271" marker-start="url(#m)" marker-end="url(#m)"/>
+  <rect class="box" x="500" y="190" width="110" height="40" rx="6"/><text x="555" y="215" text-anchor="middle">Mindfulness</text>
+  <path class="ar" d="M555,190 L555,124" marker-end="url(#m)"/>
+  <path class="ar" d="M555,230 L555,296" marker-end="url(#m)"/>
+  <path class="ar" d="M540,120 L685,120 L685,181" marker-end="url(#m)"/>
+  <path class="ar" d="M540,300 L685,300 L685,239" marker-end="url(#m)"/>
+  <rect class="box" x="620" y="185" width="130" height="50" rx="6"/><text class="b" x="685" y="206" text-anchor="middle">Communication</text><text class="b" x="685" y="224" text-anchor="middle">effectiveness</text>
+</svg>
+<figcaption>D'après la fig. 1.6 (« adapté de Gudykunst, 2002 »).</figcaption>
+</figure>
+</section>
+
+<section id="defis">
+<h2>9. Quatre défis (« the big picture », pp. 14-16)</h2>
+<p>Question du cours : quels sont les quatre défis pour développer des modèles efficaces d'intercultural competence ?</p>
+<div class="tbl"><table>
+  <tr><th>Défi</th><th>Citation retenue par le cours</th><th>En clair</th></tr>
+  <tr><td>1. <span class="t" lang="en">Developed world</span></td><td lang="en">« Research in intercultural competence remains heavily influenced by the developed world, which shapes how intercultural competence is researched and studied. »</td><td>La recherche reflète surtout les pays développés.</td></tr>
+  <tr><td>2. <span class="t" lang="en">Competence</span> as a <span class="t" lang="en">westernized concept</span></td><td lang="en">« “Competence” remains a challenging word for many who see it as a westernized concept that is closely associated with skills and performance »</td><td>Le mot lui-même porte un biais.</td></tr>
+  <tr><td>3. <span class="t" lang="en">Learning process</span></td><td lang="en">« Intercultural competence is not something that can be guaranteed […] It is a learning process, and the learning happens over time. »</td><td>Aucune formation ne garantit le résultat.</td></tr>
+  <tr><td>4. <span class="t" lang="en">English-speaking researchers</span></td><td lang="en">« English-speaking researchers from developed countries […] do not represent the entirety of the world. It is easy to assume that our views are normative. »</td><td>Ne pas se croire la norme.</td></tr>
+</table></div>
+</section>
+
+<section id="revision">
+<h2>10. Questions de révision</h2>
+<p>Les questions des diapos. Cliquer pour afficher la réponse du fichier 01b.</p>
+<details><summary lang="en">When is intercultural communication effective?</summary><p lang="en">When it is achieved with the least potential for misunderstanding.</p></details>
+<details><summary lang="en">When is intercultural communication appropriate?</summary><p lang="en">When it is achieved without causing offence.</p></details>
+<details><summary lang="en">What does “ethnocentric” mean in the DMIS?</summary><p lang="en">A world view in which we consider our own culture the diamond standard for comparison.</p></details>
+<details><summary lang="en">What does “ethnorelative” mean in the DMIS?</summary><p lang="en">A world view in which we understand our own culture as being just one of many cultures.</p></details>
+<details><summary lang="en">What happens in the denial stage?</summary><p lang="en">The conviction that one's own cultural view is the “real” one.</p></details>
+<details><summary lang="en">What happens in the defense stage?</summary><p lang="en">A binary view of one's culture versus others' cultures.</p></details>
+<details><summary lang="en">What happens in the minimization stage?</summary><p lang="en">Seeing others' cultures with the frameworks that pre-exist in one's own culture.</p></details>
+<details><summary lang="en">What happens in the acceptance stage?</summary><p lang="en">The recognition of one's own culture as one of many equally valid cultures.</p></details>
+<details><summary lang="en">What happens in the adaptation stage?</summary><p lang="en">Modifying one's behaviour in order to accommodate others' cultural expectations.</p></details>
+<details><summary lang="en">What happens in the integration stage?</summary><p lang="en">Internalising aspects of others' world views into one's own sense of identity.</p></details>
+<details><summary lang="en">Summarise Gudykunst's model in no more than two sentences.</summary><p lang="en">The uncertainty of intercultural encounters leads to anxiety. Therefore, success in intercultural encounters is achieved by minimizing uncertainty through knowledge.</p></details>
+<details><summary lang="en">What are the four challenges mentioned by Arasaratnam-Smith?</summary><p lang="en">(1) Research is heavily influenced by the developed world. (2) “Competence” is seen by many as a westernized concept. (3) Competence cannot be guaranteed; it is a learning process over time. (4) English-speaking researchers from developed countries do not represent the whole world.</p></details>
+</section>
+
+<section id="references">
+<h2>11. Références des diapos</h2>
+<div class="tbl"><table>
+  <tr><th>Référence</th><th>Utilisée pour</th></tr>
+  <tr><td>American Psychological Association. <em>APA Dictionary of Psychology</em>.</td><td>Définition de la culture</td></tr>
+  <tr><td><em>Merriam-Webster</em> dictionary.</td><td>Définitions de la culture</td></tr>
+  <tr><td>ICAO (2016). <em>Annex XIX – Safety management</em> (2<sup>e</sup> éd.). International Civil Aviation Organization.</td><td>Safety, safety culture</td></tr>
+  <tr><td>Woodlock, J. (2022). Procedural justice for all? Legitimacy, just culture and legal anxiety in European civil aviation. <em>Law &amp; Society Review, 56</em>(3), 441-476.</td><td>Just culture</td></tr>
+  <tr><td>Arasaratnam-Smith, L. A. (2017). Intercultural competence. An overview. In D. K. Deardorff &amp; L. A. Arasaratnam-Smith (dir.), <em>Intercultural Competence in Higher Education</em> (p. 7-18). Routledge/Taylor &amp; Francis.</td><td>Compétence et modèles</td></tr>
+</table></div>
+</section>
+
+<section id="notions">
+<h2>12. Notions clés (EN → FR)</h2>
+<div class="tbl"><table>
+  <tr><th>Terme à retenir</th><th>Sens en français</th></tr>
+  <tr><th colspan="2">Culture et communication</th></tr>
+  <tr><td><span class="t" lang="en">culture</span></td><td>valeurs, croyances et comportements partagés et transmis dans un groupe</td></tr>
+  <tr><td><span class="t" lang="en">collective phenomenon</span></td><td>phénomène collectif</td></tr>
+  <tr><td><span class="t" lang="en">value system</span></td><td>système de valeurs</td></tr>
+  <tr><td><span class="t" lang="en">cultural miscommunication</span></td><td>malentendu d'origine culturelle</td></tr>
+  <tr><td><span class="t" lang="en">interlocutor</span></td><td>personne avec qui l'on parle</td></tr>
+  <tr><td><span class="t" lang="en">terms of address</span></td><td>façons de s'adresser à quelqu'un</td></tr>
+  <tr><td><span class="t" lang="en">formulaic phrases</span></td><td>formules toutes faites</td></tr>
+  <tr><td><span class="t" lang="en">body language</span></td><td>langage corporel</td></tr>
+  <tr><th colspan="2">Aviation</th></tr>
+  <tr><td><span class="t" lang="en">safety culture</span> / <span class="t" lang="en">safety awareness</span></td><td>culture de sécurité : les mesures sont respectées</td></tr>
+  <tr><td><span class="t" lang="en">just culture</span></td><td>culture juste : favorise le signalement sans logique de blâme</td></tr>
+  <tr><td><span class="t" lang="en">blame culture</span></td><td>culture du blâme</td></tr>
+  <tr><td><span class="t" lang="en">corporate culture</span></td><td>culture d'entreprise</td></tr>
+  <tr><td><span class="t" lang="en">human factors</span></td><td>facteurs humains</td></tr>
+  <tr><td><span class="t" lang="en">SARP</span></td><td>norme et pratique recommandée de l'ICAO (hors diapo)</td></tr>
+  <tr><th colspan="2">Compétence interculturelle</th></tr>
+  <tr><td><span class="t" lang="en">intercultural competence</span></td><td>compétence interculturelle</td></tr>
+  <tr><td><span class="t" lang="en">communicative competence</span></td><td>compétence de communication</td></tr>
+  <tr><td><span class="t" lang="en">effectiveness</span> / <span class="t" lang="en">appropriateness</span></td><td>efficacité / caractère approprié</td></tr>
+  <tr><td><span class="t" lang="en">fortitude</span></td><td>force intérieure</td></tr>
+  <tr><td><span class="t" lang="en">resilience</span></td><td>capacité à se remettre d'épreuves</td></tr>
+  <tr><td><span class="t" lang="en">lifelong learning</span></td><td>apprentissage tout au long de la vie</td></tr>
+  <tr><td><span class="t" lang="en">ethnocentric</span> / <span class="t" lang="en">ethnorelative</span></td><td>sa culture comme référence / comme une parmi d'autres</td></tr>
+  <tr><td><span class="t" lang="en">uncertainty</span> / <span class="t" lang="en">anxiety</span></td><td>incertitude / anxiété</td></tr>
+  <tr><td><span class="t" lang="en">mindfulness</span></td><td>attention consciente aux différences</td></tr>
+</table></div>
+</section>
+
+<section id="remarques">
+<h2>13. Points de vigilance</h2>
+<div class="note"><ul>
+  <li><strong>Just culture :</strong> la diapo 17 écrit « (Woodlock, 2002) » mais la référence complète est datée de <strong>2022</strong> ; 2022 est très probablement la bonne année.</li>
+  <li><strong>Diapo 20 :</strong> le renvoi « p. 10 » accompagne une reformulation. La phrase <span lang="en">« you appropriate it by experience »</span> ne figure pas dans le chapitre : ne pas la citer comme une citation d'Arasaratnam-Smith.</li>
+  <li><strong>Effective / appropriate :</strong> la formulation du cours diffère de la p. 9 (voir <a href="#competence">section 7</a>).</li>
+  <li><strong>AUM :</strong> la réponse de l'enseignant ne mentionne pas la <span class="t" lang="en">mindfulness</span>, pourtant présente dans le chapitre et la figure.</li>
+  <li><strong>Coquilles :</strong> « <em>the set of shared of values</em> » (diapo 5), « <em>defines that taboos</em> » (diapo 7), « <em>Gudykunsts's</em> » (diapo 36).</li>
+</ul></div>
+</section>
+
+</main>
+</div>
+<script>
+(function () {
+  var toc = document.querySelector("details.toc");
+  if (!toc) return;
+  toc.open = matchMedia("(min-width: 901px)").matches;
+  toc.addEventListener("click", function (e) {
+    if (e.target.tagName === "A" && !matchMedia("(min-width: 901px)").matches) toc.open = false;
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 4 — Hofstede's Dimensions Model</title>
+<style>
+  :root{
+    --bg:#f6f5f1; --card:#fff; --ink:#1f2328; --mut:#5b626b; --line:#dcd9d0;
+    --acc:#1f5f8b; --acc-soft:#e7f0f7; --warn:#8a5a00; --warn-soft:#fdf3dc;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#15171a; --card:#1d2024; --ink:#e6e6e3; --mut:#a1a8b0; --line:#34393f;
+      --acc:#7fbbe6; --acc-soft:#1d2d3a; --warn:#e8c06a; --warn-soft:#332a14; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Segoe UI",system-ui,sans-serif}
+  .wrap{display:grid;grid-template-columns:240px minmax(0,820px);gap:36px;max-width:1140px;margin:0 auto;padding:28px 20px 80px}
+  nav{position:sticky;top:20px;align-self:start;font-size:14px;max-height:calc(100vh - 40px);overflow:auto}
+  nav ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+  nav a{display:block;padding:4px 12px;color:var(--mut);text-decoration:none}
+  nav a:hover{color:var(--acc);background:var(--acc-soft)}
+  nav .sub a{padding-left:24px;font-size:13px}
+  header{margin-bottom:28px}
+  h1{font-size:30px;line-height:1.25;margin:0 0 6px}
+  h2{font-size:22px;margin:42px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--acc)}
+  h3{font-size:18px;margin:30px 0 8px;color:var(--acc)}
+  h4{font-size:16px;margin:18px 0 6px}
+  .meta{color:var(--mut);margin:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:14px 0}
+  .key{border-left:5px solid var(--acc);background:var(--acc-soft);border-radius:0 8px 8px 0;padding:12px 18px;margin:16px 0}
+  .note{border-left:5px solid var(--warn);background:var(--warn-soft);border-radius:0 8px 8px 0;padding:12px 18px;margin:16px 0;font-size:15px}
+  .note strong:first-child{color:var(--warn)}
+  .tbl{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--card)}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--acc-soft)}
+  figure{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+  figcaption{font-size:13.5px;color:var(--mut);margin-top:10px}
+  svg{width:100%;height:auto;display:block;font-family:inherit}
+  svg .box{fill:var(--acc-soft);stroke:var(--acc);stroke-width:1.2}
+  svg text{fill:var(--ink);font-size:13px}
+  svg text.b{font-weight:700}
+  svg text.s{font-size:11.5px;fill:var(--mut)}
+  svg .ar{stroke:var(--mut);stroke-width:1.4;fill:none}
+  svg .head{fill:var(--mut)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .grid .card{margin:0}
+  .stages{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .stages div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card);font-size:14px}
+  .stages b{display:block}
+  .timeline{list-style:none;padding:0;margin:0 0 0 8px;border-left:3px solid var(--acc)}
+  .timeline li{position:relative;padding:0 0 14px 20px}
+  .timeline li::before{content:"";position:absolute;left:-8px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--acc)}
+  .timeline b{color:var(--acc)}
+  em.en{color:var(--mut);font-style:italic}
+  .t{color:var(--acc);font-weight:600}
+  @media (max-width:900px){ .wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;max-height:none} .stages{grid-template-columns:1fr} }
+  @media print{ nav{display:none} .wrap{display:block;padding:0} body{background:#fff;font-size:11pt} figure,.card,tr{break-inside:avoid} }
+</style>
+<style>
+  .exam{border-left:5px solid #b3261e;background:rgba(179,38,30,.09);border-radius:0 8px 8px 0;padding:12px 18px;margin:16px 0}
+  .exam strong:first-child{color:#d0463c}
+  details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 14px;margin:8px 0}
+  summary{cursor:pointer;font-weight:600}
+  details p,details ul{margin:8px 0 2px}
+  blockquote{margin:8px 0;padding:8px 16px;border-left:3px solid var(--acc);background:var(--card)}
+  td[lang="en"]{width:50%}
+</style>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="theme-color" content="#0f6b52">
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js");</script><style>
+.bar{display:flex;gap:6px;flex-basis:100%;width:100%;padding:8px 12px;background:#0f6b52;font:600 14px/1.2 system-ui,"Segoe UI",sans-serif}
+.bar a{color:#fff;text-decoration:none;padding:7px 10px;border-radius:6px;white-space:nowrap}
+.bar a.here{background:rgba(255,255,255,.2)}
+@media print{.bar{display:none}}
+</style><style>
+details.toc{background:none;border:0;padding:0;margin:0}
+details.toc>summary{cursor:pointer;font-weight:600;padding:6px 12px}
+@media (min-width:901px){details.toc>summary{display:none}}
+@media (max-width:900px){.wrap{padding:16px 14px 60px;gap:16px}details.toc{border:1px solid var(--line);border-radius:8px;padding:4px}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="../index.html">‹ Accueil</a><a href="../cours/week4.html" class="here">Cours</a><a href="../fiches/week4.html">Fiche</a><a href="../quiz/index.html?w=w4">Questions</a></div>
+<div class="wrap">
+
+<nav aria-label="Sommaire"><details class="toc"><summary>Sommaire</summary>
+<ol>
+  <li><a href="#fiche">1. Fiche</a></li>
+  <li><a href="#essentiel">2. L'essentiel et l'examen</a></li>
+  <li><a href="#culture">3. Culture et niveaux</a></li>
+  <li><a href="#avant">4. Avant Hofstede</a></li>
+  <li><a href="#construction">5. Construction du modèle</a></li>
+  <li><a href="#dimensions">6. Les six dimensions</a></li>
+  <li class="sub"><a href="#pdi">Power distance</a></li>
+  <li class="sub"><a href="#uai">Uncertainty avoidance</a></li>
+  <li class="sub"><a href="#idv">Individualism</a></li>
+  <li class="sub"><a href="#mas">Masculinity (hors examen)</a></li>
+  <li class="sub"><a href="#lto">Long-term orientation</a></li>
+  <li class="sub"><a href="#ivr">Indulgence</a></li>
+  <li><a href="#applications">7. Autres travaux et débats</a></li>
+  <li><a href="#organisations">8. Organizational cultures</a></li>
+  <li><a href="#futur">9. L'avenir du modèle</a></li>
+  <li><a href="#revision">10. Questions de révision</a></li>
+  <li><a href="#references">11. Références</a></li>
+  <li><a href="#notions">12. Notions clés EN → FR</a></li>
+  <li><a href="#remarques">13. Points de vigilance</a></li>
+</ol>
+</details></nav>
+
+<main>
+<header>
+  <p class="meta">ICAM · ZHAW · Week 4 · Résumé de lecture et de cours</p>
+  <h1>Hofstede's Dimensions Model</h1>
+  <p class="meta">D'après Geert Hofstede (2011) et les diapositives de William Agius.</p>
+  <p class="meta">Les notions clés sont données en anglais : <span class="t" lang="en">elles apparaissent ainsi</span>. Les ajouts qui ne viennent pas des documents sont marqués « hors documents ».</p>
+</header>
+
+<section id="fiche">
+<h2>1. Fiche</h2>
+<div class="tbl"><table>
+  <tr><th>Auteur</th><td>Geert Hofstede (né en 1928), Universités de Maastricht et Tilburg</td></tr>
+  <tr><th>Article</th><td><em>Dimensionalizing Cultures: The Hofstede Model in Context</em>, <em>Online Readings in Psychology and Culture, 2</em>(1), 2011 (chapitre 8 de l'unité 2). doi : 10.9707/2307-0919.1014</td></tr>
+  <tr><th>Supports de cours</th><td><em>1a</em> et <em>1b Hofstedes Dimensions Model</em>, 19 diapos chacun : la version 1a laisse des blancs, la 1b les complète.</td></tr>
+  <tr><th>But de l'article</th><td>Présenter brièvement les six dimensions, les travaux qui les ont précédées et suivies, rappeler que les dimensions dépendent du <span class="t" lang="en">level of aggregation</span> et envisager l'avenir du modèle.</td></tr>
+</table></div>
+<h3>L'auteur</h3>
+<p>Ingénieur mécanicien (M.Sc.) puis docteur en psychologie sociale, Hofstede a travaillé dans l'industrie et à l'université. Il a pris sa retraite en 1993 comme professeur d'anthropologie des organisations et de management international à Maastricht. <em>Culture's Consequences</em> (1980, nouvelle édition 2001) a fait de lui un pionnier de la recherche interculturelle comparative. Son livre pour étudiants, <em>Cultures and Organizations: Software of the Mind</em> (1991 ; 3<sup>e</sup> éd. 2010 avec Gert Jan Hofstede et Michael Minkov), est paru dans de nombreuses langues. Il est mort en 2020 (hors documents).</p>
+</section>
+
+<section id="essentiel">
+<h2>2. L'essentiel et l'examen</h2>
+<div class="key"><strong>Idée directrice :</strong> les cultures nationales peuvent être comparées <strong>empiriquement</strong> sur six <span class="t" lang="en">dimensions</span> statistiquement distinctes. Une <span class="t" lang="en">dimension</span> est un aspect d'une culture mesurable <strong>par rapport aux autres cultures</strong>. Les scores sont relatifs, décrivent des sociétés et non des individus, et ne doivent pas servir à stéréotyper.</div>
+<ol>
+  <li><span class="t" lang="en">Power Distance</span></li>
+  <li><span class="t" lang="en">Uncertainty Avoidance</span></li>
+  <li><span class="t" lang="en">Individualism versus Collectivism</span></li>
+  <li><span class="t" lang="en">Masculinity versus Femininity</span></li>
+  <li><span class="t" lang="en">Long-Term versus Short-Term Orientation</span></li>
+  <li><span class="t" lang="en">Indulgence versus Restraint</span></li>
+</ol>
+<div class="exam">
+<strong>Signaux pour l'examen</strong>
+<ul>
+  <li><strong>Annoncé :</strong> <span class="t" lang="en">Masculinity / Femininity</span> <strong>ne sera pas à l'examen</strong> (diapo 15 : « <em>This will not feature in the exam!</em> »).</li>
+  <li><strong>Probable (déduction) :</strong> les blancs de la version 1a (societal / occupational cultures, quatre problèmes au travail, indicateurs de chaque dimension) ressemblent à des questions d'examen.</li>
+</ul>
+</div>
+</section>
+
+<section id="culture">
+<h2>3. Culture et niveaux d'analyse</h2>
+<h3>La définition à connaître</h3>
+<blockquote lang="en">« Culture is the collective programming of the mind that distinguishes the members of one group or category of people from others. »</blockquote>
+<ul>
+  <li>C'est toujours un <span class="t" lang="en">collective phenomenon</span>, mais rattaché à des collectifs différents.</li>
+  <li>Dans chaque collectif, les individus varient. Si leurs caractéristiques suivent une courbe en cloche (<span class="t" lang="en">bell curve</span>), la différence entre cultures correspond au <strong>déplacement de la courbe</strong> d'une société à l'autre.</li>
+  <li>Le terme s'emploie pour les tribus et groupes ethniques (anthropologie), les nations (science politique, sociologie, management), les organisations (sociologie, management), les <span class="t" lang="en">occupations</span> (champ peu exploré : ingénieurs et comptables, par exemple), les genres, les générations et les classes sociales.</li>
+  <li>Changer le <span class="t" lang="en">level of aggregation</span> change la nature même du concept de culture.</li>
+</ul>
+<div class="note"><strong>Exemple du cours (diapo 3) :</strong> en radiotéléphonie aéronautique, les <span class="t" lang="en">air traffic controllers</span> et les <span class="t" lang="en">pilots</span> peuvent être vus comme deux groupes culturels distincts, ou comme les membres d'un même groupe culturel.</div>
+
+<h3>Societal, occupational, organizational</h3>
+<div class="tbl"><table>
+  <tr><th></th><th><span class="t" lang="en">Societal</span>, <span class="t" lang="en">national</span> et <span class="t" lang="en">gender cultures</span></th><th><span class="t" lang="en">Occupational</span> et <span class="t" lang="en">organizational cultures</span></th></tr>
+  <tr><th>Acquisition</th><td>Dès la petite enfance</td><td>À l'école (métier) ou au travail (organisation)</td></tr>
+  <tr><th>Profondeur</th><td><span class="t" lang="en">deeply rooted</span> dans l'esprit</td><td>Moins profondes ; celles d'organisation changent avec l'emploi</td></tr>
+  <tr><th>Siège</th><td>Des <span class="t" lang="en">values</span> souvent inconscientes : tendances à préférer certains états de fait</td><td>Des <span class="t" lang="en">practices</span> visibles et conscientes : la manière de percevoir ce qui se passe dans l'organisation</td></tr>
+  <tr><th>Changement</th><td>Difficile</td><td>Possible</td></tr>
+</table></div>
+<div class="note"><strong>Nuance :</strong> la diapo 4 applique « <em>reside in practices</em> » aux <span class="t" lang="en">occupational cultures</span>, alors que l'article l'écrit pour les <span class="t" lang="en">organizational cultures</span>.</div>
+</section>
+
+<section id="avant">
+<h2>4. Avant Hofstede : classer les cultures</h2>
+<p><strong>Kluckhohn (1952)</strong> soutient qu'il existe des catégories universelles : toutes les cultures répondent différemment aux mêmes questions posées par la biologie et la condition humaines (les deux sexes, la dépendance des nourrissons, les besoins élémentaires, les différences d'âge et de capacités).</p>
+<p>Le critère de classement le plus courant était alors le degré de <span class="t" lang="en">economic evolution</span> ou de <span class="t" lang="en">modernity</span> (de « traditionnel » à « moderne »), lié à la croyance au progrès. Pour Hofstede, cette évolution compte mais n'efface pas les autres différences culturelles.</p>
+<div class="tbl"><table>
+  <tr><th>Auteurs</th><th>Proposition</th><th>Remarque de Hofstede</th></tr>
+  <tr><td>Edward T. Hall (1976)</td><td><span class="t" lang="en">High-context cultures</span> (information surtout implicite) et <span class="t" lang="en">low-context cultures</span> (presque tout est explicite)</td><td>Recoupe largement l'opposition traditionnel / moderne</td></tr>
+  <tr><td>Parsons &amp; Shils (1951)</td><td>Cinq <span class="t" lang="en">pattern variables</span> : affectivity / affective neutrality ; self / collectivity orientation ; universalism / particularism ; ascription / achievement ; specificity / diffuseness</td><td>Ne distinguent pas les niveaux d'analyse</td></tr>
+  <tr><td>F. Kluckhohn &amp; Strodtbeck (1961)</td><td>Cinq <span class="t" lang="en">value orientations</span> (nature humaine ; rapport à la nature ; temps ; activité ; relations), étudiées dans cinq communautés du sud-ouest des États-Unis (Mormons, Hispano-Américains, Texans, Navajos, Zuñis)</td><td>Extrapolées ensuite sans égard aux limites géographiques, aux niveaux ni aux preuves</td></tr>
+  <tr><td>Mary Douglas (1973)</td><td>Deux axes : <span class="t" lang="en">group</span> (emprise du groupe sur ses membres) et <span class="t" lang="en">grid</span> (interactions soumises à des règles)</td><td>Semble supposer une validité à tous les niveaux</td></tr>
+  <tr><td>Inkeles &amp; Levinson (1954/1969)</td><td>Trois <span class="t" lang="en">standard analytic issues</span> au niveau des nations : rapport à l'autorité ; conception de soi (dont masculinité et féminité) ; dilemmes ou conflits fondamentaux et manière de les traiter (agression, expression des émotions)</td><td>Évitent les faiblesses méthodologiques ; confirmés empiriquement plus de 20 ans après</td></tr>
+</table></div>
+<p>Critique générale : ces classements sont des réflexions subjectives, qui se recoupent et mélangent les niveaux individu, groupe et culture.</p>
+</section>
+
+<section id="construction">
+<h2>5. Comment le modèle a été construit</h2>
+<ul class="timeline">
+  <li><b>1949 — Cattell.</b> Analyse factorielle de variables nationales : résultats difficiles à interpréter, hormis le poids du développement économique. D'autres (Gregg &amp; Banks, Adelman &amp; Morris, Lynn) étudient des aspects plus restreints.</li>
+  <li><b>Années 1970 — les données <span class="t" lang="en">IBM</span>.</b> « Plus ou moins par hasard », Hofstede accède à plus de <strong>100 000 questionnaires</strong> sur les valeurs, remplis par des employés d'IBM dans plus de 50 pays, en grande partie deux fois à quatre ans d'intervalle.</li>
+  <li><b>La percée.</b> Analyser les <strong>moyennes par pays</strong> plutôt que les réponses individuelles : les corrélations peuvent être très différentes aux deux niveaux. Confondre les deux revient à confondre anthropologie et psychologie.</li>
+  <li><b>Vérification.</b> Près de 400 stagiaires en management d'environ 30 pays, sans lien avec IBM, donnent des scores corrélés avec ceux d'IBM. Les employés d'IBM forment des échantillons appariés (<span class="t" lang="en">matched samples</span>) : identiques en tout sauf la nationalité.</li>
+  <li><b><span class="t" lang="en">Ecological factor analysis</span>.</b> 32 questions de valeurs, 40 pays au départ. La stabilité dépend du nombre d'individus agrégés, pas du nombre de pays.</li>
+  <li><b>1980 — <em>Culture's Consequences</em>.</b> Quatre dimensions.</li>
+  <li><b>Années 1980 — 5<sup>e</sup> dimension.</b> Michael Harris Bond et des chercheurs chinois (étudiants de 23 pays) : <span class="t" lang="en">Confucian Work Dynamism</span>, renommée <span class="t" lang="en">Long-Term Orientation</span>.</li>
+  <li><b>Années 2000 — 6<sup>e</sup> dimension.</b> Michael Minkov exploite le <span class="t" lang="en">World Values Survey</span> : nouveau calcul de la 5<sup>e</sup> et ajout d'<span class="t" lang="en">Indulgence versus Restraint</span> (Hofstede, Hofstede &amp; Minkov, 2010).</li>
+</ul>
+<h3>Les quatre problèmes du travail</h3>
+<p>Les problèmes à résoudre étaient communs aux employés de tous les pays, mais leur éducation nationale (<span class="t" lang="en">upbringing</span>) leur donnait à chacun un profil de solutions propre :</p>
+<div class="tbl"><table>
+  <tr><th>Problème</th><th>Question correspondante chez Inkeles &amp; Levinson</th></tr>
+  <tr><td>1. <span class="t" lang="en">Dependence on superiors</span></td><td>Rapport à l'autorité</td></tr>
+  <tr><td>2. <span class="t" lang="en">Need for rules and predictability</span> (lié au stress nerveux)</td><td>Dilemmes et conflits</td></tr>
+  <tr><td>3. Équilibre entre <span class="t" lang="en">individual goals</span> et dépendance envers l'entreprise</td><td>Conception de soi</td></tr>
+  <tr><td>4. Équilibre entre <span class="t" lang="en">ego values</span> (argent, carrière ; plus souvent choisies par les hommes) et <span class="t" lang="en">social values</span> (coopération, cadre de vie ; plus souvent par les femmes), avec des différences entre pays</td><td>Masculinité et féminité (dans la conception de soi)</td></tr>
+</table></div>
+<h3>Validation</h3>
+<ul>
+  <li>Plus de <strong>400 corrélations</strong> significatives avec des données externes (Hofstede, 2001). Exemples : Individualism avec la richesse nationale ; Femininity avec la part du revenu national consacrée à l'aide au développement ; Uncertainty Avoidance avec une dimension de santé mentale.</li>
+  <li>Entre 1990 et 2002, six grandes réplications (14 pays ou plus) : élites, employés et managers, <span class="t" lang="en">airline pilots</span>, consommateurs, fonctionnaires.</li>
+  <li><span class="t" lang="en">GNP per capita</span> : Individualism et faible Power Distance sont liés à la richesse. Il faut toujours l'inclure ; après contrôle, les corrélations avec la culture disparaissent en général.</li>
+  <li>Lien avec le <span class="t" lang="en">Big Five</span> : 55 % des écarts entre pays sur le névrosisme s'expliquent par Uncertainty Avoidance et Masculinity ; 39 % sur l'extraversion par Individualism seul. Le lien est statistique : les scores nationaux <strong>ne doivent pas servir à stéréotyper des individus</strong>.</li>
+  <li>L'interprétation qualitative compte autant que les chiffres : une approche <span class="t" lang="en">emic</span> (de l'intérieur) de chaque société soutient l'approche <span class="t" lang="en">etic</span> (comparative) des données.</li>
+</ul>
+</section>
+
+<section id="dimensions">
+<h2>6. Les six dimensions</h2>
+<p>Les dimensions existent dans toutes les combinaisons possibles. Les tableaux décrivent des <strong>extrêmes</strong> ; chaque association est statistique, jamais absolue. Ils sont repris en anglais, tels qu'ils figurent dans l'article et sur les diapos.</p>
+
+<h3 id="pdi">6.1 <span class="t" lang="en">Power Distance</span></h3>
+<blockquote lang="en">« the extent to which the less powerful members of organizations and institutions (like the family) accept and expect that power is distributed unequally »</blockquote>
+<p>L'inégalité est définie <strong>par le bas</strong> : le niveau d'inégalité est approuvé par ceux qui suivent autant que par ceux qui dirigent. Toutes les sociétés sont inégales, certaines plus que d'autres.</p>
+<div class="exam"><strong>Indicateurs du cours (diapo 10) :</strong> <span class="t" lang="en">terms of address</span> ; <span class="t" lang="en">the way power is made apparent</span> ; <span class="t" lang="en">the form of government</span>.</div>
+<div class="tbl"><table lang="en">
+  <tr><th>Small Power Distance</th><th>Large Power Distance</th></tr>
+  <tr><td>Use of power should be legitimate and is subject to criteria of good and evil</td><td>Power is a basic fact of society antedating good or evil: its legitimacy is irrelevant</td></tr>
+  <tr><td>Parents treat children as equals</td><td>Parents teach children obedience</td></tr>
+  <tr><td>Older people are neither respected nor feared</td><td>Older people are both respected and feared</td></tr>
+  <tr><td>Student-centered education</td><td>Teacher-centered education</td></tr>
+  <tr><td>Hierarchy means inequality of roles, established for convenience</td><td>Hierarchy means existential inequality</td></tr>
+  <tr><td>Subordinates expect to be consulted</td><td>Subordinates expect to be told what to do</td></tr>
+  <tr><td>Pluralist governments based on majority vote and changed peacefully</td><td>Autocratic governments based on co-optation and changed by revolution</td></tr>
+  <tr><td>Corruption rare; scandals end political careers</td><td>Corruption frequent; scandals are covered up</td></tr>
+  <tr><td>Income distribution in society rather even</td><td>Income distribution in society very uneven</td></tr>
+  <tr><td>Religions stressing equality of believers</td><td>Religions with a hierarchy of priests</td></tr>
+</table></div>
+<p><strong>Géographie (76 pays) :</strong> scores plus élevés en Europe de l'Est, dans les pays latins, asiatiques et africains ; plus bas dans les pays germaniques et occidentaux anglophones.</p>
+
+<h3 id="uai">6.2 <span class="t" lang="en">Uncertainty Avoidance</span></h3>
+<blockquote lang="en">« Uncertainty Avoidance is not the same as risk avoidance; it deals with a society's tolerance for ambiguity. »</blockquote>
+<p>Elle indique à quel point une culture fait que ses membres se sentent mal ou bien dans des <span class="t" lang="en">unstructured situations</span> (nouvelles, inconnues, surprenantes, inhabituelles). Les cultures qui évitent l'incertitude les limitent par des codes de conduite, des lois et des règles stricts, la désapprobation des opinions déviantes et la croyance en une <span class="t" lang="en">absolute truth</span>. Leurs membres sont aussi plus émotifs. Les cultures qui l'acceptent tolèrent mieux les avis différents, ont moins de règles, sont empiristes et relativistes, plus flegmatiques et contemplatives.</p>
+<div class="exam"><strong>Indicateurs du cours (diapo 12) :</strong> <span class="t" lang="en">willingness to adhere to rules</span> ; <span class="t" lang="en">civic participation</span> ; <span class="t" lang="en">general feeling of well-being</span>.</div>
+<div class="tbl"><table lang="en">
+  <tr><th>Weak Uncertainty Avoidance</th><th>Strong Uncertainty Avoidance</th></tr>
+  <tr><td>The uncertainty inherent in life is accepted and each day is taken as it comes</td><td>The uncertainty inherent in life is felt as a continuous threat that must be fought</td></tr>
+  <tr><td>Ease, lower stress, self-control, low anxiety</td><td>Higher stress, emotionality, anxiety, neuroticism</td></tr>
+  <tr><td>Higher scores on subjective health and well-being</td><td>Lower scores on subjective health and well-being</td></tr>
+  <tr><td>Tolerance of deviant persons and ideas: what is different is curious</td><td>Intolerance of deviant persons and ideas: what is different is dangerous</td></tr>
+  <tr><td>Comfortable with ambiguity and chaos</td><td>Need for clarity and structure</td></tr>
+  <tr><td>Teachers may say ‘I don’t know’</td><td>Teachers supposed to have all the answers</td></tr>
+  <tr><td>Changing jobs no problem</td><td>Staying in jobs even if disliked</td></tr>
+  <tr><td>Dislike of rules – written or unwritten</td><td>Emotional need for rules – even if not obeyed</td></tr>
+  <tr><td>In politics, citizens feel and are seen as competent towards authorities</td><td>In politics, citizens feel and are seen as incompetent towards authorities</td></tr>
+  <tr><td>In religion, philosophy and science: relativism and empiricism</td><td>In religion, philosophy and science: belief in ultimate truths and grand theories</td></tr>
+</table></div>
+<p><strong>Géographie :</strong> plus élevée en Europe centrale et de l'Est, dans les pays latins, au Japon et dans les pays germanophones ; plus basse dans les pays anglophones, nordiques et de culture chinoise.</p>
+
+<h3 id="idv">6.3 <span class="t" lang="en">Individualism versus Collectivism</span></h3>
+<blockquote lang="en">« the degree to which people in a society are integrated into groups »</blockquote>
+<p>C'est une caractéristique de la <strong>société</strong>, pas de l'individu. Côté individualiste, les liens sont lâches : chacun s'occupe de soi et de sa famille proche. Côté collectiviste, on naît dans des <span class="t" lang="en">in-groups</span> forts et soudés, souvent des <span class="t" lang="en">extended families</span>, qui protègent en échange d'une <span class="t" lang="en">unquestioning loyalty</span> et s'opposent aux autres groupes.</p>
+<div class="exam"><strong>Indicateurs du cours (diapo 14) :</strong> <span class="t" lang="en">delineation between the collective and the individual</span> ; <span class="t" lang="en">outspokenness / transparency</span> ; <span class="t" lang="en">clothing and social behaviours</span>.</div>
+<div class="tbl"><table lang="en">
+  <tr><th>Individualism</th><th>Collectivism</th></tr>
+  <tr><td>Everyone is supposed to take care of him- or herself and his or her immediate family only</td><td>People are born into extended families or clans which protect them in exchange for loyalty</td></tr>
+  <tr><td>“I” consciousness</td><td>“We” consciousness</td></tr>
+  <tr><td>Right of privacy</td><td>Stress on belonging</td></tr>
+  <tr><td>Speaking one's mind is healthy</td><td>Harmony should always be maintained</td></tr>
+  <tr><td>Others classified as individuals</td><td>Others classified as in-group or out-group</td></tr>
+  <tr><td>Personal opinion expected: one person one vote</td><td>Opinions and votes predetermined by in-group</td></tr>
+  <tr><td>Transgression of norms leads to guilt feelings</td><td>Transgression of norms leads to shame feelings</td></tr>
+  <tr><td>Languages in which the word “I” is indispensable</td><td>Languages in which the word “I” is avoided</td></tr>
+  <tr><td>Purpose of education is learning how to learn</td><td>Purpose of education is learning how to do</td></tr>
+  <tr><td>Task prevails over relationship</td><td>Relationship prevails over task</td></tr>
+</table></div>
+<p><strong>Géographie :</strong> l'individualisme domine dans les pays développés et occidentaux, le collectivisme dans les pays moins développés et orientaux ; le Japon est au milieu.</p>
+
+<h3 id="mas">6.4 <span class="t" lang="en">Masculinity versus Femininity</span></h3>
+<div class="exam"><strong>Hors examen</strong> (diapo 15). Présenté ici pour comprendre le modèle.</div>
+<p>Il s'agit de la répartition des valeurs entre les genres, au niveau de la société. Les valeurs des femmes varient moins d'un pays à l'autre que celles des hommes, qui vont de « très affirmées et compétitives » (<span class="t" lang="en">masculine</span>) à « modestes et attentionnées » (<span class="t" lang="en">feminine</span>). Dans les pays féminins, hommes et femmes partagent ces valeurs modestes ; dans les pays masculins, les femmes sont assez compétitives mais moins que les hommes, d'où un écart. Dans les cultures masculines, la dimension est souvent <span class="t" lang="en">taboo</span>, ce qui confirme son importance.</p>
+<div class="tbl"><table lang="en">
+  <tr><th>Femininity</th><th>Masculinity</th></tr>
+  <tr><td>Minimum emotional and social role differentiation between the genders</td><td>Maximum emotional and social role differentiation between the genders</td></tr>
+  <tr><td>Men and women should be modest and caring</td><td>Men should be and women may be assertive and ambitious</td></tr>
+  <tr><td>Balance between family and work</td><td>Work prevails over family</td></tr>
+  <tr><td>Sympathy for the weak</td><td>Admiration for the strong</td></tr>
+  <tr><td>Both fathers and mothers deal with facts and feelings</td><td>Fathers deal with facts, mothers with feelings</td></tr>
+  <tr><td>Both boys and girls may cry but neither should fight</td><td>Girls cry, boys don’t; boys should fight back, girls shouldn’t fight</td></tr>
+  <tr><td>Mothers decide on number of children</td><td>Fathers decide on family size</td></tr>
+  <tr><td>Many women in elected political positions</td><td>Few women in elected political positions</td></tr>
+  <tr><td>Religion focuses on fellow human beings</td><td>Religion focuses on God or gods</td></tr>
+  <tr><td>Matter-of-fact attitudes about sexuality; sex is a way of relating</td><td>Moralistic attitudes about sexuality; sex is a way of performing</td></tr>
+</table></div>
+<p><strong>Géographie :</strong> élevée au Japon, dans les pays germanophones, en Italie et au Mexique ; assez élevée dans les pays occidentaux anglophones ; basse dans les pays nordiques et aux Pays-Bas ; assez basse en France, en Espagne, au Portugal, au Chili, en Corée et en Thaïlande.</p>
+
+<h3 id="lto">6.5 <span class="t" lang="en">Long-Term versus Short-Term Orientation</span></h3>
+<p>Le choix du point de mire des efforts : le <span class="t" lang="en">future</span>, ou le <span class="t" lang="en">present and past</span>. La diapo 16 : à quel point une société valorise la planification, la persévérance et la <span class="t" lang="en">delayed gratification</span>, face aux résultats immédiats et aux obligations sociales.</p>
+<ul>
+  <li><strong>Pôle long terme :</strong> <span class="t" lang="en">perseverance</span>, <span class="t" lang="en">thrift</span>, relations ordonnées selon le statut, sens de la honte.</li>
+  <li><strong>Pôle court terme :</strong> réciprocité des obligations sociales, respect de la tradition, protection de sa « <span class="t" lang="en">face</span> », stabilité personnelle.</li>
+  <li>Ces valeurs figurent chez Confucius (vers 500 av. J.-C.), mais la dimension n'est pas le confucianisme lui-même ; elle a été renommée parce que la plupart des étudiants interrogés n'avaient jamais entendu parler de Confucius.</li>
+  <li>Aucune des quatre dimensions IBM n'était liée à la croissance économique ; celle-ci l'est fortement.</li>
+  <li>Nouvelle version (2010), calculée avec le WVS pour 93 pays et régions.</li>
+</ul>
+<div class="exam"><strong>Indicateurs du cours (diapo 17) :</strong> <span class="t" lang="en">focus on history</span> ; <span class="t" lang="en">national pride</span> ; <span class="t" lang="en">public and private spending</span>.</div>
+<div class="tbl"><table lang="en">
+  <tr><th>Short-Term Orientation</th><th>Long-Term Orientation</th></tr>
+  <tr><td>Most important events in life occurred in the past or take place now</td><td>Most important events in life will occur in the future</td></tr>
+  <tr><td>Personal steadiness and stability: a good person is always the same</td><td>A good person adapts to the circumstances</td></tr>
+  <tr><td>There are universal guidelines about what is good and evil</td><td>What is good and evil depends upon the circumstances</td></tr>
+  <tr><td>Traditions are sacrosanct</td><td>Traditions are adaptable to changed circumstances</td></tr>
+  <tr><td>Family life guided by imperatives</td><td>Family life guided by shared tasks</td></tr>
+  <tr><td>Supposed to be proud of one’s country</td><td>Trying to learn from other countries</td></tr>
+  <tr><td>Service to others is an important goal</td><td>Thrift and perseverance are important goals</td></tr>
+  <tr><td>Social spending and consumption</td><td>Large savings quote, funds available for investment</td></tr>
+  <tr><td>Students attribute success and failure to luck</td><td>Students attribute success to effort and failure to lack of effort</td></tr>
+  <tr><td>Slow or no economic growth of poor countries</td><td>Fast economic growth of countries up till a level of prosperity</td></tr>
+</table></div>
+<p><strong>Géographie :</strong> long terme en Asie de l'Est, puis en Europe de l'Est et centrale ; moyen terme en Europe du Sud et du Nord et en Asie du Sud ; court terme aux États-Unis, en Australie, en Amérique latine, en Afrique et dans les pays musulmans.</p>
+
+<h3 id="ivr">6.6 <span class="t" lang="en">Indulgence versus Restraint</span></h3>
+<blockquote lang="en">« Indulgence stands for a society that allows relatively free gratification of basic and natural human desires related to enjoying life and having fun. Restraint stands for a society that controls gratification of needs and regulates it by means of strict social norms. »</blockquote>
+<p>Ajoutée en 2010 d'après Minkov, elle est plus ou moins <span class="t" lang="en">complementary</span> à l'orientation long / court terme, avec laquelle elle est <strong>faiblement corrélée négativement</strong>. Elle couvre des aspects connus de la recherche sur le bonheur. Scores pour 93 pays et régions.</p>
+<div class="exam"><strong>Indicateurs du cours (diapo 19) :</strong> <span class="t" lang="en">work-life balance</span> ; <span class="t" lang="en">the importance of freedom of speech</span> ; <span class="t" lang="en">the flexibility of sexual norms</span>.</div>
+<div class="tbl"><table lang="en">
+  <tr><th>Indulgence</th><th>Restraint</th></tr>
+  <tr><td>Higher percentage of people declaring themselves very happy</td><td>Fewer very happy people</td></tr>
+  <tr><td>A perception of personal life control</td><td>A perception of helplessness: what happens to me is not my own doing</td></tr>
+  <tr><td>Freedom of speech seen as important</td><td>Freedom of speech is not a primary concern</td></tr>
+  <tr><td>Higher importance of leisure</td><td>Lower importance of leisure</td></tr>
+  <tr><td>More likely to remember positive emotions</td><td>Less likely to remember positive emotions</td></tr>
+  <tr><td>In countries with educated populations, higher birthrates</td><td>In countries with educated populations, lower birthrates</td></tr>
+  <tr><td>More people actively involved in sports</td><td>Fewer people actively involved in sports</td></tr>
+  <tr><td>In countries with enough food, higher percentages of obese people</td><td>In countries with enough food, fewer obese people</td></tr>
+  <tr><td>In wealthy countries, lenient sexual norms</td><td>In wealthy countries, stricter sexual norms</td></tr>
+  <tr><td>Maintaining order in the nation is not given a high priority</td><td>Higher number of police officers per 100,000 population</td></tr>
+</table></div>
+<p><strong>Géographie :</strong> l'indulgence domine en Amérique du Nord et du Sud, en Europe de l'Ouest et dans une partie de l'Afrique subsaharienne ; la retenue en Europe de l'Est, en Asie et dans le monde musulman ; l'Europe méditerranéenne est au milieu.</p>
+</section>
+
+<section id="applications">
+<h2>7. Autres travaux et débats</h2>
+<p>En 1980, ce nouveau <span class="t" lang="en">paradigm</span> a suscité enthousiasme, mais aussi rejet, critiques et moqueries (Kuhn, 1970). Dans les années 1990, beaucoup l'avaient adopté et le débat portait sur le contenu et le nombre des dimensions.</p>
+<h3>Autour de l'individualisme</h3>
+<ul>
+  <li>C'est la dimension la mieux accueillie par les psychologues, surtout aux États-Unis, pays au score le plus élevé.</li>
+  <li>Certains ont cru que promouvoir l'individualisme développerait l'économie. La causalité est très probablement inverse : la <strong>richesse mène à l'individualisme</strong>.</li>
+  <li>Étudié au niveau individuel, il devient un trait de personnalité ; individualisme et collectivisme n'ont alors pas de raison d'être opposés. De même pour masculinité et féminité (Bem, 1974).</li>
+  <li>Oyserman et al. (2002) trouvent un autre classement des pays ; Schimmack et al. (2005) montrent une erreur de méthode : l'<span class="t" lang="en">acquiescence</span> (tendance à approuver) n'avait pas été contrôlée.</li>
+  <li>Triandis (1995) distingue individualisme horizontal et vertical ; pour Hofstede, <span class="t" lang="en">Power Distance</span> couvre déjà cet aspect.</li>
+</ul>
+<h3>Les modèles concurrents ou dérivés</h3>
+<div class="tbl"><table>
+  <tr><th>Travaux</th><th>Contenu</th><th>Jugement de Hofstede</th></tr>
+  <tr><td><strong>Schwartz</strong> (1994, 2001)</td><td>56 valeurs (d'après Rokeach), enseignants et étudiants dans plus de 50 pays. Au niveau des pays, sept dimensions : Embeddedness, Hierarchy, Mastery, Affective autonomy, Intellectual autonomy, Egalitarianism, Harmony</td><td>Application importante ; scores corrélés avec Individualism, Masculinity et Uncertainty Avoidance</td></tr>
+  <tr><td><strong><span class="t" lang="en">GLOBE</span></strong> (House, dès 1991)</td><td>Environ 17 000 managers, près de 1 000 organisations, trois secteurs, une soixantaine de sociétés. Neuf dimensions mesurées « <em>as is</em> » et « <em>should be</em> », soit 18 scores ; 78 questions</td><td>Ses 18 scores se réduisent à 5 méta-facteurs proches du modèle d'origine ; peu d'applications pratiques</td></tr>
+  <tr><td><strong>Trompenaars</strong> (1993)</td><td>Sept dimensions (cinq de Parsons &amp; Shils, deux de Kluckhohn &amp; Strodtbeck)</td><td>Deux facteurs seulement ressortent, liés à l'individualisme : les sept dimensions manquent de preuves empiriques</td></tr>
+  <tr><td><strong>Inglehart</strong> (WVS, 1997)</td><td>« Well-being versus survival » et « Secular-rational versus traditional authority »</td><td>Le premier recoupe Individualism et Masculinity ; le second est corrélé négativement avec Power Distance</td></tr>
+  <tr><td><strong>Minkov</strong> (2011)</td><td>Exclusionism / Universalism, Monumentalism / Flexumility, Industry / Indulgence (inversion de l'ancienne), et <span class="t" lang="en">Hypometropia versus Prudence</span>, fondée sur des statistiques nationales (meurtres, VIH, grossesses adolescentes, QI bas)</td><td>Utile pour valider les dimensions tirées d'enquêtes</td></tr>
+</table></div>
+<p><strong>GLOBE en détail :</strong> il garde les noms Power Distance et Uncertainty Avoidance (pas forcément leur sens), scinde Collectivism (Institutional / In-Group) et Masculinity-Femininity (Assertiveness / Gender Egalitarianism), renomme Long Term Orientation en Future Orientation et ajoute Humane Orientation et Performance Orientation. D'après Minkov &amp; Blagoev (2011), les deux dernières ne peuvent pas être validées.</p>
+</section>
+
+<section id="organisations">
+<h2>8. <span class="t" lang="en">Organizational cultures</span></h2>
+<p>Étude des années 1980 (Hofstede et al., 1990) dans <strong>20 organisations ou parties d'organisations aux Pays-Bas et au Danemark</strong>, d'un fabricant de jouets à des corps de police : entretiens ouverts, questionnaires, puis données mesurables. Résultat clé : de <strong>grandes différences de pratiques quotidiennes</strong> mais de faibles différences de valeurs. Six dimensions, à la base de recherche trop étroite pour être universelles :</p>
+<div class="tbl"><table>
+  <tr><th>Dimension</th><th>Sens</th></tr>
+  <tr><td>1. <span class="t" lang="en">Process-oriented versus results-oriented</span></td><td>Routines techniques et bureaucratiques, ou souci des résultats. Les cultures « fortes » (perçues de façon homogène) sont plus orientées résultats.</td></tr>
+  <tr><td>2. <span class="t" lang="en">Job-oriented versus employee-oriented</span></td><td>Responsabilité limitée à la performance, ou étendue au bien-être. Dépend de l'histoire (fondateurs, licenciements).</td></tr>
+  <tr><td>3. <span class="t" lang="en">Professional versus parochial</span></td><td>Identité tirée de la profession, ou de l'organisation (« cosmopolitan » / « local »).</td></tr>
+  <tr><td>4. <span class="t" lang="en">Open systems versus closed systems</span></td><td>Style de communication et facilité à accueillir les nouveaux. Seule dimension différant systématiquement entre Danois et Néerlandais.</td></tr>
+  <tr><td>5. <span class="t" lang="en">Tight versus loose control</span></td><td>Degré de formalité et de ponctualité ; dépend en partie de l'activité (banque ou agence de publicité).</td></tr>
+  <tr><td>6. <span class="t" lang="en">Pragmatic versus normative</span></td><td>Rapport flexible ou rigide à l'environnement, surtout aux clients.</td></tr>
+</table></div>
+<p>Le paradigme vaut aussi au niveau des métiers (Helmreich &amp; Merritt, 1998 : la culture au travail dans l'aviation et la médecine).</p>
+</section>
+
+<section id="futur">
+<h2>9. L'avenir du modèle</h2>
+<ul>
+  <li>Un monde qui change ne rend pas le paradigme inutile ; il aide à comprendre la logique des changements.</li>
+  <li>Une nouvelle dimension n'a de sens que si elle est conceptuellement et statistiquement indépendante, et validée par des mesures externes.</li>
+  <li>Les dimensions <strong>n'existent pas</strong> matériellement : ce sont des <span class="t" lang="en">constructs</span>, à ne pas réifier. La mémoire humaine étant limitée, Miller (1956) proposait 7 ± 2 catégories ; Hofstede préfère le moins.</li>
+  <li>À la critique « les scores IBM de 1970 sont périmés », il répond que les scores sont des <span class="t" lang="en">relative positions</span> et que les corrélations ne faiblissent pas. Les technologies touchent tous les pays ; le rang ne change que si l'un dépasse les autres, ce qui est rare (la Chine pourrait être un cas, à démontrer).</li>
+  <li>La modernisation technologique rapproche certains aspects mais n'efface pas la diversité, et peut l'accentuer.</li>
+  <li>Invalider le modèle demanderait 50 à 100 ans, ou des événements extrêmes. Beaucoup de différences étaient déjà visibles en 1900, 1800 ou 1700 ; elles pourraient jouer jusqu'en 2100 et au-delà.</li>
+</ul>
+</section>
+
+<section id="revision">
+<h2>10. Questions de révision</h2>
+<h3>Les blancs des diapos</h3>
+<details><summary lang="en">What are societal, national and gender cultures like, compared with occupational cultures?</summary><p lang="en">They are much deeper rooted in the human mind than occupational cultures acquired at school, or organizational cultures acquired on the job. They reside in (often unconscious) values and are difficult to change.</p></details>
+<details><summary lang="en">And occupational cultures?</summary><p lang="en">They reside rather in (visible and conscious) practices: the way people perceive what goes on in their organizational environment. They can change.</p></details>
+<details><summary lang="en">Which four issues did employees commonly face?</summary><ul lang="en"><li>dependence on superiors</li><li>need for rules and predictability</li><li>balance between individual goals and dependence on the company</li><li>balance between ego values and social values</li></ul></details>
+<details><summary lang="en">What was Hofstede's second observation?</summary><p lang="en">Their upbringing in their country presented its own profile of solutions, which was unique and distinct.</p></details>
+<details><summary lang="en">Indicators of each dimension?</summary><ul lang="en"><li><b>Power distance:</b> terms of address, the way power is made apparent, the form of government</li><li><b>Uncertainty avoidance:</b> willingness to adhere to rules, civic participation, general feeling of well-being</li><li><b>Individualism / collectivism:</b> delineation between the collective and the individual, outspokenness/transparency, clothing and social behaviours</li><li><b>Long-term / short-term:</b> focus on history, national pride, public and private spending</li><li><b>Indulgence / restraint:</b> work-life balance, importance of freedom of speech, flexibility of sexual norms</li></ul></details>
+<h3>Questions de discussion de l'article</h3>
+<ol lang="en">
+  <li>Find a newspaper article where cultural differences may have played a role: which of the six dimensions is most useful to understand it?</li>
+  <li>Think of the last culture shock you experienced: which dimension explains it best?</li>
+  <li>At an international meeting, compare participants' theories and ways of presenting: which dimension helps most?</li>
+  <li>Draw the culture profile of the country you grew up in on the six dimensions, then imagine how two people from two other countries would describe your culture.</li>
+</ol>
+<p class="meta"><span class="t" lang="en">Culture shock</span> : le moment où l'on découvre douloureusement qu'une personne née et formée ailleurs pense, ressent ou agit autrement que prévu.</p>
+</section>
+
+<section id="references">
+<h2>11. Références de l'article</h2>
+<p>Liste reprise de l'article ; la colonne de droite résume le rôle de chaque source (rédigée pour ce résumé).</p>
+<div class="tbl"><table>
+  <tr><th>Référence</th><th>Rôle dans l'article</th></tr>
+  <tr><td lang='en'>Adelman, I &amp; Morris, C. T. (1967). Society, politics and economic development: A quantitative approach. Baltimore, MA: Johns Hopkins University Press.</td><td>Développement des pays pauvres ; validation de Power Distance</td></tr>
+  <tr><td lang='en'>Bem, S. L. (1974). The measurement of psychological androgyny. Journal of Consulting and Clinical Psychology, 42, 155-62.</td><td>Masculinité et féminité au niveau individuel</td></tr>
+  <tr><td lang='en'>Blake, R. R. &amp; Mouton, J. S. (1964). The Managerial Grid. Houston TX: Gulf.</td><td>Orientation tâche ou employé chez les managers</td></tr>
+  <tr><td lang='en'>Cattell, R. B. (1949). The dimensions of culture patterns by factorization of national characters. Journal of Abnormal and Social Psychology, 44, 443-69.</td><td>Première analyse factorielle des nations</td></tr>
+  <tr><td lang='en'>Chinese Culture Connection (1987). Chinese values and the search for culture-free dimensions of culture. Journal of Cross-Cultural Psychology, 18, 143-64.</td><td>Origine de la 5e dimension</td></tr>
+  <tr><td lang='en'>Costa, P. T., Jr. &amp; McCrae, R. R. (1992). Revised NEO Personality Inventory (NEO-PI-R) and NEO Five-Factor Inventory (NEO-FFI) Professional Manual. Odessa, FL: Psychological Assessment Resources.</td><td>Test de personnalité Big Five</td></tr>
+  <tr><td lang='en'>Douglas, M. (1973). Natural Symbols: Explorations in Cosmology. Harmondsworth, UK: Penguin.</td><td>Classement « group / grid »</td></tr>
+  <tr><td lang='en'>Gregg, P. M. &amp; Banks, A. S. (1965). Dimensions of political systems: Factor analysis of a cross-polity survey. American Political Science Review, 59, 602-14.</td><td>Systèmes politiques ; validation de Power Distance</td></tr>
+  <tr><td lang='en'>Hall, E. T. (1976). Beyond culture. Garden City, NY: Anchor.</td><td>High-context / low-context</td></tr>
+  <tr><td lang='en'>Helmreich, R. L., &amp; Merritt, A. C. (1998). Culture at work in aviation and medicine: National, organizational and professional influences. Aldershot, Hants, UK: Ashgate.</td><td>Dimensions aux niveaux organisation et métier (aviation, médecine)</td></tr>
+  <tr><td lang='en'>Hofstede, G. (1980). Culture's Consequences: International Differences in Work-Related Values. Beverly Hills, CA: Sage.</td><td>Livre fondateur : quatre dimensions</td></tr>
+  <tr><td lang='en'>Hofstede, G. (1991). Cultures and Organizations: Software of the Mind. London, UK: McGraw-Hill.</td><td>Intègre la 5e dimension</td></tr>
+  <tr><td lang='en'>Hofstede, G. (2001). Culture's Consequences: Comparing Values, Behaviors, Institutions and Organizations across Nations. Thousand Oaks, CA: Sage (co-published in the PRC as Vol. 10 in the Shanghai Foreign Language Education Press SFLEP Intercultural Communication Reference Series, 2008)</td><td>Validations, revue des travaux</td></tr>
+  <tr><td lang='en'>Hofstede, G. (2006). What did GLOBE really measure? Researchers’ minds versus respondents’ minds. Journal of International Business Studies, 37, 882-96.</td><td>Réanalyse des données GLOBE</td></tr>
+  <tr><td lang='en'>Hofstede, G. (2010). The GLOBE debate: Back to relevance. Journal of International Business Studies, 41, 1339-46.</td><td>Débat sur GLOBE</td></tr>
+  <tr><td lang='en'>Hofstede, G. &amp; Bond, M. H. (1988). The Confucius connection: from cultural roots to economic growth. Organizational Dynamics, 16, 4-21.</td><td>Ajout de la 5e dimension</td></tr>
+  <tr><td lang='en'>Hofstede, G. &amp; Hofstede, G. J. (2005). Cultures and Organizations: Software of the Mind (Rev. 2nd ed.). New York: McGraw-Hill. For translations see www.geerthofstede.nl and “our books”.</td><td>Édition avec Gert Jan Hofstede</td></tr>
+  <tr><td lang='en'>Hofstede, G., Hofstede, G. J. &amp; Minkov, M. (2010). Cultures and Organizations: Software of the Mind (Rev. 3rd ed.). New York: McGraw-Hill. For translations see www.geerthofstede.nl and “our books”.</td><td>Six dimensions, scores des pays</td></tr>
+  <tr><td lang='en'>Hofstede, G. &amp; McCrae, R. R. (2004). Culture and personality revisited: Linking traits and dimensions of culture. Cross-Cultural Research, 38, 52-88.</td><td>Culture et personnalité</td></tr>
+  <tr><td lang='en'>Hofstede, G., Neuijen, B., Ohayv, D. D. &amp; Sanders, G. (1990). Measuring organizational cultures: A qualitative and quantitative study across twenty cases. Administrative Science Quarterly, 35, 286-316.</td><td>Étude des cultures d'organisation</td></tr>
+  <tr><td lang='en'>Hofstede, G. with Arrindell, W. A., Best, D. L., de Mooij, M. Hoppe, M. H., van de Vliert, E., van Rossum, J. H. A., Verweij, J., Vunderink, M. &amp; Williams, J. E. (1998). Masculinity and Femininity: The taboo dimension of national cultures. Thousand Oaks, CA: Sage.</td><td>Masculinité et féminité, dimension taboue</td></tr>
+  <tr><td lang='en'>House, R. J., Hanges, P. J., Javidan, M., Dorfman, P. W. &amp; Gupta, V. (Eds.). (2004). Culture, leadership, and organizations: The GLOBE study of 62 societies. Thousand Oaks, CA: Sage.</td><td>Projet GLOBE</td></tr>
+  <tr><td lang='en'>Inglehart, R. (1997). Modernization and postmodernization: Cultural, economic, and political change in 43 societies. Princeton, NJ: Princeton University Press.</td><td>Deux facteurs tirés du WVS</td></tr>
+  <tr><td lang='en'>Inkeles, A. &amp; Levinson, D. J. (1969). National character: The study of modal personality and sociocultural systems. In G. Lindzey &amp; E. Aronson (Eds.), The Handbook of Social Psychology IV (pp. 418-506). New York: McGraw-Hill (first published 1954).</td><td>Trois « standard analytic issues »</td></tr>
+  <tr><td lang='en'>Kim, U, Triandis, H. C., Kagitçibasi, C., Choi, S. C., &amp; Yoon, G. (Eds.). (1994), Individualism and collectivism: Theory, method and applications. Thousand Oaks, CA: Sage.</td><td>Travaux sur individualisme et collectivisme</td></tr>
+  <tr><td lang='en'>Kirkman, B. L., Lowe, K. B., &amp; Gibson, C. B. (2006). A quarter century of Culture’s Consequences: A review of empirical research incorporating Hofstede’s cultural values framework. Journal of International Business Studies, 37, 285-320.</td><td>Confusion fréquente des niveaux d'analyse</td></tr>
+  <tr><td lang='en'>Kluckhohn, C. (1962). Universal categories of culture. In S. Tax (Ed.), Anthropology today: Selections (pp. 304-20). Chicago, IL: University of Chicago Press (first published 1952).</td><td>Catégories universelles de la culture</td></tr>
+  <tr><td lang='en'>Kluckhohn, F. R. &amp; Strodtbeck, F. L. (1961). Variations in value orientations. Westport, CT: Greenwood Press.</td><td>Cinq orientations de valeurs</td></tr>
+  <tr><td lang='en'>Kuhn, T. S. (1970). The structure of scientific revolutions (2nd ed.). Chicago, IL: University of Chicago Press.</td><td>Réception d'un nouveau paradigme</td></tr>
+  <tr><td lang='en'>Levitin, T. (1973). Values. In J. P. Robinson &amp; P. R. Shaver (Eds.), Measures of social psychological attitudes (pp. 489-502). Ann Arbor, MI: University of Michigan, Institute for Social Research, Survey Research Center.</td><td>Les dimensions sont des constructions mentales</td></tr>
+  <tr><td lang='en'>Lynn, R. (1971). Personality and National Character. Oxford, UK: Pergamon Press.</td><td>Santé mentale et personnalité nationale</td></tr>
+  <tr><td lang='en'>Lynn, R. &amp; Hampson, S. L. (1975). National differences in extraversion and neuroticism. British Journal of Social and Clinical Psychology, 14, 223-240.</td><td>Validation d'Uncertainty Avoidance</td></tr>
+  <tr><td lang='en'>Merton, R. K. (1968[1949]). Social Theory and Social Structure. New York: Free Press.</td><td>Opposition « local / cosmopolitan »</td></tr>
+  <tr><td lang='en'>Miller, G. A. (1956). The magical number seven, plus or minus two: Some limits on our capacity for processing information. Psychological Review, 63, 81-97.</td><td>Limite du nombre de catégories (7 ± 2)</td></tr>
+  <tr><td lang='en'>Minkov, M. (2007). What makes us different and similar: A new interpretation of the World Values Survey and other cross-cultural data. Sofia, Bulgaria: Klasika i Stil.</td><td>Nouvelles dimensions tirées du WVS</td></tr>
+  <tr><td lang='en'>Minkov, M. (2011). Cultural differences in a globalizing world. Bingley, UK: Emerald.</td><td>Dimensions recalculées, hypometropia</td></tr>
+  <tr><td lang='en'>Minkov, M. &amp; Blagoev, V. (2011). What do Project GLOBE’s cultural dimensions reflect? An empirical perspective. Asia Pacific Business Review online at http://dx.doi.org/10.1080/13602381.2010.496292 .</td><td>Validation des dimensions GLOBE</td></tr>
+  <tr><td lang='en'>Oyserman, D., Coon, H. M. &amp; Kemmelmeier, M. (2002). Rethinking Individualism and Collectivism: Evaluation of Theoretical Assumptions and Meta-Analyses. Psychological Bulletin, 128, 3-72.</td><td>Individualisme au niveau individuel</td></tr>
+  <tr><td lang='en'>Parsons, T. &amp; Shils, E. A. (1951). Toward a general theory of action. Cambridge, MA: Harvard University Press.</td><td>Cinq « pattern variables »</td></tr>
+  <tr><td lang='en'>Peters, T. J. &amp; Waterman, R. H., Jr. (1982). In search of excellence: Lessons from America’s best-run companies. New York: Harper &amp; Row.</td><td>Cultures fortes et résultats</td></tr>
+  <tr><td lang='en'>Rokeach, M. (1972). Beliefs, attitudes and values: A theory of organization and change. San Francisco, CA: Jossey-Bass.</td><td>Base de la liste de valeurs de Schwartz</td></tr>
+  <tr><td lang='en'>Rokeach, M. (1973). The nature of human values. New York: Free Press.</td><td>Base de la liste de valeurs de Schwartz</td></tr>
+  <tr><td lang='en'>Schimmack, U., Oishi, S. &amp; Diener, E. (2005). Individualism: A valid and important dimension of cultural differences between nations. Personality and Social Psychology Review, 9, 17-31.</td><td>Corrige l'erreur d'Oyserman et al.</td></tr>
+  <tr><td lang='en'>Schwartz, S. H. (1994). Beyond individualism/collectivism: New cultural dimensions of values. In U. Kim, H. C. Triandis, C. Kagitçibasi, S. C. Choi &amp; G. Yoon (Eds.), Individualism and Collectivism: Theory, Method and Applications (pp. 85-119). Thousand Oaks, CA: Sage.</td><td>Sept dimensions au niveau des pays</td></tr>
+  <tr><td lang='en'>Schwartz, S. H. &amp; Bardi, A. (2001). Value hierarchies across culture: Taking a similarities perspective. Journal of Cross-Cultural Psychology, 32, 268-290.</td><td>Modèle de valeurs de Schwartz</td></tr>
+  <tr><td lang='en'>Smith, P. B., Trompenaars, F. &amp; Dugan, S. (1995). The Rotter locus of control scale in 43 countries: A test of cultural relativity. International Journal of Psychology, 30, 377- 400.</td><td>Analyse des données de Trompenaars</td></tr>
+  <tr><td lang='en'>Smith, P. B., Dugan, S. &amp; Trompenaars, F. (1996). National culture and the values of organizational employees: A dimensional analysis across 43 nations. Journal of Cross-Cultural Psychology, 27, 231-264.</td><td>Analyse des données de Trompenaars</td></tr>
+  <tr><td lang='en'>Smith, P. B., Peterson, M. F. &amp; Schwartz, S. H. (2002) Cultural values, sources of guidance, and their relevance to managerial behavior: A 47-nation study. Journal of Cross-Cultural Psychology, 33, 188-208.</td><td>Scores de pays issus de Trompenaars</td></tr>
+  <tr><td lang='en'>Triandis, H. C. (1995). Individualism and Collectivism. Boulder, CO: Westview.</td><td>Individualisme horizontal ou vertical</td></tr>
+  <tr><td lang='en'>Triandis, H. C. (2004). The many dimensions of culture. Academy of Management Executive, 18, 88-93.</td><td>Plaide pour davantage de dimensions</td></tr>
+  <tr><td lang='en'>Trompenaars, F. (1993). Riding the Waves of Culture: Understanding Cultural Diversity in Business. London, UK: Economist Books.</td><td>Modèle à sept dimensions</td></tr>
+  <tr><td lang='en'>World Values Survey (ongoing). Online at www.worldvaluessurvey.org .</td><td>Source des 5e (nouvelle version) et 6e dimensions</td></tr>
+</table></div>
+</section>
+
+<section id="notions">
+<h2>12. Notions clés (EN → FR)</h2>
+<div class="tbl"><table>
+  <tr><th>Terme à retenir</th><th>Sens en français</th></tr>
+  <tr><td><span class="t" lang="en">collective programming of the mind</span></td><td>programmation mentale collective : la définition de la culture</td></tr>
+  <tr><td><span class="t" lang="en">level of aggregation</span></td><td>niveau auquel on analyse (individu, organisation, société)</td></tr>
+  <tr><td><span class="t" lang="en">societal / occupational / organizational culture</span></td><td>culture d'une société / d'un métier / d'une organisation</td></tr>
+  <tr><td><span class="t" lang="en">values</span> / <span class="t" lang="en">practices</span></td><td>préférences profondes / façons de faire visibles</td></tr>
+  <tr><td><span class="t" lang="en">dimension</span></td><td>aspect d'une culture mesurable par rapport aux autres</td></tr>
+  <tr><td><span class="t" lang="en">power distance</span></td><td>distance hiérarchique</td></tr>
+  <tr><td><span class="t" lang="en">uncertainty avoidance</span></td><td>évitement de l'incertitude (pas du risque)</td></tr>
+  <tr><td><span class="t" lang="en">tolerance for ambiguity</span></td><td>tolérance à l'ambiguïté</td></tr>
+  <tr><td><span class="t" lang="en">unstructured situations</span></td><td>situations nouvelles, inhabituelles</td></tr>
+  <tr><td><span class="t" lang="en">individualism</span> / <span class="t" lang="en">collectivism</span></td><td>intégration faible / forte dans des groupes</td></tr>
+  <tr><td><span class="t" lang="en">in-group</span> / <span class="t" lang="en">out-group</span></td><td>groupe d'appartenance / les autres</td></tr>
+  <tr><td><span class="t" lang="en">long-term / short-term orientation</span></td><td>orientation vers l'avenir / vers le présent et le passé</td></tr>
+  <tr><td><span class="t" lang="en">thrift</span> / <span class="t" lang="en">perseverance</span></td><td>épargne, frugalité / persévérance</td></tr>
+  <tr><td><span class="t" lang="en">indulgence</span> / <span class="t" lang="en">restraint</span></td><td>satisfaction libre / régulée des désirs</td></tr>
+  <tr><td><span class="t" lang="en">gratification</span></td><td>satisfaction d'un désir ou d'un besoin</td></tr>
+  <tr><td><span class="t" lang="en">ecological factor analysis</span></td><td>analyse factorielle sur des moyennes de groupes</td></tr>
+  <tr><td><span class="t" lang="en">matched samples</span></td><td>échantillons identiques sauf pour le critère étudié</td></tr>
+  <tr><td><span class="t" lang="en">stereotyping</span></td><td>attribuer le score d'un pays à un individu : à éviter</td></tr>
+</table></div>
+</section>
+
+<section id="remarques">
+<h2>13. Points de vigilance</h2>
+<div class="note"><ul>
+  <li><strong>Quatre puis six :</strong> la diapo 8 dit que Hofstede a développé son modèle à partir des quatre problèmes et défini six dimensions. D'après l'article, les quatre problèmes ont donné <strong>quatre</strong> dimensions (1980) ; la 5<sup>e</sup> vient des travaux de Bond, la 6<sup>e</sup> de ceux de Minkov.</li>
+  <li><strong>Practices :</strong> organisational (article) ou occupational (diapo 4), voir <a href="#culture">section 3</a>.</li>
+  <li><strong>Indulgence :</strong> la diapo 18 dit qu'elle « correlates negatively » ; l'article précise <strong>faiblement</strong> (« <em>weakly negatively correlated</em> »).</li>
+  <li><strong>Coquilles des diapos :</strong> « <em>one group of category</em> » (lire <em>group or category</em>), « <em>six dimension</em> », « <em>by the followers and much as</em> » (lire <em>as much as</em>), « <em>complimentary</em> » (lire <em>complementary</em>).</li>
+</ul></div>
+</section>
+
+</main>
+</div>
+<script>
+(function () {
+  var toc = document.querySelector("details.toc");
+  if (!toc) return;
+  toc.open = matchMedia("(min-width: 901px)").matches;
+  toc.addEventListener("click", function (e) {
+    if (e.target.tagName === "A" && !matchMedia("(min-width: 901px)").matches) toc.open = false;
+  });
+})();
+</script>
+</body>
+</html>

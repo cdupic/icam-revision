@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1 — Intercultural competence : vue d'ensemble (Arasaratnam-Smith, 2017)</title>
+<style>
+  :root{
+    --bg:#f6f5f1; --card:#fff; --ink:#1f2328; --mut:#5b626b; --line:#dcd9d0;
+    --acc:#1f5f8b; --acc-soft:#e7f0f7; --warn:#8a5a00; --warn-soft:#fdf3dc;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#15171a; --card:#1d2024; --ink:#e6e6e3; --mut:#a1a8b0; --line:#34393f;
+      --acc:#7fbbe6; --acc-soft:#1d2d3a; --warn:#e8c06a; --warn-soft:#332a14; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Segoe UI",system-ui,sans-serif}
+  .wrap{display:grid;grid-template-columns:240px minmax(0,820px);gap:36px;max-width:1140px;margin:0 auto;padding:28px 20px 80px}
+  nav{position:sticky;top:20px;align-self:start;font-size:14px;max-height:calc(100vh - 40px);overflow:auto}
+  nav ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+  nav a{display:block;padding:4px 12px;color:var(--mut);text-decoration:none}
+  nav a:hover{color:var(--acc);background:var(--acc-soft)}
+  nav .sub a{padding-left:24px;font-size:13px}
+  header{margin-bottom:28px}
+  h1{font-size:30px;line-height:1.25;margin:0 0 6px}
+  h2{font-size:22px;margin:42px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--acc)}
+  h3{font-size:18px;margin:30px 0 8px;color:var(--acc)}
+  h4{font-size:16px;margin:18px 0 6px}
+  .meta{color:var(--mut);margin:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:14px 0}
+  .key{border-left:5px solid var(--acc);background:var(--acc-soft);border-radius:0 8px 8px 0;padding:12px 18px;margin:16px 0}
+  .note{border-left:5px solid var(--warn);background:var(--warn-soft);border-radius:0 8px 8px 0;padding:12px 18px;margin:16px 0;font-size:15px}
+  .note strong:first-child{color:var(--warn)}
+  .tbl{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--card)}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--acc-soft)}
+  figure{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+  figcaption{font-size:13.5px;color:var(--mut);margin-top:10px}
+  svg{width:100%;height:auto;display:block;font-family:inherit}
+  svg .box{fill:var(--acc-soft);stroke:var(--acc);stroke-width:1.2}
+  svg text{fill:var(--ink);font-size:13px}
+  svg text.b{font-weight:700}
+  svg text.s{font-size:11.5px;fill:var(--mut)}
+  svg .ar{stroke:var(--mut);stroke-width:1.4;fill:none}
+  svg .head{fill:var(--mut)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .grid .card{margin:0}
+  .stages{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .stages div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card);font-size:14px}
+  .stages b{display:block}
+  .timeline{list-style:none;padding:0;margin:0 0 0 8px;border-left:3px solid var(--acc)}
+  .timeline li{position:relative;padding:0 0 14px 20px}
+  .timeline li::before{content:"";position:absolute;left:-8px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--acc)}
+  .timeline b{color:var(--acc)}
+  em.en{color:var(--mut);font-style:italic}
+  .t{color:var(--acc);font-weight:600}
+  @media (max-width:900px){ .wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;max-height:none} .stages{grid-template-columns:1fr} }
+  @media print{ nav{display:none} .wrap{display:block;padding:0} body{background:#fff;font-size:11pt} figure,.card,tr{break-inside:avoid} }
+</style>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="theme-color" content="#0f6b52">
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js");</script><style>
+.bar{display:flex;gap:6px;flex-basis:100%;width:100%;padding:8px 12px;background:#0f6b52;font:600 14px/1.2 system-ui,"Segoe UI",sans-serif}
+.bar a{color:#fff;text-decoration:none;padding:7px 10px;border-radius:6px;white-space:nowrap}
+.bar a.here{background:rgba(255,255,255,.2)}
+@media print{.bar{display:none}}
+</style><style>
+details.toc{background:none;border:0;padding:0;margin:0}
+details.toc>summary{cursor:pointer;font-weight:600;padding:6px 12px}
+@media (min-width:901px){details.toc>summary{display:none}}
+@media (max-width:900px){.wrap{padding:16px 14px 60px;gap:16px}details.toc{border:1px solid var(--line);border-radius:8px;padding:4px}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="../index.html">‹ Accueil</a><a href="../cours/week1.html" class="here">Cours</a><a href="../fiches/week1.html">Fiche</a><a href="../quiz/index.html?w=w1">Questions</a></div>
+<div class="wrap">
+
+<nav aria-label="Sommaire"><details class="toc"><summary>Sommaire</summary>
+<ol>
+  <li><a href="#fiche">1. Fiche du texte</a></li>
+  <li><a href="#essentiel">2. L'essentiel</a></li>
+  <li><a href="#contexte">3. Contexte et posture</a></li>
+  <li><a href="#histoire">4. Histoire du champ</a></li>
+  <li><a href="#definitions">5. Termes et définitions</a></li>
+  <li><a href="#modeles">6. Les modèles</a></li>
+  <li class="sub"><a href="#deardorff">Deardorff</a></li>
+  <li class="sub"><a href="#imicc">IMICC</a></li>
+  <li class="sub"><a href="#fantini">Fantini</a></li>
+  <li class="sub"><a href="#byram">Byram</a></li>
+  <li class="sub"><a href="#dmis">Bennett (DMIS)</a></li>
+  <li class="sub"><a href="#aum">Gudykunst (AUM)</a></li>
+  <li class="sub"><a href="#comparaison">Comparaison</a></li>
+  <li><a href="#enjeux">7. Enjeux et défis</a></li>
+  <li><a href="#references">8. Références</a></li>
+  <li><a href="#glossaire">9. Notions clés EN → FR</a></li>
+  <li><a href="#remarques">10. Coquilles du texte</a></li>
+</ol>
+</details></nav>
+
+<main>
+<header>
+  <p class="meta">ICAM · ZHAW · Week 1 · Résumé de lecture</p>
+  <h1>Intercultural competence : une vue d'ensemble</h1>
+  <p class="meta">D'après Lily A. Arasaratnam-Smith, <em>Intercultural competence: An overview</em> (chapitre 1, 2017)</p>
+  <p class="meta">Les notions clés sont données en anglais, comme dans le texte : <span class="t" lang="en">elles apparaissent ainsi</span>. Traductions en section 9.</p>
+</header>
+
+<!-- 1 -->
+<section id="fiche">
+<h2>1. Fiche du texte</h2>
+<div class="tbl"><table>
+  <tr><th>Auteure</th><td>Lily A. Arasaratnam-Smith, Alphacrucis College</td></tr>
+  <tr><th>Titre</th><td>Chapitre 1, « Intercultural competence: An overview »</td></tr>
+  <tr><th>Ouvrage</th><td>Deardorff, D. K. &amp; Arasaratnam-Smith, L. A. (dir.) (2017). <em>Intercultural Competence in Higher Education. International Approaches, Assessment and Application</em>. Londres : Routledge / Taylor &amp; Francis, p. 7-18.</td></tr>
+  <tr><th>Nature</th><td>Chapitre introductif : état de l'art synthétique (histoire, définitions, modèles, défis), sans nouvelle étude empirique.</td></tr>
+  <tr><th>Place dans le livre</th><td>Il pose le cadre théorique des études de cas qui suivent, consacrées à l'enseignement supérieur.</td></tr>
+</table></div>
+<p class="meta">La référence complète de l'ouvrage provient d'une note ajoutée dans le PDF.</p>
+</section>
+
+<!-- 2 -->
+<section id="essentiel">
+<h2>2. L'essentiel</h2>
+<div class="key">
+<strong>Idée directrice :</strong> l'<span class="t" lang="en">intercultural competence</span> est un champ de recherche ancien, interdisciplinaire et devenu mûr. Il n'a cependant ni vocabulaire unifié ni <span class="t" lang="en">grand theory</span>. Il faut la penser de façon <span class="t" lang="en">holistic</span> (pas seulement comme une aptitude individuelle) et rester lucide sur les biais culturels de la recherche elle-même.
+</div>
+<ul>
+  <li>Deux critères reviennent partout : l'<span class="t" lang="en">effectiveness</span> (atteindre ses buts dans l'échange) et l'<span class="t" lang="en">appropriateness</span> (le faire d'une manière acceptable pour l'autre).</li>
+  <li>On lui reconnaît généralement trois dimensions : <span class="t" lang="en">cognitive</span> (savoir), <span class="t" lang="en">affective</span> (ressentir, attitudes) et <span class="t" lang="en">behavioural</span> (agir).</li>
+  <li>Une interaction engage au moins deux personnes, leurs visions culturelles du monde et un <strong>contexte</strong>.</li>
+  <li>Il existe de nombreux modèles (<span class="t" lang="en">compositional</span>, <span class="t" lang="en">causal</span>, <span class="t" lang="en">developmental</span>…) ; plusieurs sont solides et testés, aucun ne fait autorité sur tous.</li>
+  <li>La développer est un <span class="t" lang="en">lifelong commitment</span> : une formation courte fait progresser mais ne rend pas « compétent ».</li>
+</ul>
+</section>
+
+<!-- 3 -->
+<section id="contexte">
+<h2>3. Contexte et posture de l'auteure</h2>
+<h3>Ce qu'elle annonce d'emblée</h3>
+<p>Le champ doit beaucoup à la sociologie, à l'anthropologie, à la psychologie, aux sciences de l'éducation et à la communication. L'auteure précise les limites de son propre point de vue :</p>
+<ul>
+  <li>elle connaît surtout la <strong>recherche en communication</strong> ;</li>
+  <li>elle s'appuie sur des travaux <strong>publiés en anglais</strong> ;</li>
+  <li>la partie sur les débuts du champ porte surtout sur les travaux <strong>des États-Unis</strong>.</li>
+</ul>
+<p>Son panorama se veut donc représentatif, <strong>mais pas exhaustif</strong>. Cette prudence annonce la critique finale : la recherche est marquée par le monde développé et anglophone.</p>
+
+<h3>Le contexte du livre</h3>
+<p>Le volume traite de l'<span class="t" lang="en">intercultural competence</span> dans l'<strong>enseignement supérieur</strong> (approches internationales, évaluation, application). Les deux directrices de l'ouvrage sont elles-mêmes autrices de modèles présentés ici : Darla K. Deardorff (modèle de processus) et Arasaratnam-Smith (IMICC). Le chapitre présente en priorité leurs modèles et ceux mobilisés par les études de cas.</p>
+<div class="note"><strong>Remarque de lecture (hors texte) :</strong> ce choix est annoncé ouvertement, mais il faut s'en souvenir : la sélection des modèles n'est pas neutre ni complète, et l'auteure en évalue un qui est le sien.</div>
+</section>
+
+<!-- 4 -->
+<section id="histoire">
+<h2>4. Brève histoire du champ</h2>
+<ul class="timeline">
+  <li><b>Années 1930 — les prémices.</b> Aux États-Unis, Rachel D. DuBois contribue aux programmes d'<span class="t" lang="en">intercultural education</span> et fonde plusieurs groupes favorisant la compréhension entre communautés culturelles.</li>
+  <li><b>1959 — deux jalons.</b> Le psychologue Robert W. White définit la <span class="t" lang="en">competence</span> comme la capacité d'un organisme à interagir efficacement avec son environnement. L'anthropologue Edward T. Hall (1914-2009) publie <em>The Silent Language</em>, qui influencera fortement la suite.</li>
+  <li><b>Années 1960 — les expatriés.</b> Des études sur les Américains en service à l'étranger (notamment le Peace Corps : Ezekiel 1968, Smith 1966 ; voir aussi Gardner 1962) dégagent des qualités utiles : <span class="t" lang="en">flexibility</span>, <span class="t" lang="en">stability</span>, <span class="t" lang="en">curiosity</span>, <span class="t" lang="en">sensitivity</span>.</li>
+  <li><b>Années 1970 — la conceptualisation.</b> On parle de <span class="t" lang="en">cross-cultural effectiveness</span> (Ruben, Askling &amp; Kealey, 1977). Des mesures quantitatives sont développées (Hammer, Gudykunst &amp; Wiseman, 1978 ; Ruben &amp; Kealey, 1979). <span class="t" lang="en">Flexibility</span>, <span class="t" lang="en">openness</span> et <span class="t" lang="en">curiosity</span> ressortent comme facteurs clés d'adaptation. L'<em>International Journal of Intercultural Relations</em> (IJIR) naît à la fin de la décennie.</li>
+  <li><b>Années 1980 — les instruments.</b> Les outils d'évaluation se raffinent (Dinges 1983, Bennett 1986, Hammer 1987). L'<span class="t" lang="en">intercultural communication</span> est étudiée comme un échange entre deux individus de cultures (nationales) différentes. La définition de la <span class="t" lang="en">communication competence</span> par Spitzberg &amp; Cupach (1984), <span class="t" lang="en">effective and appropriate communication</span>, devient fondatrice. En 1989, l'IJIR consacre un numéro spécial au sujet.</li>
+  <li><b>Années 1990 — les théories.</b> Plusieurs théories paraissent, dont beaucoup sont encore utilisées.</li>
+  <li><b>Années 2000 à 2015 — l'essor interdisciplinaire.</b> Les contributions se multiplient (synthèse jusqu'à 2009 : Spitzberg &amp; Changnon). En 2015, soit environ 25 ans après 1989, l'IJIR publie un nouveau numéro spécial, avec des commentaires d'Arasaratnam et de Deardorff, des réflexions d'auteurs de 1989 et de nouvelles recherches de diverses disciplines.</li>
+</ul>
+</section>
+
+<!-- 5 -->
+<section id="definitions">
+<h2>5. Termes et définitions</h2>
+<h3>Une prolifération d'étiquettes</h3>
+<p>L'intérêt de nombreuses disciplines, qui se citent peu entre elles (Arasaratnam, 2014), a produit une multitude de termes et une certaine confusion.</p>
+<div class="tbl"><table>
+  <tr><th>Terme anglais</th><th>Ce qu'en dit le chapitre</th></tr>
+  <tr><td><em>intercultural communication competence</em> / <em>intercultural effectiveness</em></td><td>Employés de façon interchangeable (Bradford, Allen &amp; Beisser, 2000).</td></tr>
+  <tr><td><em>cultural competence</em></td><td>Terme usuel en médecine et disciplines voisines.</td></tr>
+  <tr><td><em>intercultural sensitivity</em></td><td>Parfois utilisé comme synonyme, mais la sensibilité est une composante nécessaire, pas l'équivalent de la <span class="t" lang="en">competence</span> (Chen &amp; Starosta, 2000).</td></tr>
+  <tr><td><em>acculturation, adaptation, multiculturalism</em></td><td>Parfois confondus avec l'<span class="t" lang="en">intercultural competence</span>, peut-être à cause des origines dans les études d'acculturation ; ce sont des concepts distincts (Arasaratnam, 2016).</td></tr>
+  <tr><td><em>cross-cultural effectiveness / competence, intercultural adaptation</em></td><td>Appellations employées dans les travaux des années 1970.</td></tr>
+</table></div>
+
+<h3>Qu'est-ce que l'<span class="t" lang="en">intercultural competence</span> ?</h3>
+<div class="key">
+<strong>Définition retenue (Spitzberg &amp; Changnon, 2009, p. 7) :</strong> <span lang="en">« intercultural competence is the appropriate and effective management of interaction between people who … represent different or divergent affective, cognitive, and behavioral orientations to the world »</span><br><span class="meta">En clair : gérer de façon appropriée et efficace l'interaction entre des personnes dont les façons de ressentir, de penser et d'agir diffèrent.</span>
+</div>
+<p>L'auteure insiste sur une lecture <span class="t" lang="en">holistic</span> : la <span class="t" lang="en">competence</span> ne se réduit pas aux capacités d'un individu. Elle dépend aussi de la perception et des capacités de l'interlocuteur, des visions culturelles du monde et des paramètres du contexte.</p>
+<p><strong>Débat :</strong> certains chercheurs jugent que le champ, et les relations interculturelles en général, ont une coloration nettement <span class="t" lang="en">individualistic</span> qui néglige des perspectives plus larges (voir le dialogue collectif d'Alexander et al., 2014).</p>
+</section>
+
+<!-- 6 -->
+<section id="modeles">
+<h2>6. Les modèles et cadres théoriques</h2>
+<p>Depuis les années 1960, on cherche à identifier les <strong>variables</strong> qui contribuent à la <span class="t" lang="en">competence</span> et la manière dont elles <strong>interagissent</strong>. Il en résulte des modèles <span class="t" lang="en">compositional</span>, <span class="t" lang="en">causal</span>, <span class="t" lang="en">developmental</span>, etc. Aucune <span class="t" lang="en">overarching grand theory</span> n'existe encore.</p>
+<p class="meta">Les schémas ci-dessous sont redessinés et traduits, de façon simplifiée, à partir des figures 1.1 à 1.6 du chapitre.</p>
+
+<!-- Deardorff -->
+<h3 id="deardorff">6.1 <span class="t" lang="en">Process Model of Intercultural Competence</span> (Deardorff, 2006)</h3>
+<p><strong>Origine :</strong> une étude <span class="t" lang="en">Delphi methodology</span> auprès de 23 experts de l'interculturel (méthode consistant à consulter des experts par tours successifs pour dégager un consensus — précision hors texte). Les composantes identifiées forment d'abord un <span class="t" lang="en">compositional model</span>, puis un <span class="t" lang="en">process model</span>.</p>
+<figure>
+<svg viewBox="0 0 760 400" role="img" aria-label="Cycle: requisite attitudes, knowledge and skills, internal outcome, external outcome">
+  <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0,0L10,5L0,10z"/></marker></defs>
+  <rect class="box" x="10" y="20" width="270" height="140" rx="8"/>
+  <text class="b" x="24" y="44">Requisite attitudes</text>
+  <text x="24" y="70">• Respect (valuing other cultures)</text>
+  <text x="24" y="92">• Openness (withholding judgment)</text>
+  <text x="24" y="114">• Curiosity &amp; discovery</text>
+  <text x="36" y="134">(tolerating ambiguity)</text>
+  <rect class="box" x="480" y="20" width="270" height="160" rx="8"/>
+  <text class="b" x="494" y="44">Knowledge &amp; comprehension</text>
+  <text x="494" y="66">• Cultural self-awareness</text>
+  <text x="494" y="86">• Deep cultural knowledge</text>
+  <text x="494" y="106">• Sociolinguistic awareness</text>
+  <text class="b" x="494" y="130">Skills</text>
+  <text x="494" y="150">• To listen, observe &amp; evaluate</text>
+  <text x="494" y="170">• To analyze, interpret &amp; relate</text>
+  <rect class="box" x="480" y="250" width="270" height="130" rx="8"/>
+  <text class="b" x="494" y="276">Internal outcome</text>
+  <text x="494" y="302">Informed frame of reference shift:</text>
+  <text x="494" y="322">adaptability, flexibility, empathy,</text>
+  <text x="494" y="342">ethnorelative view</text>
+  <rect class="box" x="10" y="250" width="270" height="130" rx="8"/>
+  <text class="b" x="24" y="276">External outcome</text>
+  <text x="24" y="302">Effective &amp; appropriate</text>
+  <text x="24" y="322">communication &amp; behavior in an</text>
+  <text x="24" y="342">intercultural situation</text>
+  <path class="ar" d="M285,70 L475,70" marker-end="url(#m)"/>
+  <path class="ar" d="M615,185 L615,245" marker-end="url(#m)"/>
+  <path class="ar" d="M475,315 L285,315" marker-end="url(#m)"/>
+  <path class="ar" d="M100,245 L100,165" marker-end="url(#m)"/>
+  <path class="ar" d="M210,162 L210,245" marker-end="url(#m)"/>
+  <path class="ar" d="M478,150 L250,246" marker-end="url(#m)"/>
+  <text class="s" x="345" y="62">Individual</text>
+  <text class="s" x="320" y="150">Process orientation</text>
+  <text class="s" x="355" y="335">Interaction</text>
+</svg>
+<figcaption>D'après la fig. 1.1. Le cycle va des attitudes aux résultats puis recommence ; des raccourcis mènent directement des attitudes, ou des savoirs et aptitudes, au résultat externe.</figcaption>
+</figure>
+<p><strong>Évaluation :</strong> Deardorff préconise une <span class="t" lang="en">progressive assessment</span>, avec plusieurs techniques qualitatives et quantitatives, en réfléchissant au <strong>but</strong> de l'évaluation et pas seulement à son type.</p>
+<p><strong>Portée :</strong> très influent dans l'enseignement supérieur international ; cadre central de plusieurs études de cas du livre.</p>
+
+<!-- IMICC -->
+<h3 id="imicc">6.2 <span class="t" lang="en">Integrated Model of Intercultural Communication Competence</span> — IMICC (Arasaratnam, 2006)</h3>
+<p><strong>Origine :</strong> 37 participants de 15 pays ont décrit un « communicateur interculturel compétent ». Une <span class="t" lang="en">semantic network analysis</span> (Arasaratnam &amp; Doerfel, 2005) a dégagé cinq variables communes : <span class="t" lang="en">empathy</span>, <span class="t" lang="en">experience</span>, <span class="t" lang="en">motivation</span>, <span class="t" lang="en">listening</span>, <span class="t" lang="en">positive attitude towards other cultures</span>.</p>
+<figure>
+<svg viewBox="0 0 760 330" role="img" aria-label="IMICC causal model: empathy, experience/training, global attitude, motivation, interaction involvement, ICC">
+  <rect class="box" x="30" y="130" width="140" height="40" rx="6"/><text x="100" y="155" text-anchor="middle">Empathy</text>
+  <rect class="box" x="10" y="230" width="180" height="40" rx="6"/><text x="100" y="255" text-anchor="middle">Experience / training</text>
+  <rect class="box" x="270" y="230" width="140" height="40" rx="6"/><text x="340" y="255" text-anchor="middle">Global attitude</text>
+  <rect class="box" x="450" y="230" width="120" height="40" rx="6"/><text x="510" y="255" text-anchor="middle">Motivation</text>
+  <rect class="box" x="360" y="55" width="190" height="40" rx="6"/><text x="455" y="80" text-anchor="middle">Interaction involvement</text>
+  <rect class="box" x="640" y="160" width="100" height="40" rx="6"/><text class="b" x="690" y="185" text-anchor="middle">ICC</text>
+  <path class="ar" d="M100,130 L100,20 L690,20 L690,156" marker-end="url(#m)"/>
+  <path class="ar" d="M170,140 L356,85" marker-end="url(#m)"/>
+  <path class="ar" d="M170,160 L285,228" marker-end="url(#m)"/>
+  <path class="ar" d="M190,250 L266,250" marker-end="url(#m)"/>
+  <path class="ar" d="M360,230 L420,99" marker-end="url(#m)"/>
+  <path class="ar" d="M410,250 L446,250" marker-end="url(#m)"/>
+  <path class="ar" d="M550,85 L655,157" marker-end="url(#m)"/>
+  <path class="ar" d="M570,240 L660,204" marker-end="url(#m)"/>
+  <path class="ar" d="M510,270 L510,310 L100,310 L100,274" marker-end="url(#m)"/>
+</svg>
+<figcaption>D'après la fig. 1.2. ICC = <em>intercultural communication competence</em>. L'<span class="t" lang="en">interaction involvement</span> correspond vraisemblablement à la variable <span class="t" lang="en">listening</span> (interprétation ; le texte ne le dit pas explicitement).</figcaption>
+</figure>
+<ul>
+  <li>Le modèle a été testé empiriquement et montre des <strong>relations causales</strong> entre ces variables (Arasaratnam, 2006 ; Arasaratnam, Banerjee &amp; Dembek, 2010a).</li>
+  <li>Une variante ajoute le <span class="t" lang="en">sensation seeking</span> et l'<span class="t" lang="en">ethnocentrism</span> (Arasaratnam &amp; Banerjee, 2011).</li>
+  <li>Intérêt pour l'enseignement supérieur : les <span class="t" lang="en">high sensation-seekers</span> semblent plus enclins à l'<span class="t" lang="en">intercultural contact-seeking behaviour</span>, par exemple les <span class="t" lang="en">study-abroad programmes</span> (Arasaratnam, 2006 ; Arasaratnam et al., 2010b).</li>
+</ul>
+
+<!-- Fantini -->
+<h3 id="fantini">6.3 <span class="t" lang="en">Intercultural Competencies Dimensions</span> (Fantini, 2009)</h3>
+<p>Cadre d'<span class="t" lang="en">assessment</span> issu d'une large revue de littérature et de tests empiriques (Fantini, 2006).</p>
+<div class="grid">
+  <div class="card"><h4>8 attributes</h4><span class="t" lang="en">Empathy</span>, <span class="t" lang="en">openness</span>, <span class="t" lang="en">patience</span>, <span class="t" lang="en">curiosity</span>, <span class="t" lang="en">flexibility</span>, <span class="t" lang="en">suspended judgement</span>, <span class="t" lang="en">tolerance for ambiguity</span>, <span class="t" lang="en">humour</span>.</div>
+  <div class="card"><h4>3 interrelated areas</h4><span class="t" lang="en">Formation and maintenance of relationships</span> ; <span class="t" lang="en">communication without disorientation</span> ; <span class="t" lang="en">cooperation for mutual benefit</span>.</div>
+  <div class="card"><h4>4 dimensions</h4><span class="t" lang="en">Knowledge</span>, <span class="t" lang="en">skills</span>, <span class="t" lang="en">attitudes</span>, <span class="t" lang="en">awareness</span>.</div>
+</div>
+<p>La figure 1.3 représente une spirale : <span class="t" lang="en">attitudes</span> (A), <span class="t" lang="en">skills</span> (S) et <span class="t" lang="en">knowledge</span> (K) s'enroulent autour d'un centre « A+ », l'<span class="t" lang="en">awareness</span>. Pour Fantini, l'<span class="t" lang="en">introspection</span> et la <span class="t" lang="en">self-reflection</span> la renforcent. Cadre très utilisé (études de cas d'Almeida et d'Oguro dans le livre).</p>
+
+<!-- Byram -->
+<h3 id="byram">6.4 <span class="t" lang="en">Intercultural Competence Model</span> (Byram, 1997)</h3>
+<p>Il se distingue par sa <strong>forte place accordée à la langue</strong> (voir aussi Byram, 2014). Il permet de distinguer les personnes dont l'identité est <strong>en conflit</strong> du fait de deux cultures (<span class="t" lang="en">bicultural</span>) de celles qui <strong>naviguent sans heurt</strong> entre les cultures (<span class="t" lang="en">intercultural</span>).</p>
+<figure>
+<svg viewBox="0 0 760 420" role="img" aria-label="Linguistic, sociolinguistic and discourse competence linked to intercultural competence, made of five savoirs">
+  <rect class="box" x="30" y="10" width="200" height="40" rx="6"/><text x="130" y="35" text-anchor="middle">Linguistic competence</text>
+  <rect class="box" x="280" y="10" width="200" height="40" rx="6"/><text x="380" y="35" text-anchor="middle">Sociolinguistic competence</text>
+  <rect class="box" x="530" y="10" width="200" height="40" rx="6"/><text x="630" y="35" text-anchor="middle">Discourse competence</text>
+  <rect class="box" x="280" y="90" width="200" height="40" rx="6"/><text class="b" x="380" y="115" text-anchor="middle">Intercultural competence</text>
+  <path class="ar" d="M234,30 L276,30" marker-start="url(#m)" marker-end="url(#m)"/>
+  <path class="ar" d="M484,30 L526,30" marker-start="url(#m)" marker-end="url(#m)"/>
+  <path class="ar" d="M180,52 L290,88" marker-start="url(#m)" marker-end="url(#m)"/>
+  <path class="ar" d="M380,54 L380,86" marker-start="url(#m)" marker-end="url(#m)"/>
+  <path class="ar" d="M580,52 L470,88" marker-start="url(#m)" marker-end="url(#m)"/>
+  <rect class="box" x="10" y="155" width="355" height="80" rx="8"/>
+  <text class="b" x="22" y="178">Interpreting / relating skills (savoir comprendre)</text>
+  <text x="22" y="200">Interpret symbols &amp; events of other culture</text>
+  <text x="22" y="220">and relate them to one's own culture &amp; experience</text>
+  <rect class="box" x="395" y="155" width="355" height="80" rx="8"/>
+  <text class="b" x="407" y="178">Discovery / interaction skills (savoir faire)</text>
+  <text x="407" y="200">Cultural practices knowledge acquisition</text>
+  <text x="407" y="220">and procedural application in real time</text>
+  <rect class="box" x="10" y="250" width="355" height="80" rx="8"/>
+  <text class="b" x="22" y="273">Knowledge (savoir)</text>
+  <text x="22" y="295">Social groups in own and other culture;</text>
+  <text x="22" y="315">general interaction process</text>
+  <rect class="box" x="395" y="250" width="355" height="80" rx="8"/>
+  <text class="b" x="407" y="273">Critical cultural awareness (savoir s'engager)</text>
+  <text x="407" y="295">Evaluate perspectives, practices &amp; products</text>
+  <text x="407" y="315">from multiple perspectives; identify criteria</text>
+  <rect class="box" x="140" y="342" width="480" height="74" rx="8"/>
+  <text class="b" x="380" y="364" text-anchor="middle">Attitudes (savoir être)</text>
+  <text x="380" y="386" text-anchor="middle">Curiosity &amp; openness; readiness to suspend disbelief re: other</text>
+  <text x="380" y="406" text-anchor="middle">cultures and belief re: own culture</text>
+  <path class="ar" d="M380,150 L380,134" marker-end="url(#m)"/>
+</svg>
+<figcaption>D'après la fig. 1.4. Les cinq « savoirs » s'entrelacent pour former l'<span class="t" lang="en">intercultural competence</span>. Études de cas qui l'utilisent : Corder, Lazarevic, Peck et al.</figcaption>
+</figure>
+
+<!-- DMIS -->
+<h3 id="dmis">6.5 <span class="t" lang="en">Developmental Model of Intercultural Sensitivity</span> — DMIS (Bennett, 1986)</h3>
+<p>Modèle de processus décrivant une <strong>progression linéaire</strong> de l'<span class="t" lang="en">ethnocentrism</span> vers l'<span class="t" lang="en">ethnorelativity</span>, en six stades.</p>
+<h4><span class="t" lang="en">Ethnocentric stages</span></h4>
+<div class="stages">
+  <div><b>1. <span class="t" lang="en">Denial</span></b>Ma vision culturelle est la seule réelle.</div>
+  <div><b>2. <span class="t" lang="en">Defense (reversal)</span></b>Vision binaire : ma culture contre celles des autres.</div>
+  <div><b>3. <span class="t" lang="en">Minimization</span></b>Les autres cultures sont lues avec les catégories de la mienne.</div>
+</div>
+<h4><span class="t" lang="en">Ethnorelative stages</span></h4>
+<div class="stages">
+  <div><b>4. <span class="t" lang="en">Acceptance</span></b>Ma culture est une parmi d'autres, également valables.</div>
+  <div><b>5. <span class="t" lang="en">Adaptation</span></b>J'ajuste mon comportement aux attentes culturelles d'autrui.</div>
+  <div><b>6. <span class="t" lang="en">Integration</span></b>J'intériorise des éléments d'autres visions du monde dans mon identité.</div>
+</div>
+<p>Très étudié pour l'évaluation (Hammer, Bennett &amp; Wiseman, 2003 : <em>Intercultural Development Inventory</em>) et très utilisé en formation (études de cas de Hightower, Jackson, Pedersen, entre autres).</p>
+
+<!-- AUM -->
+<h3 id="aum">6.6 <span class="t" lang="en">Anxiety/Uncertainty Management</span> — AUM (Gudykunst, 1993, 1995)</h3>
+<p>L'<span class="t" lang="en">effective communication</span> (assimilée ici à l'<span class="t" lang="en">intercultural competence</span>) est celle qui produit le moins de <span class="t" lang="en">misunderstandings</span>. Face à une personne culturellement différente, on éprouve de l'<span class="t" lang="en">uncertainty</span>, qui provoque de l'<span class="t" lang="en">anxiety</span>. Bien les gérer est nécessaire pour bien communiquer. La <span class="t" lang="en">mindfulness</span> joue un rôle de <span class="t" lang="en">mediating variable</span> : la personne attentive reste consciente des différences et s'ajuste en permanence au lieu d'agir « en pilote automatique ».</p>
+<figure>
+<svg viewBox="0 0 760 420" role="img" aria-label="Six groups of factors, uncertainty and anxiety management, mindfulness, communication effectiveness">
+  <g>
+    <rect class="box" x="10" y="10" width="330" height="56" rx="6"/><text class="b" x="22" y="32">Self and self-concept</text><text class="s" x="22" y="52">identities, self-esteem, shame…</text>
+    <rect class="box" x="10" y="78" width="330" height="56" rx="6"/><text class="b" x="22" y="100">Motivation to interact with strangers</text><text class="s" x="22" y="120">group inclusion, predictability, identity security</text>
+    <rect class="box" x="10" y="146" width="330" height="56" rx="6"/><text class="b" x="22" y="168">Reactions to strangers</text><text class="s" x="22" y="188">tolerate ambiguity, empathize, adapt behavior</text>
+    <rect class="box" x="10" y="214" width="330" height="56" rx="6"/><text class="b" x="22" y="236">Social categorizations of strangers</text><text class="s" x="22" y="256">perceived similarities, positive expectations</text>
+    <rect class="box" x="10" y="282" width="330" height="56" rx="6"/><text class="b" x="22" y="304">Situational processes</text><text class="s" x="22" y="324">cooperative tasks, informality, normative support</text>
+    <rect class="box" x="10" y="350" width="330" height="56" rx="6"/><text class="b" x="22" y="372">Connections with strangers</text><text class="s" x="22" y="392">attraction, contact, interdependence, intimacy</text>
+  </g>
+  <path class="ar" d="M340,38 L360,38 L360,378 L340,378 M340,106 L360,106 M340,174 L360,174 M340,242 L360,242 M340,310 L360,310"/>
+  <path class="ar" d="M360,120 L396,120" marker-end="url(#m)"/>
+  <path class="ar" d="M360,300 L396,300" marker-end="url(#m)"/>
+  <rect class="box" x="400" y="95" width="140" height="50" rx="6"/><text x="470" y="116" text-anchor="middle">Uncertainty</text><text x="470" y="134" text-anchor="middle">management</text>
+  <rect class="box" x="400" y="275" width="140" height="50" rx="6"/><text x="470" y="296" text-anchor="middle">Anxiety</text><text x="470" y="314" text-anchor="middle">management</text>
+  <path class="ar" d="M470,149 L470,271" marker-start="url(#m)" marker-end="url(#m)"/>
+  <rect class="box" x="500" y="190" width="110" height="40" rx="6"/><text x="555" y="215" text-anchor="middle">Mindfulness</text>
+  <path class="ar" d="M555,190 L555,124" marker-end="url(#m)"/>
+  <path class="ar" d="M555,230 L555,296" marker-end="url(#m)"/>
+  <path class="ar" d="M540,120 L685,120 L685,181" marker-end="url(#m)"/>
+  <path class="ar" d="M540,300 L685,300 L685,239" marker-end="url(#m)"/>
+  <rect class="box" x="620" y="185" width="130" height="50" rx="6"/><text class="b" x="685" y="206" text-anchor="middle">Communication</text><text class="b" x="685" y="224" text-anchor="middle">effectiveness</text>
+</svg>
+<figcaption>D'après la fig. 1.6 (« adapté de Gudykunst, 2002 »).</figcaption>
+</figure>
+
+<h3 id="comparaison">6.7 Comparaison des six modèles</h3>
+<p class="meta">Tableau de synthèse établi pour ce résumé. Le classement par « type » est en partie une interprétation.</p>
+<div class="tbl"><table>
+  <tr><th>Modèle</th><th>Type</th><th>Idée clé</th><th>Point fort / usage</th></tr>
+  <tr><td>Deardorff (2006)</td><td><span class="t" lang="en">compositional</span> puis <span class="t" lang="en">process model</span> (cyclique)</td><td><span class="t" lang="en">requisite attitudes</span>, <span class="t" lang="en">knowledge</span> et <span class="t" lang="en">skills</span> → <span class="t" lang="en">internal outcome</span> → <span class="t" lang="en">external outcome</span></td><td><span class="t" lang="en">assessment</span> dans l'enseignement supérieur</td></tr>
+  <tr><td>IMICC, Arasaratnam (2006)</td><td><span class="t" lang="en">causal</span></td><td><span class="t" lang="en">empathy</span>, <span class="t" lang="en">experience</span>, <span class="t" lang="en">motivation</span>, <span class="t" lang="en">listening</span>, <span class="t" lang="en">positive attitude</span></td><td>Testé empiriquement</td></tr>
+  <tr><td>Fantini (2009)</td><td><span class="t" lang="en">assessment framework</span></td><td>8 <span class="t" lang="en">attributes</span>, 3 <span class="t" lang="en">areas</span>, 4 <span class="t" lang="en">dimensions</span></td><td><span class="t" lang="en">self-reflection</span></td></tr>
+  <tr><td>Byram (1997)</td><td><span class="t" lang="en">compositional</span> (5 <span class="t" lang="en">savoirs</span>)</td><td>La langue est centrale</td><td>Enseignement des langues <span class="meta">(précision hors texte)</span></td></tr>
+  <tr><td>DMIS, Bennett (1986)</td><td><span class="t" lang="en">developmental</span> (6 stades)</td><td>De l'<span class="t" lang="en">ethnocentrism</span> à l'<span class="t" lang="en">ethnorelativity</span></td><td>Formation et diagnostic</td></tr>
+  <tr><td>AUM, Gudykunst (1993, 1995)</td><td><span class="t" lang="en">mediation</span></td><td>Gérer <span class="t" lang="en">anxiety</span> et <span class="t" lang="en">uncertainty</span> avec <span class="t" lang="en">mindfulness</span></td><td>Explique les malentendus</td></tr>
+</table></div>
+</section>
+
+<!-- 7 -->
+<section id="enjeux">
+<h2>7. La vue d'ensemble : enjeux et défis</h2>
+<h3>Pourquoi le sujet attire</h3>
+<p>Son utilité pratique est immédiate, des séjours d'études à l'étranger aux programmes nationaux en faveur de la diversité (<span class="t" lang="en">diversity programmes</span>). La recherche couvre plusieurs disciplines et champs appliqués, et le besoin de cadres de référence est de plus en plus reconnu, comme le montre la publication de l'<strong>UNESCO (2013)</strong> sur le cadre conceptuel et opérationnel des <span class="t" lang="en">intercultural competences</span>.</p>
+
+<h3>Quatre défis</h3>
+<div class="card">
+<h4>1. Une recherche dominée par le <span class="t" lang="en">developed world</span></h4>
+<p>Malgré des apports culturels de plus en plus variés, la vision du monde et l'accès aux technologies des pays développés façonnent la recherche. Les méthodes de formation supposent souvent des moyens (infrastructures, temps) qui ne sont pas toujours disponibles dans les pays en développement.</p>
+</div>
+<div class="card">
+<h4>2. Le mot <span class="t" lang="en">competence</span> lui-même</h4>
+<p>Beaucoup y voient un <span class="t" lang="en">Westernised concept</span>, associé aux <span class="t" lang="en">skills</span> et à la <span class="t" lang="en">performance</span>. On peut le nuancer, mais il garde un biais, peut-être lié à la langue anglaise dans laquelle la plupart des travaux connus sont publiés. Il faut un dialogue incluant plusieurs perspectives culturelles et linguistiques.</p>
+</div>
+<div class="card">
+<h4>3. Du temps, et aucune garantie</h4>
+<p>La compétence a un <span class="t" lang="en">relational element</span> qui exige patience et persévérance. Contrairement à l'apprentissage d'un logiciel ou des paroles d'une chanson, un cours court ne garantit rien. Les chercheurs doivent rester responsables face à un monde qui veut des résultats rapides et face aux formateurs tentés de promettre des employés « compétents » en deux heures. C'est un <span class="t" lang="en">lifelong commitment</span>.</p>
+</div>
+<div class="card">
+<h4>4. Ne pas se croire la norme</h4>
+<p>Les chercheurs anglophones des pays développés ne représentent pas le monde entier. <strong>Anecdote de l'auteure :</strong> en préparant le livre, les contributeurs non américains ont indiqué leur institution <em>et</em> leur pays, alors que la plupart des Américains n'ont donné que l'institution. Supposaient-ils que tout le monde la connaît, ou que les États-Unis sont le pays « par défaut » ? Peut-être un hasard, mais un <span class="t" lang="en">global mindset</span> impose de se situer comme <strong>une</strong> perspective culturelle parmi d'autres.</p>
+</div>
+<div class="key"><strong>Conclusion :</strong> plus on puise dans des perspectives disciplinaires, culturelles et linguistiques variées, plus la compréhension de l'<span class="t" lang="en">intercultural competence</span> s'enrichit. La liste des défis n'est pas exhaustive ; elle concerne étudiants, enseignants, praticiens et chercheurs.</div>
+</section>
+
+<!-- 8 -->
+<section id="references">
+<h2>8. Les références du chapitre</h2>
+<p>Liste complète, avec le rôle de chaque source dans le texte (commentaires rédigés pour ce résumé).</p>
+
+<h3>Synthèses, définitions et débats</h3>
+<div class="tbl"><table>
+  <tr><th>Référence</th><th>Rôle dans le chapitre</th></tr>
+  <tr><td>Alexander, B. K., Arasaratnam, L. A., Avant-Mier, R., Durham, A., Flores, L., Leeds-Hurwitz, W., Mendoza, S. L., Oetzel, J., Osland, J., Tsuda, Y., Yin, J. &amp; Halualani, R. (2014). Identifying key intercultural urgencies, issues, and challenges in today's world. <em>Journal of International and Intercultural Communication, 7</em>(1), 38-67.</td><td>Débat sur l'individualisme du champ</td></tr>
+  <tr><td>Arasaratnam, L. A. (2014). Ten years of research in intercultural communication competence: A retrospective. <em>Journal of Intercultural Communication, 35</em>.</td><td>Manque de dialogue entre disciplines</td></tr>
+  <tr><td>Arasaratnam, L. A. (2016). Intercultural competence. <em>Oxford Research Encyclopedia of Communication</em>.</td><td>Théories ; distinction entre concepts voisins</td></tr>
+  <tr><td>Bradford, L., Allen, M. &amp; Beisser, K. R. (2000). An evaluation and meta-analysis of intercultural communication competence research. <em>World Communication, 29</em>(1), 28-51.</td><td>Termes employés indifféremment</td></tr>
+  <tr><td>Chen, G. M. &amp; Starosta, W. J. (2000). The development and validation of the intercultural communication sensitivity scale. <em>Human Communication, 3</em>, 1-15.</td><td>Sensibilité ≠ compétence</td></tr>
+  <tr><td>Deardorff, D. K. (dir.) (2009). <em>The Sage Handbook of Intercultural Competence</em>. Sage.</td><td>Ouvrage de référence</td></tr>
+  <tr><td>Spitzberg, B. H. &amp; Changnon, G. (2009). Conceptualizing intercultural competence. In Deardorff (dir.), <em>The Sage Handbook…</em>, p. 2-52.</td><td>Définition centrale ; revue jusqu'à 2009</td></tr>
+  <tr><td>Spitzberg, B. H. &amp; Cupach, W. R. (1984). <em>Interpersonal Communication Competence</em>. Sage.</td><td>Critères efficace + approprié</td></tr>
+</table></div>
+
+<h3>Travaux précurseurs (1959-1987)</h3>
+<div class="tbl"><table>
+  <tr><th>Référence</th><th>Rôle dans le chapitre</th></tr>
+  <tr><td>Dinges, N. (1983). Intercultural competence. In D. Landis &amp; R. W. Brislin (dir.), <em>Handbook of Intercultural Training</em>, vol. I, p. 176-202. Pergamon.</td><td>Instruments des années 1980</td></tr>
+  <tr><td>Ezekiel, R. S. (1968). The personal future and Peace Corps competence. <em>Journal of Personality and Social Psychology, 8</em>(2, Pt. 2), 1-26.</td><td>Études sur les Américains à l'étranger</td></tr>
+  <tr><td>Gardner, G. H. (1962). Cross-cultural communication. <em>Journal of Social Psychology, 58</em>(2), 241-256.</td><td>Idem</td></tr>
+  <tr><td>Hall, E. T. (1959). <em>The Silent Language</em>. Anchor Books.</td><td>Classique fondateur</td></tr>
+  <tr><td>Hammer, M. R. (1987). Behavioral dimensions of intercultural effectiveness: A replication and extension. <em>IJIR, 11</em>(1), 65-88.</td><td>Instruments des années 1980</td></tr>
+  <tr><td>Hammer, M. R., Gudykunst, W. B. &amp; Wiseman, R. L. (1978). Dimensions of intercultural effectiveness: An exploratory study. <em>IJIR, 2</em>(4), 382-393.</td><td>Premières mesures</td></tr>
+  <tr><td>Ruben, B. D., Askling, L. R. &amp; Kealey, D. J. (1977). Cross-cultural effectiveness. In D. S. Hoopes et al. (dir.), <em>Overview of Intercultural Education, Training, and Research</em>, vol. I, p. 92-105. SIETAR.</td><td>Première conceptualisation</td></tr>
+  <tr><td>Ruben, B. D. &amp; Kealey, D. J. (1979). Behavioral assessment of communication competency and the prediction of cross-cultural adaptation. <em>IJIR, 3</em>(1), 15-47.</td><td>Premières mesures</td></tr>
+  <tr><td>Smith, M. B. (1966). Explorations in competence: A study of Peace Corps teachers in Ghana. <em>American Psychologist, 21</em>, 555-566.</td><td>Études sur les Américains à l'étranger</td></tr>
+  <tr><td>White, R. W. (1959). Motivation reconsidered: The concept of competence. <em>Psychological Review, 66</em>(5), 297-333.</td><td>Définition de la « compétence »</td></tr>
+</table></div>
+
+<h3>Modèles et tests de modèles</h3>
+<div class="tbl"><table>
+  <tr><th>Référence</th><th>Rôle dans le chapitre</th></tr>
+  <tr><td>Arasaratnam, L. A. (2005). Sensation seeking and international students' satisfaction of experiences in the United States. <em>Journal of Intercultural Communication Research, 34</em>, 184-194.</td><td>Listée mais non citée dans le texte</td></tr>
+  <tr><td>Arasaratnam, L. A. (2006). Further testing of a new model of intercultural communication competence. <em>Communication Research Reports, 23</em>(2), 93-99.</td><td>IMICC</td></tr>
+  <tr><td>Arasaratnam, L. A. &amp; Banerjee, S. C. (2011). Sensation seeking and intercultural communication competence: A model test. <em>IJIR, 35</em>(2), 226-233.</td><td>Variante avec recherche de sensations et ethnocentrisme</td></tr>
+  <tr><td>Arasaratnam, L. A., Banerjee, S. C. &amp; Dembek, K. (2010a). The Integrated Model of Intercultural Communication Competence (IMICC): Model test. <em>Australian Journal of Communication, 37</em>(3), 103-116.</td><td>Test de l'IMICC</td></tr>
+  <tr><td>Arasaratnam, L. A., Banerjee, S. C. &amp; Dembek, K. (2010b). Sensation seeking and the Integrated Model of Intercultural Communication Competence. <em>Journal of Intercultural Communication Research, 39</em>(2), 69-79.</td><td>Séjours à l'étranger</td></tr>
+  <tr><td>Arasaratnam, L. A. &amp; Doerfel, M. L. (2005). Intercultural communication competence: Identifying key components from multicultural perspectives. <em>IJIR, 29</em>(2), 137-163.</td><td>Les cinq variables</td></tr>
+  <tr><td>Bennett, M. J. (1986). A developmental approach to training for intercultural sensitivity. <em>IJIR, 10</em>(2), 179-196.</td><td>DMIS</td></tr>
+  <tr><td>Byram, M. (1997). <em>Teaching and Assessing Intercultural Communication Competence</em>. Multilingual Matters.</td><td>Modèle de Byram</td></tr>
+  <tr><td>Byram, M. (2014). Twenty-five years on: From cultural studies to intercultural citizenship. <em>Language, Culture &amp; Curriculum, 27</em>(3), 209-225.</td><td>Place de la langue</td></tr>
+  <tr><td>Deardorff, D. K. (2006). The identification and assessment of intercultural competence as a student outcome of internationalization… <em>Journal of Studies in International Education, 10</em>(3), 241-266.</td><td>Modèle de processus</td></tr>
+  <tr><td>Fantini, A. E. (2006). <em>Exploring and Assessing Intercultural Competence</em>. Federation of the Experiment in International Living.</td><td>Fondement empirique</td></tr>
+  <tr><td>Fantini, A. E. (2009). Assessing intercultural competence: Issues and tools. In Deardorff (dir.), <em>The Sage Handbook…</em>, p. 456-476.</td><td>Dimensions de la compétence</td></tr>
+  <tr><td>Gudykunst, W. B. (1993). Toward a theory of effective interpersonal and intergroup communication: An anxiety/uncertainty management (AUM) perspective. In R. L. Wiseman &amp; J. Koester (dir.), <em>Intercultural Communication Competence</em>, p. 33-71. Sage.</td><td>AUM</td></tr>
+  <tr><td>Gudykunst, W. B. (1995). Anxiety/uncertainty management (AUM) theory. In R. L. Wiseman (dir.), <em>Intercultural Communication Theory</em>, p. 8-58. Sage.</td><td>AUM</td></tr>
+  <tr><td>Hammer, M. R., Bennett, M. J. &amp; Wiseman, R. L. (2003). Measuring intercultural sensitivity: The intercultural development inventory. <em>IJIR, 27</em>(4), 421-443.</td><td>Évaluation liée au DMIS</td></tr>
+</table></div>
+<p class="meta">IJIR = <em>International Journal of Intercultural Relations</em>. La publication de l'UNESCO (2013) et Gudykunst (2002) sont mentionnés dans le chapitre sans entrée dans la bibliographie. Aucune source n'est donnée pour Rachel DuBois.</p>
+</section>
+
+<!-- 9 -->
+<section id="glossaire">
+<h2>9. Notions clés (EN → FR)</h2>
+<div class="tbl"><table>
+  <tr><th>Terme à retenir</th><th>Sens en français</th></tr>
+  <tr><th colspan="2">Notions générales</th></tr>
+  <tr><td><span class="t" lang="en">intercultural competence</span></td><td>compétence interculturelle</td></tr>
+  <tr><td><span class="t" lang="en">intercultural communication competence (ICC)</span></td><td>compétence en communication interculturelle</td></tr>
+  <tr><td><span class="t" lang="en">intercultural sensitivity</span></td><td>sensibilité interculturelle (nécessaire, mais pas équivalente à la compétence)</td></tr>
+  <tr><td><span class="t" lang="en">cultural competence</span></td><td>terme utilisé en médecine</td></tr>
+  <tr><td><span class="t" lang="en">effectiveness</span></td><td>efficacité : atteindre ses buts</td></tr>
+  <tr><td><span class="t" lang="en">appropriateness</span></td><td>caractère approprié : acceptable pour l'autre</td></tr>
+  <tr><td><span class="t" lang="en">cognitive / affective / behavioural</span></td><td>savoir / ressentir / agir</td></tr>
+  <tr><td><span class="t" lang="en">holistic</span></td><td>global, qui considère tous les éléments ensemble</td></tr>
+  <tr><td><span class="t" lang="en">assessment</span></td><td>évaluation</td></tr>
+  <tr><th colspan="2">Types de modèles</th></tr>
+  <tr><td><span class="t" lang="en">compositional model</span></td><td>liste les composantes</td></tr>
+  <tr><td><span class="t" lang="en">process model</span></td><td>décrit l'enchaînement, le déroulement</td></tr>
+  <tr><td><span class="t" lang="en">causal model</span></td><td>relie des causes à des effets</td></tr>
+  <tr><td><span class="t" lang="en">developmental model</span></td><td>décrit des stades de progression</td></tr>
+  <tr><td><span class="t" lang="en">grand theory</span></td><td>théorie générale englobante</td></tr>
+  <tr><th colspan="2">Notions des modèles</th></tr>
+  <tr><td><span class="t" lang="en">requisite attitudes</span></td><td>attitudes préalables nécessaires</td></tr>
+  <tr><td><span class="t" lang="en">internal / external outcome</span></td><td>résultat interne / résultat visible dans l'interaction</td></tr>
+  <tr><td><span class="t" lang="en">cultural self-awareness</span></td><td>conscience de sa propre culture</td></tr>
+  <tr><td><span class="t" lang="en">tolerance for ambiguity</span></td><td>tolérance à l'ambiguïté</td></tr>
+  <tr><td><span class="t" lang="en">suspended judgement</span></td><td>suspension du jugement</td></tr>
+  <tr><td><span class="t" lang="en">empathy</span></td><td>empathie</td></tr>
+  <tr><td><span class="t" lang="en">interaction involvement</span></td><td>implication dans l'interaction</td></tr>
+  <tr><td><span class="t" lang="en">sensation seeking</span></td><td>recherche de sensations</td></tr>
+  <tr><td><span class="t" lang="en">ethnocentrism</span></td><td>voir le monde à partir de sa propre culture</td></tr>
+  <tr><td><span class="t" lang="en">ethnorelativity</span></td><td>voir sa culture comme une parmi d'autres</td></tr>
+  <tr><td><span class="t" lang="en">critical cultural awareness</span></td><td>conscience culturelle critique</td></tr>
+  <tr><td><span class="t" lang="en">uncertainty / anxiety</span></td><td>incertitude / anxiété</td></tr>
+  <tr><td><span class="t" lang="en">mindfulness</span></td><td>attention consciente aux différences, pas de « pilote automatique »</td></tr>
+  <tr><td><span class="t" lang="en">strangers</span></td><td>chez Gudykunst, les personnes perçues comme différentes ou inconnues (précision hors texte)</td></tr>
+</table></div>
+</section>
+
+<!-- 10 -->
+<section id="remarques">
+<h2>10. Coquilles et incohérences repérées</h2>
+<p>Utile à savoir avant de citer le chapitre.</p>
+<div class="note">
+<strong>Dates de Rachel DuBois :</strong> le texte indique « 1982–93 ». Il s'agit manifestement de <strong>1892–1993</strong> (voir <a href="https://en.wikipedia.org/wiki/Rachel_Davis_DuBois">Rachel Davis DuBois, Wikipédia</a>).
+</div>
+<div class="note">
+<strong>Autres points :</strong>
+<ul>
+  <li>« casual models » (p. 9) doit se lire « <strong>causal</strong> models ».</li>
+  <li>La légende de la figure 1.3 contient « dimensionsions » (correction déjà barrée dans le PDF).</li>
+  <li>La figure 1.6 renvoie à Gudykunst (2002), absent de la bibliographie (le texte cite 1993 et 1995).</li>
+  <li>Arasaratnam (2005) figure dans la bibliographie sans être citée dans le texte.</li>
+  <li>La publication de l'UNESCO (2013) est citée mais n'est pas listée dans les références.</li>
+</ul>
+</div>
+</section>
+
+</main>
+</div>
+<script>
+(function () {
+  var toc = document.querySelector("details.toc");
+  if (!toc) return;
+  toc.open = matchMedia("(min-width: 901px)").matches;
+  toc.addEventListener("click", function (e) {
+    if (e.target.tagName === "A" && !matchMedia("(min-width: 901px)").matches) toc.open = false;
+  });
+})();
+</script>
+</body>
+</html>

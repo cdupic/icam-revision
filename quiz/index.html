@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révise ICAM</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<style>
+  :root{--accent:#0f6b52;--ink:#12211c;--mut:#4c5b55;--side:#f2f5f4;--line:#cdd6d2;--ok-bg:#e3f3ec;--ko:#a8321f;--ko-bg:#fbeae7}
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;display:flex;flex-wrap:wrap;align-items:stretch;min-height:100vh}
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer}
+  button:disabled{cursor:default}
+  button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  [hidden]{display:none !important}
+
+  aside{flex:1 1 270px;background:var(--side);padding:28px 18px;display:flex;flex-direction:column;gap:28px}
+  .brand{font-weight:700;font-size:18px;padding:0 14px}
+  .group{display:flex;flex-direction:column;gap:4px}
+  .group h2{margin:0;padding:0 14px 6px;font-size:13px;font-weight:400;color:var(--mut)}
+  .nav{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:11px 14px;border:1px solid transparent;border-radius:8px;background:none;font-size:15px}
+  .nav:hover:not(:disabled){border-color:var(--line)}
+  .nav[aria-current="true"]{background:#fff;border-color:var(--line);font-weight:600}
+  .nav:disabled{color:var(--mut)}
+  .nav span:last-child{color:var(--mut);font-weight:400;font-size:13px}
+
+  main{flex:999 1 560px;min-width:0;padding:56px 64px}
+  .col{max-width:720px;display:flex;flex-direction:column;gap:28px}
+  .progress{display:flex;align-items:center;gap:16px;font-size:14px;color:var(--mut)}
+  .track{flex:1;height:4px;border-radius:2px;background:#dde4e1;overflow:hidden}
+  .fill{height:100%;background:var(--accent)}
+  h1{margin:0;font-size:30px;line-height:1.3;font-weight:600}
+  .src{font-size:13px;color:var(--mut);margin-top:10px}
+  .options{display:flex;flex-direction:column;gap:10px}
+  .opt{width:100%;display:flex;align-items:center;gap:16px;min-height:58px;padding:10px 16px;border:2px solid transparent;box-shadow:inset 0 0 0 1px var(--line);border-radius:8px;background:#fff;text-align:left;font-size:16px;line-height:1.4}
+  .opt:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--accent)}
+  .opt b{width:18px;flex:none}
+  .opt .txt{flex:1}
+  .opt .mark{font-size:13px;font-weight:600;white-space:nowrap}
+  .opt.right{border-color:var(--accent);background:var(--ok-bg);box-shadow:none}
+  .opt.wrong{border-color:var(--ko);background:var(--ko-bg);box-shadow:none}
+  form{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+  label{width:100%;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--mut)}
+  input[type=text]{width:100%;height:56px;padding:0 16px;border:1px solid #8fa39b;border-radius:8px;font-size:20px;color:var(--ink)}
+  .primary,.ghost{min-height:46px;padding:0 22px;border-radius:8px;font-weight:600}
+  .primary{border:0;background:var(--accent);color:#fff}
+  .ghost{border:1px solid var(--line);background:#fff}
+  .row{display:flex;gap:12px 20px;flex-wrap:wrap;align-items:center}
+  .answer{margin:0;padding:20px;border-radius:8px;background:var(--side);font-size:18px;line-height:1.55;white-space:pre-line}
+  .verdict{margin:0;font-weight:600}
+  .ok{color:var(--accent)}
+  .ko{color:var(--ko)}
+  .note{margin:0;font-size:14.5px;line-height:1.55;color:var(--mut)}
+  /* Téléphone : les listes deviennent deux rangées qu'on fait défiler, la question reste en haut. */
+  @media (max-width:720px){
+    body{display:block}
+    aside{padding:10px 12px;gap:8px}
+    .brand,.group h2{display:none}
+    #weeks,#modes{flex-direction:row;overflow-x:auto}
+    .nav{flex:none;width:auto;white-space:nowrap;padding:8px 12px;border-color:var(--line);font-size:14px}
+    main{padding:20px 16px 40px}
+    .col{gap:20px}
+    h1{font-size:21px}
+  }
+</style>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="theme-color" content="#0f6b52">
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js");</script><style>
+.bar{display:flex;gap:6px;flex-basis:100%;width:100%;padding:8px 12px;background:#0f6b52;font:600 14px/1.2 system-ui,"Segoe UI",sans-serif}
+.bar a{color:#fff;text-decoration:none;padding:7px 10px;border-radius:6px;white-space:nowrap}
+.bar a.here{background:rgba(255,255,255,.2)}
+@media print{.bar{display:none}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="../index.html">‹ Accueil</a></div>
+
+<aside>
+  <div class="brand">Révise ICAM</div>
+  <nav class="group" aria-label="Cours"><h2>Cours</h2><div class="group" id="weeks"></div></nav>
+  <nav class="group" aria-label="Réviser"><h2>Réviser</h2><div class="group" id="modes"></div></nav>
+</aside>
+
+<main><div class="col" id="view"></div></main>
+
+<script>
+  const WEEKS = [];
+  function addWeek(week) { WEEKS.push(week); }
+</script>
+<!-- Une ligne par semaine -->
+<script src="questions/week1.js"></script>
+<script src="questions/week2.js"></script>
+<script src="questions/week4.js"></script>
+
+<script>
+(function () {
+  const STORE = "revise-icam-errors";
+  const view = document.getElementById("view");
+  const all = () => WEEKS.flatMap((w) => w.questions.map((q) => Object.assign({ week: w.title }, q)));
+
+  // Erreurs mémorisées dans le navigateur.
+  let errors = new Set();
+  try { errors = new Set(JSON.parse(localStorage.getItem(STORE) || "[]")); } catch (e) {}
+  const save = () => { try { localStorage.setItem(STORE, JSON.stringify([...errors])); } catch (e) {} };
+
+  const lastWithQuestions = [...WEEKS].reverse().find((w) => w.questions.length);
+  let week = lastWithQuestions ? lastWithQuestions.id : null;
+  // Lien direct vers une semaine : index.html?w=w4
+  const asked = new URLSearchParams(location.search).get("w");
+  if (WEEKS.some((w) => w.id === asked && w.questions.length)) week = asked;
+  let mode = "week"; // "week" | "errors" | "mix"
+  let session, index, score, missed, answered;
+
+  function shuffle(list) {
+    const a = list.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function el(tag, props, ...children) {
+    const node = Object.assign(document.createElement(tag), props || {});
+    node.append(...children.filter(Boolean));
+    return node;
+  }
+  const button = (text, className, onclick) => el("button", { type: "button", className, textContent: text, onclick });
+
+  function pool() {
+    if (mode === "errors") return all().filter((q) => errors.has(q.id));
+    if (mode === "mix") return all();
+    const w = WEEKS.find((x) => x.id === week);
+    return w ? w.questions.map((q) => Object.assign({ week: w.title }, q)) : [];
+  }
+
+  function start(list) {
+    session = shuffle(list || pool());
+    index = 0; score = 0; missed = []; answered = false;
+    renderNav();
+    render();
+  }
+
+  function renderNav() {
+    const item = (label, count, current, disabled, onclick) => {
+      const b = el("button", { type: "button", className: "nav", disabled, onclick },
+        el("span", { textContent: label }), el("span", { textContent: count }));
+      b.setAttribute("aria-current", current);
+      return b;
+    };
+    document.getElementById("weeks").replaceChildren(...WEEKS.map((w) =>
+      item(w.title, w.questions.length || "–", mode === "week" && week === w.id, !w.questions.length,
+        () => { week = w.id; mode = "week"; start(); })));
+    const nErrors = all().filter((q) => errors.has(q.id)).length;
+    document.getElementById("modes").replaceChildren(
+      item("Mes erreurs", nErrors, mode === "errors", !nErrors && mode !== "errors", () => { mode = "errors"; start(); }),
+      item("Mélange de toutes les semaines", all().length, mode === "mix", false, () => { mode = "mix"; start(); }));
+  }
+
+  // Enregistre le résultat de la question courante.
+  function record(ok) {
+    const q = session[index];
+    answered = true;
+    if (ok) { score++; errors.delete(q.id); }
+    else { missed.push(q); errors.add(q.id); }
+    save();
+    renderNav();
+    view.querySelector(".fill").style.width = (100 * (index + 1) / session.length) + "%";
+  }
+
+  function feedback(ok, text, extra) {
+    const q = session[index];
+    const next = button(index + 1 < session.length ? "Question suivante" : "Voir le résultat", "primary",
+      () => { index++; answered = false; render(); });
+    const box = el("div", { className: "group" },
+      el("div", { className: "row" }, next, text && el("p", { className: "verdict " + (ok ? "ok" : "ko"), textContent: text }), extra),
+      q.note && el("p", { className: "note", textContent: q.note }));
+    box.style.gap = "14px";
+    box.setAttribute("role", "status");
+    view.append(box);
+    next.focus();
+    return box;
+  }
+
+  function render() {
+    if (!session.length) {
+      view.replaceChildren(el("h1", { textContent: mode === "errors" ? "Aucune erreur à revoir." : "Pas encore de questions." }));
+      return;
+    }
+    if (index >= session.length) return renderEnd();
+    const q = session[index];
+    const progress = el("div", { className: "progress" },
+      el("div", { className: "track" }, el("div", { className: "fill" })),
+      el("span", { textContent: (index + 1) + " / " + session.length }));
+    progress.querySelector(".fill").style.width = (100 * index / session.length) + "%";
+    const source = q.week + " · diapo " + q.slide + (q.variant ? " · variante" : "");
+    const heading = el("div", null, el("h1", { textContent: q.q, lang: "en" }), el("div", { className: "src", textContent: source }));
+    view.replaceChildren(progress, heading);
+    ({ mc: renderChoice, text: renderText, self: renderCard })[q.type](q);
+  }
+
+  function renderChoice(q) {
+    const right = q.options[0];
+    const box = el("div", { className: "options" });
+    shuffle(q.options).forEach((label, k) => {
+      const mark = el("span", { className: "mark" });
+      const opt = el("button", { type: "button", className: "opt" },
+        el("b", { textContent: "ABCD"[k] }), el("span", { className: "txt", textContent: label, lang: "en" }), mark);
+      opt.onclick = () => {
+        if (answered) return;
+        const ok = label === right;
+        [...box.children].forEach((other) => {
+          other.disabled = true;
+          if (other.querySelector(".txt").textContent === right) {
+            other.classList.add("right");
+            other.querySelector(".mark").textContent = "✓ Juste";
+          }
+        });
+        if (!ok) { opt.classList.add("wrong"); mark.textContent = "✗ Ta réponse"; }
+        record(ok);
+        feedback(ok, ok ? "Juste !" : "À revoir.");
+      };
+      box.append(opt);
+    });
+    view.append(box);
+  }
+
+  const normalize = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\b(the|stage)\b/g, "").replace(/\s+/g, " ").trim();
+
+  function renderText(q) {
+    const input = el("input", { type: "text", autocomplete: "off", spellcheck: false });
+    const check = el("button", { type: "submit", className: "primary", textContent: "Vérifier" });
+    const form = el("form", null, el("label", null, "Ta réponse (en anglais)", input), check);
+    form.onsubmit = (event) => {
+      event.preventDefault();
+      if (answered || !input.value.trim()) return;
+      const ok = q.accept.some((a) => normalize(a) === normalize(input.value));
+      input.readOnly = true;
+      check.hidden = true;
+      record(ok);
+      // Faute de frappe : permet de compter la réponse comme juste.
+      let override = null;
+      if (!ok) {
+        override = button("J'avais juste", "ghost", () => {
+          score++; missed.pop(); errors.delete(q.id); save(); renderNav();
+          override.hidden = true;
+          const verdict = view.querySelector(".verdict");
+          verdict.textContent = "Compté comme juste.";
+          verdict.className = "verdict ok";
+        });
+      }
+      feedback(ok, ok ? "Juste !" : "Pas tout à fait. Réponse : " + q.answer, override);
+    };
+    view.append(form);
+    input.focus();
+  }
+
+  function renderCard(q) {
+    const reveal = button("Voir la réponse", "primary", () => {
+      const judge = (ok) => { record(ok); choices.remove(); feedback(ok, ok ? "Juste !" : "À revoir."); };
+      const choices = el("div", { className: "row" },
+        button("✗ À revoir", "ghost", () => judge(false)),
+        button("✓ Je l'avais", "primary", () => judge(true)));
+      holder.remove();
+      view.append(el("p", { className: "answer", textContent: q.answer, lang: "en" }), choices);
+      choices.lastChild.focus();
+    });
+    const holder = el("div", null, reveal);
+    view.append(holder);
+    reveal.focus();
+  }
+
+  function renderEnd() {
+    const again = button("Recommencer", "primary", () => start());
+    const retry = missed.length && button("Refaire les " + missed.length + " ratées", "ghost", () => start(missed));
+    view.replaceChildren(
+      el("h1", { textContent: score + " / " + session.length + " justes" }),
+      el("div", { className: "row" }, again, retry));
+    again.focus();
+  }
+
+  // Clavier : A-D ou 1-4 pour choisir une réponse.
+  document.addEventListener("keydown", (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.target.tagName === "INPUT") return;
+    let k = "abcd".indexOf(event.key.toLowerCase());
+    if (k < 0) k = "1234".indexOf(event.key);
+    const options = view.querySelectorAll(".opt");
+    if (k >= 0 && options[k]) options[k].click();
+  });
+
+  start();
+})();
+</script>
+</body>
+</html>
