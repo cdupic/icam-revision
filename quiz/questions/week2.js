@@ -85,6 +85,11 @@
       stageName("adaptation", 35),
       stageName("integration", 35),
       {
+        id: "w2-safety-red", type: "mc", slide: 14,
+        q: "In the safety culture diagram, which two elements are circled in red?",
+        options: ["Human Factors and Communication", "Just Culture and Regulations", "Corporate Culture and Just Culture", "Communication and Regulations"]
+      },
+      {
         id: "w2-aum", type: "self", slide: 36,
         q: "Summarise Gudykunst’s model in no more than two sentences.",
         answer: "The uncertainty of intercultural encounters leads to anxiety. Therefore, success in intercultural encounters is achieved by minimizing uncertainty through knowledge.",

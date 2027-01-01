@@ -21,6 +21,8 @@
 :root[data-theme="blanc"] .page th{border-color:#b5b5b5}
 :root[data-theme="blanc"] .exam{background:#ededed;border-color:#000000}
 :root[data-theme="blanc"] .exam strong:first-child{color:#000000}
+:root[data-theme="blanc"] .rouge td{outline-color:#000000}
+:root[data-theme="blanc"] svg .box.hl,:root[data-theme="blanc"] svg path.hl{stroke:#000000}
 :root[data-theme="noir"]{--bg:#000000;--card:#000000;--side:#1c1c1c;--ink:#ffffff;--mut:#bdbdbd;--line:#5a5a5a;
   --acc:#ffffff;--accent:#ffffff;--acc-soft:#1c1c1c;--warn:#ffffff;--warn-soft:#1c1c1c;--ok-bg:#1c1c1c;--ko:#ffffff;--ko-bg:#000000}
 :root[data-theme="noir"] body{background:#000000;color:#ffffff}
@@ -43,6 +45,8 @@
 :root[data-theme="noir"] .page th{border-color:#5a5a5a}
 :root[data-theme="noir"] .exam{background:#1c1c1c;border-color:#ffffff}
 :root[data-theme="noir"] .exam strong:first-child{color:#ffffff}
+:root[data-theme="noir"] .rouge td{outline-color:#ffffff}
+:root[data-theme="noir"] svg .box.hl,:root[data-theme="noir"] svg path.hl{stroke:#ffffff}
 }
 .bar button{margin-left:auto;border:1px solid rgba(128,128,128,.7);border-radius:6px;background:none;color:#fff;font:inherit;padding:5px 11px;cursor:pointer}
 .themes{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}

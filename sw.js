@@ -1,4 +1,4 @@
-const CACHE = "icam-6179444cdd";
+const CACHE = "icam-b6781cb44d";
 const FILES = ["./", "cours/week1.html", "cours/week2.html", "cours/week4.html", "fiches/week1.html", "fiches/week2.html", "fiches/week4.html", "icon-180.png", "icon-192.png", "icon-512.png", "index.html", "manifest.webmanifest", "quiz/index.html", "quiz/questions/week1.js", "quiz/questions/week2.js", "quiz/questions/week4.js", "theme.css", "theme.js"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE)
