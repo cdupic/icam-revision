@@ -35,6 +35,7 @@
   .options{display:flex;flex-direction:column;gap:10px}
   .opt{width:100%;display:flex;align-items:center;gap:16px;min-height:58px;padding:10px 16px;border:2px solid transparent;box-shadow:inset 0 0 0 1px var(--line);border-radius:8px;background:#fff;text-align:left;font-size:16px;line-height:1.4}
   .opt:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--accent)}
+  .opt[aria-pressed="true"]:not(:disabled){box-shadow:inset 0 0 0 2px var(--accent);font-weight:600}
   .opt b{width:18px;flex:none}
   .opt .txt{flex:1}
   .opt .mark{font-size:13px;font-weight:600;white-space:nowrap}
@@ -96,6 +97,7 @@
 <script src="questions/week1.js"></script>
 <script src="questions/week2.js"></script>
 <script src="questions/week4.js"></script>
+<script src="questions/week6.js"></script>
 
 <script>
 (function () {
@@ -198,10 +200,10 @@
       el("div", { className: "track" }, el("div", { className: "fill" })),
       el("span", { textContent: (index + 1) + " / " + session.length }));
     progress.querySelector(".fill").style.width = (100 * index / session.length) + "%";
-    const source = q.week + " · diapo " + q.slide + (q.variant ? " · variante" : "");
+    const source = q.week + " · " + (typeof q.slide === "string" ? q.slide : "diapo " + q.slide) + (q.variant ? " · variante" : "");
     const heading = el("div", null, el("h1", { textContent: q.q, lang: "en" }), el("div", { className: "src", textContent: source }));
     view.replaceChildren(progress, heading);
-    ({ mc: renderChoice, text: renderText, self: renderCard })[q.type](q);
+    ({ mc: renderChoice, multi: renderMulti, text: renderText, self: renderCard })[q.type](q);
   }
 
   function renderChoice(q) {
@@ -228,6 +230,42 @@
       box.append(opt);
     });
     view.append(box);
+  }
+
+  // Plusieurs réponses : on coche, puis on vérifie. Juste seulement si tout correspond.
+  function renderMulti(q) {
+    const box = el("div", { className: "options" });
+    const items = shuffle(q.right.concat(q.wrong)).map((label, k) => {
+      const mark = el("span", { className: "mark" });
+      const opt = el("button", { type: "button", className: "opt" },
+        el("b", { textContent: String.fromCharCode(65 + k) }), el("span", { className: "txt", textContent: label, lang: "en" }), mark);
+      opt.setAttribute("aria-pressed", "false");
+      opt.onclick = () => {
+        if (answered) return;
+        const on = opt.getAttribute("aria-pressed") !== "true";
+        opt.setAttribute("aria-pressed", String(on));
+        mark.textContent = on ? "☑" : "";
+        check.disabled = !box.querySelector('[aria-pressed="true"]');
+      };
+      box.append(opt);
+      return { opt, mark, right: q.right.includes(label) };
+    });
+    const check = button("Vérifier", "primary", () => {
+      let ok = true;
+      items.forEach(({ opt, mark, right }) => {
+        const picked = opt.getAttribute("aria-pressed") === "true";
+        opt.disabled = true;
+        if (right) { opt.classList.add("right"); mark.textContent = picked ? "✓ Juste" : "! Oubliée"; }
+        else if (picked) { opt.classList.add("wrong"); mark.textContent = "✗ En trop"; }
+        if (picked !== right) ok = false;
+      });
+      holder.remove();
+      record(ok);
+      feedback(ok, ok ? "Juste !" : "À revoir.");
+    });
+    check.disabled = true;
+    const holder = el("div", { className: "row" }, check, el("span", { className: "note", textContent: "Plusieurs réponses possibles." }));
+    view.append(box, holder);
   }
 
   const normalize = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\b(the|stage)\b/g, "").replace(/\s+/g, " ").trim();

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 6 — Hall's Context Framework</title>
+<style>
+  :root{
+    --bg:#f6f5f1; --card:#fff; --ink:#1f2328; --mut:#5b626b; --line:#dcd9d0;
+    --acc:#1f5f8b; --acc-soft:#e7f0f7; --warn:#8a5a00; --warn-soft:#fdf3dc;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#15171a; --card:#1d2024; --ink:#e6e6e3; --mut:#a1a8b0; --line:#34393f;
+      --acc:#7fbbe6; --acc-soft:#1d2d3a; --warn:#e8c06a; --warn-soft:#332a14; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Segoe UI",system-ui,sans-serif}
+  .wrap{display:grid;grid-template-columns:240px minmax(0,820px);gap:36px;max-width:1140px;margin:0 auto;padding:28px 20px 80px}
+  nav{position:sticky;top:20px;align-self:start;font-size:14px;max-height:calc(100vh - 40px);overflow:auto}
+  nav ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+  nav a{display:block;padding:4px 12px;color:var(--mut);text-decoration:none}
+  nav a:hover{color:var(--acc);background:var(--acc-soft)}
+  nav .sub a{padding-left:24px;font-size:13px}
+  header{margin-bottom:28px}
+  h1{font-size:30px;line-height:1.25;margin:0 0 6px}
+  h2{font-size:22px;margin:42px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--acc)}
+  h3{font-size:18px;margin:30px 0 8px;color:var(--acc)}
+  h4{font-size:16px;margin:18px 0 6px}
+  .meta{color:var(--mut);margin:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:14px 0}
+  .key{border-left:5px solid var(--acc);background:var(--acc-soft);border-radius:0 8px 8px 0;padding:12px 18px;margin:16px 0}
+  .note{border-left:5px solid var(--warn);background:var(--warn-soft);border-radius:0 8px 8px 0;padding:12px 18px;margin:16px 0;font-size:15px}
+  .note strong:first-child{color:var(--warn)}
+  .tbl{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--card)}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--acc-soft)}
+  figure{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+  figcaption{font-size:13.5px;color:var(--mut);margin-top:10px}
+  svg{width:100%;height:auto;display:block;font-family:inherit}
+  svg .box{fill:var(--acc-soft);stroke:var(--acc);stroke-width:1.2}
+  svg text{fill:var(--ink);font-size:13px}
+  svg text.b{font-weight:700}
+  svg text.s{font-size:11.5px;fill:var(--mut)}
+  svg .ar{stroke:var(--mut);stroke-width:1.4;fill:none}
+  svg .head{fill:var(--mut)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .grid .card{margin:0}
+  .stages{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .stages div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card);font-size:14px}
+  .stages b{display:block}
+  .timeline{list-style:none;padding:0;margin:0 0 0 8px;border-left:3px solid var(--acc)}
+  .timeline li{position:relative;padding:0 0 14px 20px}
+  .timeline li::before{content:"";position:absolute;left:-8px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--acc)}
+  .timeline b{color:var(--acc)}
+  em.en{color:var(--mut);font-style:italic}
+  .t{color:var(--acc);font-weight:600}
+  @media (max-width:900px){ .wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;max-height:none} .stages{grid-template-columns:1fr} }
+  @media print{ nav{display:none} .wrap{display:block;padding:0} body{background:#fff;font-size:11pt} figure,.card,tr{break-inside:avoid} }
+</style>
+<style>
+  .exam{border-left:5px solid #b3261e;background:rgba(179,38,30,.09);border-radius:0 8px 8px 0;padding:12px 18px;margin:16px 0}
+  .exam strong:first-child{color:#d0463c}
+  details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 14px;margin:8px 0}
+  summary{cursor:pointer;font-weight:600}
+  details p,details ul{margin:8px 0 2px}
+  blockquote{margin:8px 0;padding:8px 16px;border-left:3px solid var(--acc);background:var(--card)}
+  td[lang="en"]{width:50%}
+  .rouge td{outline:2px solid #d0342c;outline-offset:-2px;font-weight:600}
+</style>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="theme-color" content="#0f6b52">
+<link rel="stylesheet" href="../theme.css">
+<script src="../theme.js"></script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js");</script><style>
+.bar{display:flex;gap:6px;flex-basis:100%;width:100%;padding:8px 12px;background:#0f6b52;font:600 14px/1.2 system-ui,"Segoe UI",sans-serif}
+.bar a{color:#fff;text-decoration:none;padding:7px 10px;border-radius:6px;white-space:nowrap}
+.bar a.here{background:rgba(255,255,255,.2)}
+@media print{.bar{display:none}}
+</style><style>
+details.toc{background:none;border:0;padding:0;margin:0}
+details.toc>summary{cursor:pointer;font-weight:600;padding:6px 12px}
+@media (min-width:901px){details.toc>summary{display:none}}
+@media (max-width:900px){.wrap{padding:16px 14px 60px;gap:16px}details.toc{border:1px solid var(--line);border-radius:8px;padding:4px}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="../index.html">‹ Accueil</a><a href="../cours/week6.html" class="here">Cours</a><a href="../fiches/week6.html">Fiche</a><a href="../quiz/index.html?w=w6">Questions</a></div>
+<div class="wrap">
+
+<nav aria-label="Sommaire"><details class="toc"><summary>Sommaire</summary>
+<ol>
+  <li><a href="#fiche">1. Fiche</a></li>
+  <li><a href="#essentiel">2. L'essentiel et l'examen</a></li>
+  <li><a href="#hall">3. Hall et ses trois dimensions</a></li>
+  <li><a href="#contexte">4. High et low context</a></li>
+  <li class="sub"><a href="#contexting">Contexting</a></li>
+  <li class="sub"><a href="#hc">High context</a></li>
+  <li class="sub"><a href="#lc">Low context</a></li>
+  <li><a href="#travail">5. Au travail</a></li>
+  <li><a href="#aviation">6. Aviation : AV052</a></li>
+  <li><a href="#article">7. L'article de Kittler et al.</a></li>
+  <li class="sub"><a href="#definitions">Context, information, meaning</a></li>
+  <li class="sub"><a href="#methode">Méthode</a></li>
+  <li class="sub"><a href="#resultats">Résultats</a></li>
+  <li class="sub"><a href="#conclusion">Conclusion</a></li>
+  <li><a href="#revision">8. Questions de révision</a></li>
+  <li><a href="#references">9. Références</a></li>
+  <li><a href="#notions">10. Notions clés EN → FR</a></li>
+  <li><a href="#remarques">11. Points de vigilance</a></li>
+</ol>
+</details></nav>
+
+<main>
+<header>
+  <p class="meta">ICAM · ZHAW · Week 6 · Résumé de lecture et de cours</p>
+  <h1>Hall's Context Framework</h1>
+  <p class="meta">D'après Kittler, Rygl &amp; Mackinnon (2011) et les diapositives de William Agius.</p>
+  <p class="meta">Les notions clés sont données en anglais : <span class="t" lang="en">elles apparaissent ainsi</span>. Les ajouts qui ne viennent pas des documents sont marqués « hors documents ».</p>
+</header>
+
+<section id="fiche">
+<h2>1. Fiche</h2>
+<div class="tbl"><table>
+  <tr><th>Auteurs de l'article</th><td>Markus G. Kittler (University of Stirling), David Rygl (Erlangen-Nuremberg), Alex Mackinnon (Stirling)</td></tr>
+  <tr><th>Article</th><td><em>Beyond culture or beyond control? Reviewing the use of Hall's high-/low-context concept</em>, <em>International Journal of Cross Cultural Management, 11</em>(1), 63-82, 2011. doi : 10.1177/1470595811398797</td></tr>
+  <tr><th>Supports de cours</th><td><em>1b Halls Context Model</em> (21 diapos, le cours) et le diaporama de questions sur l'article (9 diapos, sans corrigé).</td></tr>
+  <tr><th>But de l'article</th><td>Vérifier, par une <span class="t" lang="en">systematic review</span>, si le classement des pays en <span class="t" lang="en">high-context</span> et <span class="t" lang="en">low-context</span> repose sur des résultats rigoureux.</td></tr>
+  <tr><th>Réponse</th><td>Non : ces classements sont mal fondés, contradictoires, « <em>flawed or, at best, very limited</em> ».</td></tr>
+</table></div>
+<h3>Où en est-on dans le cours ? (diapo 2)</h3>
+<ul>
+  <li><strong>Arasaratnam-Smith</strong> décrit comment on devient <span class="t" lang="en">interculturally competent</span>.</li>
+  <li><strong>Hofstede</strong> propose six dimensions pour mesurer l'écart entre contextes culturels.</li>
+  <li><strong>Hall</strong> distingue les cultures <span class="t" lang="en">high-context</span> et <span class="t" lang="en">low-context</span> et leurs styles de communication.</li>
+</ul>
+</section>
+
+<section id="essentiel">
+<h2>2. L'essentiel et l'examen</h2>
+<div class="key"><strong>Idée directrice :</strong> selon Hall (1976, 1983), les cultures diffèrent par la part du sens qui passe par les <strong>mots</strong> (<span class="t" lang="en">explicit verbal information</span>) et la part qui passe par le <strong>contexte</strong> (<span class="t" lang="en">implicit contextual cues</span>). C'est un <span class="t" lang="en">continuum</span>, pas deux cases.</div>
+<div class="exam">
+<strong>Signaux pour l'examen (déductions : aucun n'est annoncé)</strong>
+<ul>
+  <li>Le diaporama de questions sur l'article : voir <a href="#revision">section 8</a>.</li>
+  <li>La question sur <span class="t" lang="en">monochronic</span> et <span class="t" lang="en">polychronic</span> figure dans <strong>les deux</strong> diaporamas.</li>
+  <li>Les deux passages en gras des diapos : la communication <span class="t" lang="en">low context</span> fonctionne « <em lang="en">as long as they are both low context cultures</em> » (diapo 11) et le but du modèle est de mesurer la <strong>distance</strong> entre cultures (diapo 13).</li>
+</ul>
+</div>
+<p class="meta">Les diapos de la week 6 ne comportent pas d'encadrés rouges.</p>
+</section>
+
+<section id="hall">
+<h2>3. Hall et ses trois dimensions</h2>
+<p>Edward T. Hall, anthropologue américain, compte parmi les auteurs les plus influents de la recherche interculturelle (Hart, 1999) : on lui attribue d'avoir popularisé et conceptualisé l'idée d'<span class="t" lang="en">intercultural communication</span>. Son originalité : il relie <strong>explicitement culture et communication</strong>, ce que la plupart des modèles de cultures nationales ne font pas en premier lieu. Pour lui, la culture <em>est</em> communication (1992).</p>
+<ul class="timeline">
+  <li><b>1959 — <em>The Silent Language</em>.</b> En s'appuyant sur la psychanalyse freudienne : nous sommes en partie inconscients de notre communication non verbale. Trois dimensions, et première idée de <span class="t" lang="en">high / low context</span>.</li>
+  <li><b>1966 — <em>The Hidden Dimension</em>.</b></li>
+  <li><b>1976 — <em>Beyond Culture</em>.</b> L'ouvrage le plus influent sur le contexte : le potentiel humain reste limité par notre difficulté à aller « au-delà de la culture ».</li>
+  <li><b>1983 — <em>The Dance of Life</em>.</b> Sur le temps.</li>
+</ul>
+<h3>Les trois dimensions</h3>
+<div class="tbl"><table>
+  <tr><th>Dimension</th><th>Ce qu'elle décrit</th></tr>
+  <tr><td><span class="t" lang="en">Time</span></td><td>La façon de s'orienter par rapport au temps et de le percevoir (<span class="t" lang="en">monochronic</span> ou <span class="t" lang="en">polychronic</span>).</td></tr>
+  <tr><td><span class="t" lang="en">Space</span></td><td>Les cadres culturels qui définissent et organisent l'espace, intériorisés à un niveau inconscient.</td></tr>
+  <tr><td><span class="t" lang="en">Context</span></td><td>La manière de construire le sens avec différentes proportions de <span class="t" lang="en">context</span> et d'<span class="t" lang="en">information</span>.</td></tr>
+</table></div>
+<p>Les trois sont liées : pour Hall, les cultures <span class="t" lang="en">monochronic</span> sont plutôt <span class="t" lang="en">low-context</span> et ont besoin d'information ; les cultures <span class="t" lang="en">polychronic</span> sont plutôt <span class="t" lang="en">high-context</span>, davantage « préprogrammées ».</p>
+
+<h3>Monochronic et polychronic (diapo 4)</h3>
+<p class="meta">La répartition ci-dessous suit la logique du modèle ; les diapos posent la question sans donner de corrigé.</p>
+<div class="tbl"><table lang="en">
+  <tr><th>Monochronic</th><th>Polychronic</th></tr>
+  <tr><td>Time is linear</td><td>Time is fluid</td></tr>
+  <tr><td>Time is precious (time is money)</td><td>Time is expandable</td></tr>
+  <tr><td>Time can be managed</td><td>Relationships are more important than keeping time</td></tr>
+  <tr><td>Single tasking: one thing at a time</td><td>Multitasking is a norm</td></tr>
+  <tr><td>Punctuality is a show of respect</td><td>Interruptions are normal and welcomed</td></tr>
+  <tr><td>Punctuality is a show of professionalism</td><td>Punctuality is flexible</td></tr>
+  <tr><td>Meetings follow an agenda</td><td>An agenda is for orientation at best</td></tr>
+  <tr><td>Meetings have a strict schedule</td><td>Time is not a reason to break off a conversation</td></tr>
+  <tr><td>Tasks are prioritized over relationships</td><td>Building and maintaining relationships take priority over tasks</td></tr>
+</table></div>
+</section>
+
+<section id="contexte">
+<h2>4. <span class="t" lang="en">High context</span> et <span class="t" lang="en">low context</span></h2>
+<p>La distinction porte sur la part du sens d'un message <strong>encodée dans les mots</strong> (<span class="t" lang="en">low context</span>) par rapport à celle qui se trouve <strong>dans le contexte</strong> (<span class="t" lang="en">high context</span>) : savoirs partagés, indices non verbaux, rôles sociaux, relations, normes de la situation.</p>
+<blockquote lang="en">« The level of context determines everything about the nature of the communication. » (Hall, 2000)</blockquote>
+<p>Définition de Hall (1976) : dans une transaction <span class="t" lang="en">high-context</span>, l'information préprogrammée se trouve chez le receveur et dans la situation, le message transmis n'en contient qu'un minimum ; la transaction <span class="t" lang="en">low-context</span> est l'inverse, l'essentiel est dans le <span class="t" lang="en">explicit code</span>.</p>
+<figure>
+<svg viewBox="0 0 640 210" role="img" aria-label="Continuum de high context à low context">
+  <path class="box" d="M40 40 L600 40 L600 160 Z"/>
+  <path class="box" d="M40 40 L40 160 L600 160 Z"/>
+  <text class="b" x="480" y="72" text-anchor="middle">information</text>
+  <text class="b" x="160" y="140" text-anchor="middle">context</text>
+  <text class="b" x="40" y="28">High context (HC)</text>
+  <text class="b" x="600" y="28" text-anchor="end">Low context (LC)</text>
+  <text class="s" x="40" y="182">sens surtout implicite</text>
+  <text class="s" x="600" y="182" text-anchor="end">sens surtout explicite</text>
+  <text class="s" x="320" y="202" text-anchor="middle">les deux extrêmes purs (que du contexte, que de l'information) n'existent pas</text>
+</svg>
+<figcaption>D'après la figure 1 de l'article (Hall, 1976) : le rapport entre contexte et information varie selon la culture.</figcaption>
+</figure>
+<div class="note"><strong>À retenir (diapo 13) :</strong> les cultures se situent sur un <span class="t" lang="en">spectrum</span>, elles ne sont pas binaires. Le modèle sert à établir <strong>à quel point deux cultures sont proches ou éloignées</strong>, pas à dire si l'une est « high » ou « low ».</div>
+
+<h3 id="contexting">4.1 <span class="t" lang="en">Contexting</span> : à quoi sert le contexte</h3>
+<p>Le <span class="t" lang="en">contexting</span> est une forme de <span class="t" lang="en">preprogramming</span> fournie par la culture. D'après Hall, il permet :</p>
+<ul>
+  <li>de <strong>filtrer</strong> les données et d'éviter l'<span class="t" lang="en">information overload</span>, donc de gérer une information plus complexe ;</li>
+  <li>de <strong>corriger</strong> automatiquement les déformations ou omissions d'un message ;</li>
+  <li>de <strong>compenser</strong> l'imprécision relative du langage.</li>
+</ul>
+<p>Le modèle aide aussi à comprendre comment des membres de cultures différentes peuvent percevoir différemment un même message.</p>
+
+<h3 id="hc">4.2 <span class="t" lang="en">High context cultures</span></h3>
+<p>La communication est <span class="t" lang="en">implicit</span>, <span class="t" lang="en">relational</span> et très dépendante d'un <span class="t" lang="en">shared background knowledge</span>. Le sens passe par :</p>
+<ul>
+  <li>les <span class="t" lang="en">non-verbal cues</span> (ton, silence) ;</li>
+  <li>des messages indirects, parfois volontairement ambigus ;</li>
+  <li>les relations sociales et la hiérarchie ;</li>
+  <li>l'attente et la capacité de <span class="t" lang="en">read between the lines</span>.</li>
+</ul>
+<p>Elles insistent sur l'<span class="t" lang="en">harmony</span> et les relations à long terme. La communication est très efficace entre membres d'une même <span class="t" lang="en">community of practice</span>, mais très problématique avec des personnes extérieures, qui n'ont pas les repères.</p>
+<p><strong>Exemples (diapo 8) :</strong> cultures japonaise, chinoise (<span class="t" lang="en">guanxi</span>, le réseau de relations), arabe (<span class="t" lang="en">wasta</span>, l'influence par les relations), méditerranéennes.</p>
+
+<h3 id="lc">4.3 <span class="t" lang="en">Low context cultures</span></h3>
+<p>La communication est <span class="t" lang="en">explicit</span> : les choses sont dites clairement, sans qu'un savoir contextuel soit nécessaire. Le sens passe par les mots, par des énoncés et questions directs, détaillés et transparents ; on privilégie la clarté, l'efficacité, la précision et l'<span class="t" lang="en">individualism</span> plutôt que la subtilité relationnelle.</p>
+<p>La communication est très efficace même entre communautés différentes, <strong>à condition que toutes deux soient <span class="t" lang="en">low context</span></strong>. Les rencontres entre <span class="t" lang="en">high</span> et <span class="t" lang="en">low context</span> sont très problématiques : elles provoquent des pertes de face (<span class="t" lang="en">face loss</span>) ou des conflits, et il faut d'abord réparer la face et la communication avant de traiter le sujet.</p>
+<p><strong>Exemples (diapo 12) :</strong> cultures anglo-saxonnes et scandinaves.</p>
+
+<h3>Le malentendu type (diapo 17)</h3>
+<ul>
+  <li>La personne <span class="t" lang="en">high context</span> peut juger l'autre <span class="t" lang="en">rude</span>, trop directe ou insensible.</li>
+  <li>La personne <span class="t" lang="en">low context</span> peut juger l'autre évasive, vague, inefficace, donc peut-être peu fiable.</li>
+</ul>
+<p>Pour réussir, il faut reconnaître la différence de <span class="t" lang="en">communicative style</span> et adapter ses stratégies.</p>
+</section>
+
+<section id="travail">
+<h2>5. Appliquer Hall au travail (diapos 14-16)</h2>
+<div class="tbl"><table lang="en">
+  <tr><th>Domaine</th><th>High context</th><th>Low context</th></tr>
+  <tr><td>Feedback styles</td><td>indirect, face-saving</td><td>direct, explicit</td></tr>
+  <tr><td>Meetings &amp; decision-making</td><td>build relationships, read nonverbal cues</td><td>agenda-driven, fast decisions</td></tr>
+  <tr><td>Email &amp; written communication</td><td>brief messages, verbal follow-up</td><td>detailed written instructions</td></tr>
+  <tr><td>Negotiation</td><td>trust first</td><td>facts and contracts</td></tr>
+  <tr><td>Leadership styles</td><td>subtle guidance</td><td>explicit expectations</td></tr>
+  <tr><td>Conflict resolution</td><td>avoid open conflict</td><td>address issues openly</td></tr>
+  <tr><td>Socialisation &amp; training</td><td>informal learning, shadowing</td><td>manuals, explicit instruction</td></tr>
+</table></div>
+</section>
+
+<section id="aviation">
+<h2>6. Aviation : <span class="t" lang="en">radiotelephony</span> et vol AV052</h2>
+<p>La radiotéléphonie est <strong>conçue comme un système <span class="t" lang="en">low context</span></strong>, mais les pratiques des pilotes et des contrôleurs restent façonnées par des cultures qui s'appuient plus ou moins sur le contexte, surtout dans les situations inhabituelles ou inattendues. Cette tension a des conséquences pour la sécurité.</p>
+<p>La <span class="t" lang="en">ICAO standard phraseology</span> est structurellement <span class="t" lang="en">low context</span> :</p>
+<ul>
+  <li>messages <span class="t" lang="en">explicit, concise, unambiguous</span>, avec un minimum de suppositions partagées ;</li>
+  <li>moins de variabilité : les mots et les formes de phrases sont prescrits ;</li>
+  <li>priorité à la clarté, à la gestion de la redondance et à la <span class="t" lang="en">standardization</span> plutôt qu'aux normes relationnelles ou culturelles.</li>
+</ul>
+<h3>Le cas Avianca AV052 (diapos 20-21)</h3>
+<div class="tbl"><table>
+  <tr><th>Catégorie (ICAO Annex 10, Vol. II, 5.1.8)</th><th>Signal</th></tr>
+  <tr><td><span class="t" lang="en">Distress</span> : détresse</td><td><span class="t" lang="en">MAYDAY</span></td></tr>
+  <tr><td><span class="t" lang="en">Urgency</span> : urgence, y compris transports sanitaires</td><td><span class="t" lang="en">PAN PAN</span> ou <span class="t" lang="en">PAN PAN MEDICAL</span></td></tr>
+</table></div>
+<p>La diapo oppose à ce tableau la formule « <em lang="en">we request priority for the landing…</em> » : ce n'est <strong>aucun des deux signaux</strong>. Une demande qui paraît claire à l'équipage n'oblige pas le contrôle à réagir comme à une urgence.</p>
+<div class="note"><strong>Hors documents :</strong> le 25 janvier 1990, ce Boeing 707 venant de Colombie s'est écrasé près de New York, à court de carburant (73 morts sur 158 personnes). Le <a href="https://www.ntsb.gov/investigations/pages/dca90ma019.aspx">NTSB</a> a retenu une mauvaise gestion du carburant par l'équipage et le fait qu'il n'avait pas signalé au contrôle une urgence carburant. La lecture par Hall est celle du cours : elle n'explique pas à elle seule l'accident.</div>
+</section>
+
+<section id="article">
+<h2>7. L'article de Kittler et al. (2011)</h2>
+<h3>Pourquoi ce sujet</h3>
+<ul>
+  <li>La culture est un enjeu central pour des organisations à la main-d'œuvre de plus en plus diverse.</li>
+  <li>La communication est vitale : quand elle fonctionne, elle contribue au <strong>succès durable à long terme</strong> ; la <span class="t" lang="en">miscommunication</span> est inutile, généralement improductive et peut coûter cher.</li>
+  <li>Les membres de cultures différentes voient, interprètent et évaluent les choses différemment, et agissent en conséquence.</li>
+  <li>Hofstede, GLOBE, Trompenaars, Schwartz reconnaissent la communication, mais seul Hall en fait le point de départ.</li>
+</ul>
+<h3>Critiques adressées à Hall</h3>
+<ul>
+  <li><span class="t" lang="en">bipolarization</span>, <span class="t" lang="en">overgeneralization</span>, manque de <span class="t" lang="en">empirical foundation</span> ;</li>
+  <li>l'ancienneté du concept, et le classement de cultures <strong>nationales</strong> dans un monde globalisé ;</li>
+  <li>des notions clés (<span class="t" lang="en">context</span>, <span class="t" lang="en">information</span>, <span class="t" lang="en">meaning</span>) jamais définies précisément.</li>
+</ul>
+
+<h3 id="definitions">7.1 <span class="t" lang="en">Context</span>, <span class="t" lang="en">information</span>, <span class="t" lang="en">meaning</span></h3>
+<p>Il n'y a pas de sens sans une combinaison d'information et de contexte. Hall reste flou sur leur définition opérationnelle ; les auteurs en proposent une.</p>
+<div class="tbl"><table>
+  <tr><th>Notion</th><th>Sens dans le modèle</th><th>Nature habituelle</th></tr>
+  <tr><td><span class="t" lang="en">Context</span></td><td>Du latin « tisser ensemble ». D'après la classification de Harrington &amp; Rogers (1988) : un <span class="t" lang="en">conventionalized use</span>, ou mieux un <span class="t" lang="en">vantage point</span> autour duquel on oriente le sens. Des repères <span class="t" lang="en">preprogrammed</span>, propres à la culture, qu'un peu d'information suffit à activer.</td><td>Surtout <strong>non verbal</strong>, contenu <span class="t" lang="en">implicit</span></td></tr>
+  <tr><td><span class="t" lang="en">Information</span></td><td>Les éléments de sens transmis explicitement par l'émetteur, qui ne demandent que le code commun (la langue).</td><td>Surtout <strong>verbale</strong>, contenu <span class="t" lang="en">explicit</span></td></tr>
+  <tr><td><span class="t" lang="en">Meaning</span></td><td>Le résultat de la synthèse des deux. La même information dans un autre contexte donne un autre sens (Hall, 1973).</td><td>Subjectif</td></tr>
+</table></div>
+<div class="note">La théorie de l'information (Shannon &amp; Weaver, 1949), où l'information réduit l'incertitude, est jugée insuffisante pour le modèle de Hall : Weaver lui-même distinguait <span class="t" lang="en">information</span> et <span class="t" lang="en">meaning</span>.</div>
+
+<h3 id="methode">7.2 Méthode : une <span class="t" lang="en">simplified systematic review</span></h3>
+<ul>
+  <li><strong>Deux questions :</strong> le concept et ses classements de pays ont-ils été testés empiriquement ? Les classements sont-ils cohérents ?</li>
+  <li><strong>Corpus :</strong> études en anglais publiées de <strong>1991 à 2007</strong>, trouvées via EBSCO Business Source Premier et Google Scholar (mots-clés <em>high-context</em>, <em>low-context</em>, <em>Hall</em>), puis par <span class="t" lang="en">snowball</span> dans les références.</li>
+  <li><strong>Filtres :</strong> l'étude teste le modèle de Hall, ou s'en sert comme cadre théorique essentiel.</li>
+  <li><strong>26 études retenues :</strong> marketing 10 (38,5 %), test des hypothèses de Hall en communication 6 (23,1 %), négociation interculturelle 4 (15,4 %), le reste sur des sujets variés (éthique, temps de travail et de loisirs, expatriés).</li>
+  <li><strong>Trois groupes qui se recoupent :</strong> 7 testent le classement, 19 l'utilisent, 2 sont théoriques (deux études sont dans les deux premiers groupes).</li>
+  <li>Une <span class="t" lang="en">meta-analysis</span> n'était pas possible : les études sont trop différentes.</li>
+</ul>
+
+<h3 id="resultats">7.3 Résultats</h3>
+<h4>1. Les États-Unis face à l'Asie</h4>
+<p>18 études (78,3 %) incluent les États-Unis comme pays <span class="t" lang="en">low context</span> ; 16 études empiriques sur 23 (69,6 %) emploient des sujets de pays asiatiques du côté <span class="t" lang="en">high context</span>. Les pays arabes et surtout africains restent des <span class="t" lang="en">blind spots</span>, malgré ce que Hall disait de la langue arabe, très « contextée ».</p>
+<h4>2. Un continuum utilisé comme un interrupteur</h4>
+<p>Presque toutes les études traitent HC et LC comme deux cases opposées (variable 0/1), alors que ce sont les pôles d'un continuum. <strong>Trois sur 26 seulement</strong> (11,5 %) utilisent un <span class="t" lang="en">medium context</span>. Les pays intermédiaires sont alors rangés d'un côté ou de l'autre selon la commodité des chercheurs.</p>
+<h4>3. Des classements contradictoires (tableau 2 de l'article)</h4>
+<div class="tbl"><table>
+  <tr><th>Classés <span class="t" lang="en">high context</span></th><th>Classés <span class="t" lang="en">low context</span></th></tr>
+  <tr><td>Argentine, Brésil, <strong>Grande-Bretagne</strong>, Chine, Colombie, Équateur, <strong>France</strong>, Hong Kong, Inde, <strong>Israël</strong>, Italie, Japon, Corée, Mexique, Philippines, <strong>Russie</strong>, Espagne, Taïwan, Thaïlande, Turquie, Vietnam</td><td>Australie, Autriche, Belgique, <strong>Grande-Bretagne</strong>, Canada, Danemark, Finlande, <strong>France</strong>, Allemagne, <strong>Israël</strong>, Nouvelle-Zélande, <strong>Russie</strong>, Suède, Suisse, États-Unis</td></tr>
+</table></div>
+<p>En gras : classés <strong>dans les deux colonnes</strong> selon l'étude.</p>
+<figure>
+<svg viewBox="0 0 640 150" role="img" aria-label="Classement de Rösch et Segler, du plus implicite au plus explicite">
+  <path class="ar" d="M30 60 L610 60"/>
+  <path class="head" d="M618 60 l-10 -5 v10 z"/>
+  <g text-anchor="middle">
+    <circle class="box" cx="45" cy="60" r="5"/><text x="45" y="44">Japonais</text>
+    <circle class="box" cx="104" cy="60" r="5"/><text x="104" y="86">Arabes</text>
+    <circle class="box" cx="163" cy="60" r="5"/><text x="163" y="44">Latino-Am.</text>
+    <circle class="box" cx="222" cy="60" r="5"/><text x="222" y="86">Italiens</text>
+    <circle class="box" cx="281" cy="60" r="5"/><text x="281" y="44">Anglais</text>
+    <circle class="box" cx="340" cy="60" r="5"/><text x="340" y="86">Français</text>
+    <circle class="box" cx="399" cy="60" r="5"/><text x="399" y="44">Nord-Am.</text>
+    <circle class="box" cx="458" cy="60" r="5"/><text x="458" y="86">Scandinaves</text>
+    <circle class="box" cx="517" cy="60" r="5"/><text x="517" y="44">Allemands</text>
+    <circle class="box" cx="576" cy="60" r="5"/><text x="576" y="86">Suisses al.</text>
+  </g>
+  <text class="s" x="30" y="122">contexte fort, information implicite</text>
+  <text class="s" x="610" y="122" text-anchor="end">contexte faible, information explicite</text>
+</svg>
+<figcaption>Figure 2 de l'article, reprise de Rösch &amp; Segler (1987) : un exemple de classement très répandu que les auteurs jugent ambigu, peut-être erroné.</figcaption>
+</figure>
+<h4>4. Faiblesses de méthode</h4>
+<ul>
+  <li>Trois études empiriques sur 23 seulement (13,0 %) sont <span class="t" lang="en">qualitative</span> ; l'excès de <span class="t" lang="en">quantitative</span> pourrait créer un <span class="t" lang="en">methodological bias</span> (ces méthodes seraient elles-mêmes proches du pôle LC).</li>
+  <li><span class="t" lang="en">Convenience samples</span> : surtout des étudiants (en gestion) ou des publicités. Gudykunst et al. (1996) : les étudiants japonais sont souvent plus individualistes que les étudiants américains.</li>
+  <li><span class="t" lang="en">Nation as a proxy for culture</span> : on oublie les sous-cultures d'un pays.</li>
+</ul>
+<h4>5. Les sept études qui testent vraiment le classement</h4>
+<p>Cinq sur sept sont quantitatives, et dans l'ensemble elles <strong>ne confirment pas</strong> de manière convaincante les classements admis.</p>
+<div class="tbl"><table>
+  <tr><th>Étude</th><th>Ce qu'elle trouve</th></tr>
+  <tr><td>Gudykunst et al. (1996) : Japon, Corée, Australie, États-Unis</td><td>Confirmation incomplète ; les styles de communication tiennent plus à des <strong>variables individuelles</strong> qu'à l'identité culturelle générale.</td></tr>
+  <tr><td>Kapoor et al. (2003) : Inde, États-Unis ; Leets (2003) : groupes ethniques aux États-Unis</td><td>Soutien <strong>partiel</strong> seulement. Leets trouve des différences importantes à l'intérieur d'un même pays.</td></tr>
+  <tr><td>Adair (2003) : vente simulée d'une série de dessins animés</td><td><strong>Soutient</strong> le classement pour les séquences de comportement <span class="t" lang="en">integrative</span> en négociation ; analyse plusieurs pays HC et LC.</td></tr>
+  <tr><td>Kim et al. (1998, quantitatif) et Thomas (1998, qualitatif)</td><td><strong>Contradiction :</strong> le premier confirme Américains LC, Chinois et Coréens HC ; le second suggère que les Coréens ne sont pas si <span class="t" lang="en">high context</span>.</td></tr>
+  <tr><td>Djursaa (1994, qualitatif) : Grande-Bretagne, Danemark, Allemagne</td><td>Danois et Allemands tendent vers LC, mais la culture d'affaires britannique est décrite en termes <strong>HC</strong> (les auteurs avancent l'immigration asiatique comme explication possible).</td></tr>
+</table></div>
+
+<h3 id="conclusion">7.4 Conclusion, limites, suites</h3>
+<div class="key">Presque toutes les études qui utilisent les classements HC/LC s'appuient sur des preuves insuffisantes, héritées d'affirmations anciennes qui remontent au classement <strong>anecdotique</strong> de Hall lui-même. Les auteurs critiquent surtout le <strong>classement des pays</strong> : selon leur hypothèse de départ, c'est lui, et non le concept, qui explique la perte de popularité du modèle.</div>
+<ul>
+  <li><strong>Limites :</strong> pas de vraie méta-analyse, nombre d'études limité, <strong>recherche en anglais seulement</strong> (des travaux asiatiques ou dans d'autres langues peuvent manquer).</li>
+  <li><strong>Apports :</strong> mettre au jour des mythes tenaces sur le classement des pays ; signaler un manque, donc appeler à une grande comparaison empirique entre pays.</li>
+  <li><strong>Suites :</strong> étudier le rôle des différences de contexte <strong>dans la communication entre cultures</strong>, et non seulement comparer des cultures ; Henderson (2005) juge le modèle utile dans des situations monoculturelles et statiques, moins dans des situations multilingues et dynamiques.</li>
+</ul>
+</section>
+
+<section id="revision">
+<h2>8. Questions de révision</h2>
+<div class="note">Le diaporama de questions n'a <strong>pas de corrigé</strong> : les réponses ci-dessous sont tirées de l'article, avec la page.</div>
+<details><summary lang="en">Why is communication a vital issue for an organization? (p. 64)</summary><p lang="en">It contributes to the organization's long-term success, and members from different cultures interpret things differently.</p><p>La proposition « <em lang="en">it is usually unproductive and costly</em> » est un piège : c'est la <em lang="en">miscommunication</em> qui l'est.</p></details>
+<details><summary lang="en">Why is Hall's work unusual? (p. 64)</summary><p lang="en">He explicitly relates culture and communication, and offers a communication-oriented perspective on culture.</p></details>
+<details><summary lang="en">Explain time, space and context. (p. 65)</summary><ul lang="en"><li><b>Time:</b> how members of different cultures orient towards time and perceive it.</li><li><b>Space:</b> cultural frameworks for defining and organizing space, internalized unconsciously.</li><li><b>Context:</b> how meaning is constructed using different ratios of context and information.</li></ul></details>
+<details><summary lang="en">Which perceptions of time define monochronic cultures?</summary><p lang="en">Time is linear, precious and manageable; single tasking; punctuality shows respect and professionalism; agenda and strict schedule; tasks before relationships.</p></details>
+<details><summary lang="en">Hall's context model refers to the degree … (p. 65)</summary><p lang="en">… of non-verbal context used in communication.</p></details>
+<details><summary lang="en">What are the features of the context model? (p. 66)</summary><ul lang="en"><li>allows individuals to screen information and avoid overload</li><li>allows them to correct distortions or omissions</li><li>allows them to compensate for the relative inaccuracy of language</li><li>gives a better understanding of how cultures perceive a message differently</li></ul></details>
+<details><summary lang="en">Harrington and Rogers define context as … (p. 67)</summary><p lang="en">a conventionalized use or a vantage point.</p></details>
+<details><summary lang="en">Explicit vs implicit meaning? (p. 68)</summary><p lang="en">Explicit meaning is transmitted through information that is verbal; implicit meaning through information that is non-verbal or preprogrammed.</p></details>
+</section>
+
+<section id="references">
+<h2>9. Références principales de l'article</h2>
+<p>Sélection des sources qui portent le raisonnement ; la colonne de droite résume leur rôle (rédigée pour ce résumé). La liste complète est à la fin de l'article.</p>
+<div class="tbl"><table>
+  <tr><th>Référence</th><th>Rôle dans l'article</th></tr>
+  <tr><td>Hall (1959, 1966, 1973, 1976, 1983, 1992, 2000)</td><td>Le modèle étudié ; <em>Beyond Culture</em> (1976) en est le cœur</td></tr>
+  <tr><td>Hall &amp; Hall (1987)</td><td>La tendance à tout dichotomiser, trait de la culture américaine</td></tr>
+  <tr><td>Hart (1999) ; Leeds-Hurwitz (1990) ; Rogers et al. (2002)</td><td>Influence historique de Hall</td></tr>
+  <tr><td>Hofstede (1980, 2001) ; House et al. (2004) ; Trompenaars (1993) ; Schwartz (1992)</td><td>Autres modèles de cultures nationales</td></tr>
+  <tr><td>Barney (1991) ; Smidts et al. (2001) ; Axley (1986) ; Adler (2003)</td><td>Pourquoi la communication compte pour une organisation</td></tr>
+  <tr><td>Chuang (2003) ; Holden (2002) ; Starosta &amp; Chen (2003)</td><td>Critiques : bipolarisation, généralisation, base empirique</td></tr>
+  <tr><td>Craig &amp; Douglas (2006) ; Fang (2005) ; Gerhart (2008)</td><td>Limites de la culture nationale comme cadre</td></tr>
+  <tr><td>Harrington &amp; Rogers (1988) ; Rousseau &amp; Fried (2001)</td><td>Définir le contexte</td></tr>
+  <tr><td>Shannon &amp; Weaver (1949) ; Radford (1994)</td><td>Information et sens</td></tr>
+  <tr><td>Cooper &amp; Hedges (1994) ; Petticrew &amp; Roberts (2006) ; Harden &amp; Thomas (2005)</td><td>Méthode de la revue systématique</td></tr>
+  <tr><td>Rösch &amp; Segler (1987)</td><td>Exemple de classement de pays discutable</td></tr>
+  <tr><td>Cardon (2008)</td><td>Méta-analyse qui va dans le même sens</td></tr>
+  <tr><td>Gudykunst et al. (1996) ; Kim et al. (1998) ; Thomas (1998) ; Adair (2003) ; Kapoor et al. (2003) ; Leets (2003) ; Djursaa (1994)</td><td>Les études qui testent le classement</td></tr>
+  <tr><td>Henderson (2005)</td><td>Limites du modèle en situation multilingue</td></tr>
+</table></div>
+</section>
+
+<section id="notions">
+<h2>10. Notions clés (EN → FR)</h2>
+<div class="tbl"><table>
+  <tr><th>Terme à retenir</th><th>Sens en français</th></tr>
+  <tr><td><span class="t" lang="en">high-context / low-context culture</span></td><td>le sens passe surtout par le contexte / surtout par les mots</td></tr>
+  <tr><td><span class="t" lang="en">context</span> / <span class="t" lang="en">information</span> / <span class="t" lang="en">meaning</span></td><td>repères implicites / contenu explicite / sens qui en résulte</td></tr>
+  <tr><td><span class="t" lang="en">contexting</span>, <span class="t" lang="en">preprogramming</span></td><td>recours aux repères intégrés par la culture</td></tr>
+  <tr><td><span class="t" lang="en">vantage point</span></td><td>point de vue à partir duquel on oriente le sens</td></tr>
+  <tr><td><span class="t" lang="en">monochronic / polychronic</span></td><td>une chose à la fois, temps linéaire / plusieurs à la fois, temps souple</td></tr>
+  <tr><td><span class="t" lang="en">continuum</span></td><td>échelle continue entre deux pôles</td></tr>
+  <tr><td><span class="t" lang="en">non-verbal cues</span></td><td>indices non verbaux (ton, silence)</td></tr>
+  <tr><td><span class="t" lang="en">read between the lines</span></td><td>lire entre les lignes</td></tr>
+  <tr><td><span class="t" lang="en">face loss</span> / <span class="t" lang="en">face-saving</span></td><td>perdre la face / préserver la face</td></tr>
+  <tr><td><span class="t" lang="en">community of practice</span></td><td>groupe qui partage des pratiques et des savoirs</td></tr>
+  <tr><td><span class="t" lang="en">guanxi</span> / <span class="t" lang="en">wasta</span></td><td>réseau de relations (Chine) / influence par les relations (monde arabe)</td></tr>
+  <tr><td><span class="t" lang="en">standard phraseology</span></td><td>formules radio normalisées</td></tr>
+  <tr><td><span class="t" lang="en">distress</span> / <span class="t" lang="en">urgency</span></td><td>détresse (MAYDAY) / urgence (PAN PAN)</td></tr>
+  <tr><td><span class="t" lang="en">systematic review</span> / <span class="t" lang="en">meta-analysis</span></td><td>revue méthodique des études / combinaison statistique de leurs résultats</td></tr>
+  <tr><td><span class="t" lang="en">convenience sample</span></td><td>échantillon pris parce qu'il est disponible</td></tr>
+</table></div>
+</section>
+
+<section id="remarques">
+<h2>11. Points de vigilance</h2>
+<div class="note"><ul>
+  <li><strong>Cours et article ne disent pas la même chose :</strong> les diapos donnent des exemples de cultures HC et LC ; l'article montre que ces classements sont peu prouvés. À l'examen, distinguer le <strong>concept</strong> (continuum) du <strong>classement des pays</strong> (contesté).</li>
+  <li><strong>« Reduces the need to cope with complex information » est faux :</strong> le <span class="t" lang="en">contexting</span> <em>augmente la capacité</em> à gérer une information complexe.</li>
+  <li><strong>Harrington &amp; Rogers :</strong> la question dit que la définition de Hall est « fondée » sur la leur ; l'article dit qu'on peut la <strong>comprendre dans la ligne</strong> de leur classification.</li>
+  <li><strong>Nom :</strong> l'auteur est <strong>Kittler</strong> (les diapos écrivent aussi « Kitter »).</li>
+  <li><strong>Coquilles des diapos :</strong> « <em>punctuality of a show of professionalism</em> » (lire <em>is a show</em>), « <em>six dimension</em> ».</li>
+</ul></div>
+</section>
+
+</main>
+</div>
+<script>
+(function () {
+  var toc = document.querySelector("details.toc");
+  if (!toc) return;
+  toc.open = matchMedia("(min-width: 901px)").matches;
+  toc.addEventListener("click", function (e) {
+    if (e.target.tagName === "A" && !matchMedia("(min-width: 901px)").matches) toc.open = false;
+  });
+})();
+</script>
+</body>
+</html>
