@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 7 — Grice, Goffman, Brown & Levinson</title>
+<style>
+  :root{
+    --bg:#f6f5f1; --card:#fff; --ink:#1f2328; --mut:#5b626b; --line:#dcd9d0;
+    --acc:#1f5f8b; --acc-soft:#e7f0f7; --warn:#8a5a00; --warn-soft:#fdf3dc;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#15171a; --card:#1d2024; --ink:#e6e6e3; --mut:#a1a8b0; --line:#34393f;
+      --acc:#7fbbe6; --acc-soft:#1d2d3a; --warn:#e8c06a; --warn-soft:#332a14; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Segoe UI",system-ui,sans-serif}
+  .wrap{display:grid;grid-template-columns:240px minmax(0,820px);gap:36px;max-width:1140px;margin:0 auto;padding:28px 20px 80px}
+  nav{position:sticky;top:20px;align-self:start;font-size:14px;max-height:calc(100vh - 40px);overflow:auto}
+  nav ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+  nav a{display:block;padding:4px 12px;color:var(--mut);text-decoration:none}
+  nav a:hover{color:var(--acc);background:var(--acc-soft)}
+  nav .sub a{padding-left:24px;font-size:13px}
+  header{margin-bottom:28px}
+  h1{font-size:30px;line-height:1.25;margin:0 0 6px}
+  h2{font-size:22px;margin:42px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--acc)}
+  h3{font-size:18px;margin:30px 0 8px;color:var(--acc)}
+  h4{font-size:16px;margin:18px 0 6px}
+  .meta{color:var(--mut);margin:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:14px 0}
+  .key{border-left:5px solid var(--acc);background:var(--acc-soft);border-radius:0 8px 8px 0;padding:12px 18px;margin:16px 0}
+  .note{border-left:5px solid var(--warn);background:var(--warn-soft);border-radius:0 8px 8px 0;padding:12px 18px;margin:16px 0;font-size:15px}
+  .note strong:first-child{color:var(--warn)}
+  .tbl{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--card)}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--acc-soft)}
+  figure{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+  figcaption{font-size:13.5px;color:var(--mut);margin-top:10px}
+  svg{width:100%;height:auto;display:block;font-family:inherit}
+  svg .box{fill:var(--acc-soft);stroke:var(--acc);stroke-width:1.2}
+  svg text{fill:var(--ink);font-size:13px}
+  svg text.b{font-weight:700}
+  svg text.s{font-size:11.5px;fill:var(--mut)}
+  svg .ar{stroke:var(--mut);stroke-width:1.4;fill:none}
+  svg .head{fill:var(--mut)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .grid .card{margin:0}
+  .stages{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .stages div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card);font-size:14px}
+  .stages b{display:block}
+  .timeline{list-style:none;padding:0;margin:0 0 0 8px;border-left:3px solid var(--acc)}
+  .timeline li{position:relative;padding:0 0 14px 20px}
+  .timeline li::before{content:"";position:absolute;left:-8px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--acc)}
+  .timeline b{color:var(--acc)}
+  em.en{color:var(--mut);font-style:italic}
+  .t{color:var(--acc);font-weight:600}
+  @media (max-width:900px){ .wrap{grid-template-columns:minmax(0,1fr)}nav{position:static;max-height:none} .stages{grid-template-columns:1fr} }
+  @media print{ nav{display:none} .wrap{display:block;padding:0} body{background:#fff;font-size:11pt} figure,.card,tr{break-inside:avoid} }
+</style>
+<style>
+  .exam{border-left:5px solid #b3261e;background:rgba(179,38,30,.09);border-radius:0 8px 8px 0;padding:12px 18px;margin:16px 0}
+  .exam strong:first-child{color:#d0463c}
+  details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 14px;margin:8px 0}
+  summary{cursor:pointer;font-weight:600}
+  details p,details ul{margin:8px 0 2px}
+  blockquote{margin:8px 0;padding:8px 16px;border-left:3px solid var(--acc);background:var(--card)}
+  td[lang="en"]{width:50%}
+  .rouge td{outline:2px solid #d0342c;outline-offset:-2px;font-weight:600}
+</style>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="theme-color" content="#0f6b52">
+<link rel="stylesheet" href="../theme.css">
+<script src="../theme.js"></script>
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("../sw.js");</script><style>
+.bar{display:flex;gap:6px;flex-basis:100%;width:100%;padding:8px 12px;background:#0f6b52;font:600 14px/1.2 system-ui,"Segoe UI",sans-serif}
+.bar a{color:#fff;text-decoration:none;padding:7px 10px;border-radius:6px;white-space:nowrap}
+.bar a.here{background:rgba(255,255,255,.2)}
+@media print{.bar{display:none}}
+</style><style>
+details.toc{background:none;border:0;padding:0;margin:0}
+details.toc>summary{cursor:pointer;font-weight:600;padding:6px 12px}
+@media (min-width:901px){details.toc>summary{display:none}}
+@media (max-width:900px){.wrap{padding:16px 14px 60px;gap:16px}details.toc{border:1px solid var(--line);border-radius:8px;padding:4px}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="../index.html">‹ Accueil</a><a href="../cours/week7.html" class="here">Cours</a><a href="../fiches/week7.html">Fiche</a><a href="../quiz/index.html?w=w7">Questions</a></div>
+<div class="wrap">
+
+<nav aria-label="Sommaire"><details class="toc"><summary>Sommaire</summary>
+<ol>
+  <li><a href="#fiche">1. Fiche</a></li>
+  <li><a href="#essentiel">2. L'essentiel et l'examen</a></li>
+  <li><a href="#contexte">3. Contexte et auteurs</a></li>
+  <li><a href="#grice">4. Grice : Cooperative Principle</a></li>
+  <li class="sub"><a href="#maximes">Les quatre maximes</a></li>
+  <li class="sub"><a href="#implicatures">Implicatures</a></li>
+  <li><a href="#goffman">5. Goffman : Face Work</a></li>
+  <li><a href="#politesse">6. Brown et Levinson</a></li>
+  <li class="sub"><a href="#strategies">Les cinq stratégies</a></li>
+  <li><a href="#liens">7. Liens avec le cours et l'aviation</a></li>
+  <li><a href="#revision">8. Questions de révision</a></li>
+  <li><a href="#references">9. Références</a></li>
+  <li><a href="#notions">10. Notions clés EN → FR</a></li>
+  <li><a href="#remarques">11. Points de vigilance</a></li>
+</ol>
+</details></nav>
+
+<main>
+<header>
+  <p class="meta">ICAM · ZHAW · Week 7 · Résumé de cours</p>
+  <h1>Grice, Goffman, Brown &amp; Levinson</h1>
+  <p class="meta">D'après les diapositives « Grice » de William Agius. Il n'y a pas d'article cette semaine.</p>
+  <p class="meta">Les notions clés sont données en anglais : <span class="t" lang="en">elles apparaissent ainsi</span>. Les ajouts qui ne viennent pas des diapos sont marqués « hors documents ».</p>
+</header>
+
+<section id="fiche">
+<h2>1. Fiche</h2>
+<div class="tbl"><table>
+  <tr><th>Support</th><td><em>Grice.ppt</em>, 14 diapos</td></tr>
+  <tr><th>Trois parties</th><td><span class="t" lang="en">Cooperative Principle</span> (Grice), <span class="t" lang="en">Face Work</span> (Goffman), <span class="t" lang="en">Politeness Theory</span> (Brown &amp; Levinson)</td></tr>
+  <tr><th>Question centrale</th><td>Comment comprend-on ce qui n'est pas dit, et comment évite-t-on de blesser l'autre en parlant ?</td></tr>
+</table></div>
+</section>
+
+<section id="essentiel">
+<h2>2. L'essentiel et l'examen</h2>
+<div class="key"><strong>Idée directrice :</strong> en conversation, nous supposons que l'autre <strong>coopère</strong> (Grice). Cela permet de comprendre des sous-entendus. Nous cherchons aussi à protéger la <span class="t" lang="en">face</span> de chacun (Goffman), ce qui explique les formes de politesse et les détours (Brown &amp; Levinson).</div>
+<div class="exam">
+<strong>Signaux pour l'examen (déductions : aucun n'est annoncé)</strong>
+<ul>
+  <li>La question de la diapo 7 : quelle maxime la réponse « <em lang="en">I'm vegetarian</em> » enfreint-elle ?</li>
+  <li>Les passages en gras : <span class="t" lang="en">positive face</span> (diapo 10), <span class="t" lang="en">negative face</span> « n'est pas le contraire » de la positive (diapo 11), <span class="t" lang="en">wrong face</span> et <span class="t" lang="en">face-threatening act</span> (diapo 12).</li>
+  <li>Le schéma des cinq stratégies (diapo 14).</li>
+</ul>
+</div>
+<p class="meta">Les diapos de la week 7 ne comportent pas d'encadrés rouges.</p>
+</section>
+
+<section id="contexte">
+<h2>3. Contexte et auteurs</h2>
+<p><em>Hors documents.</em> Après les modèles de compétence (week 1), les cultures et leurs dimensions (weeks 2 et 4) et le rôle du contexte (week 6), on descend au niveau de l'<strong>échange lui-même</strong> : c'est le domaine de la <span class="t" lang="en">pragmatics</span>, l'étude du sens en situation.</p>
+<div class="tbl"><table>
+  <tr><th>Auteur (hors documents)</th><th>Repères</th><th>Texte de référence</th></tr>
+  <tr><td><strong>Paul Grice</strong> (1913-1988)</td><td>Philosophe du langage britannique (Oxford, puis Berkeley)</td><td><em>Logic and Conversation</em> (1975), repris dans <em>Studies in the Way of Words</em> (1989)</td></tr>
+  <tr><td><strong>Erving Goffman</strong> (1922-1982)</td><td>Sociologue né au Canada, travaillant aux États-Unis ; étudie les interactions de tous les jours</td><td><em>On Face-Work</em> (1955), repris dans <em>Interaction Ritual</em> (1967)</td></tr>
+  <tr><td><strong>Penelope Brown</strong> et <strong>Stephen C. Levinson</strong></td><td>Linguistes et anthropologues ; prolongent Goffman</td><td><em>Politeness: Some Universals in Language Usage</em> (1978, livre en 1987)</td></tr>
+</table></div>
+</section>
+
+<section id="grice">
+<h2>4. Grice : le <span class="t" lang="en">Cooperative Principle</span></h2>
+<p>Pour Grice (1989), la personne qui parle et celle qui écoute partagent des <strong><span class="t" lang="en">general assumptions</span></strong> sur la façon d'interpréter un énoncé (<span class="t" lang="en">utterance</span>). Elles sont guidées par le <span class="t" lang="en">cooperative principle</span> (1989 : 26) : chacun est supposé apporter la contribution que l'échange demande à ce moment-là. Ce principe se décline en quatre <span class="t" lang="en">conversational maxims</span>.</p>
+
+<h3 id="maximes">4.1 Les quatre maximes</h3>
+<div class="tbl"><table>
+  <tr><th>Maxime</th><th>Consigne (diapo 3)</th><th>En français</th></tr>
+  <tr><td><span class="t" lang="en">maxim of quality</span></td><td lang="en">be non-spurious: speak the truth and be sincere</td><td>dire vrai, être sincère</td></tr>
+  <tr><td><span class="t" lang="en">maxim of quantity</span></td><td lang="en">don't say less than is required, don't say more</td><td>ni trop peu, ni trop</td></tr>
+  <tr><td><span class="t" lang="en">maxim of relevance</span></td><td lang="en">be relevant</td><td>rester dans le sujet</td></tr>
+  <tr><td><span class="t" lang="en">maxim of manner</span></td><td lang="en">be perspicuous, avoid ambiguity and obscurity</td><td>être clair, sans ambiguïté</td></tr>
+</table></div>
+<div class="note"><strong>À ne pas confondre :</strong> les maximes sont formulées à l'impératif, mais elles ne sont <strong>pas prescriptives</strong>. Elles <strong>décrivent</strong> ce que nous supposons quand nous interprétons un énoncé.</div>
+<h3>Jouer avec les maximes</h3>
+<p>Notre interlocuteur sait que nous faisons ces suppositions, et peut s'en servir à son avantage. Selon Kempson (2001 : 402), les maximes sont parfois <strong>ouvertement violées</strong> ; cette violation déclenche un raisonnement par lequel l'auditeur retrouve le sens voulu <strong>indirectement</strong>, et le principe de coopération apparaît alors rétabli.</p>
+<p class="meta">Hors documents : Grice appelle cette violation ouverte <span class="t" lang="en">flouting</span>.</p>
+
+<h3 id="implicatures">4.2 <span class="t" lang="en">Implicatures</span></h3>
+<p>Une <span class="t" lang="en">implicature</span> est un sens suggéré sans être dit.</p>
+<div class="tbl"><table>
+  <tr><th></th><th><span class="t" lang="en">Conventional implicature</span></th><th><span class="t" lang="en">Conversational implicature</span></th></tr>
+  <tr><th>Origine</th><td>Le sens conventionnel d'un mot (<span class="t" lang="en">conventionalized meaning</span>)</td><td>Le contexte</td></tr>
+  <tr><th>Contexte</th><td><span class="t" lang="en">independent of context</span></td><td><span class="t" lang="en">emerge from context</span></td></tr>
+  <tr><th>Maximes</th><td>Ne dépend pas de la situation</td><td>Peut être déclenchée en <strong>respectant ou en violant</strong> les maximes</td></tr>
+</table></div>
+<h4>Exemple d'implicature conventionnelle (diapo 6)</h4>
+<blockquote lang="en">« The Airbus A 340-300 is large but underpowered. »</blockquote>
+<ul>
+  <li><strong>Vérité (<span class="t" lang="en">quality</span>) :</strong> la phrase est vraie dans les mêmes conditions que « <em lang="en">large and underpowered</em> ».</li>
+  <li><strong>Implicature :</strong> le mot <span class="t" lang="en">but</span> ajoute une <strong>opposition</strong> (on attend d'un gros avion des moteurs très puissants). La diapo la rattache à la <span class="t" lang="en">quantity</span>.</li>
+  <li><strong>Pertinence (<span class="t" lang="en">relevance</span>) :</strong> que cette opposition soit généralisable ou non ne change rien à la vérité de la phrase.</li>
+  <li><strong>Manière (<span class="t" lang="en">manner</span>) :</strong> le sens de <em>but</em> n'est pas ambigu ; une autre lecture mènerait à une contradiction.</li>
+</ul>
+<h4>Exemple d'implicature conversationnelle (diapo 7)</h4>
+<blockquote lang="en">
+<strong>Flight attendant:</strong> « On today's flight there's a choice of beef or pasta with tomato sauce. Which would you like, madam? »<br>
+<strong>Passenger:</strong> « Eh, I'm vegetarian. »
+</blockquote>
+<ul>
+  <li><strong>Sens littéral :</strong> une information sur son régime alimentaire.</li>
+  <li><strong>Sens impliqué :</strong> le bœuf n'est pas une option ; c'est un refus.</li>
+  <li><strong>Maxime enfreinte :</strong> en apparence, la <span class="t" lang="en">relevance</span> : la question était « lequel ? » et la réponse ne choisit pas. La diapo laisse un blanc ; cette réponse est déduite de la phrase suivante, qui dit que la réponse doit tout de même être pertinente.</li>
+  <li>En supposant la coopération, le ou la <em>flight attendant</em> conclut : « <em lang="en">I don't want the beef</em> ».</li>
+</ul>
+</section>
+
+<section id="goffman">
+<h2>5. Goffman : <span class="t" lang="en">Face Work</span></h2>
+<h3>La <span class="t" lang="en">face</span></h3>
+<blockquote lang="en">« the positive social value a person effectively claims for himself by the line others assume he has taken during a particular contact » (Goffman, 1967)</blockquote>
+<p>La <span class="t" lang="en">face</span> ne montre pas forcément la personne telle qu'elle est, mais <strong>telle qu'elle voudrait être vue</strong> pour être acceptée et approuvée. La « ligne » que l'on joue dépend de variables comme la <span class="t" lang="en">hierarchy</span> et le type de relation. On peut donc montrer une face différente à des interlocuteurs différents.</p>
+<div class="grid">
+  <div class="card"><h4><span class="t" lang="en">Positive face</span></h4>L'image de soi positive et cohérente que l'on revendique, avec le désir qu'elle soit <strong>appréciée et approuvée</strong>. Le souhait que les autres partagent nos désirs et coopèrent. En bref : les comportements que l'on a parce qu'on veut être <strong>apprécié d'une personne précise pour une chose précise</strong>.</div>
+  <div class="card"><h4><span class="t" lang="en">Negative face</span></h4>La revendication de son <strong>territoire</strong>, de son domaine personnel, du droit de ne pas être dérangé : liberté d'action, absence de contrainte. Le besoin de ne pas être entravé par les autres. Ce n'est <strong>pas le contraire</strong> de la positive face : c'est le désir d'être <strong>indépendant</strong> dans ses actes.</div>
+</div>
+<h3><span class="t" lang="en">Wrong face</span> et <span class="t" lang="en">face-threatening act</span></h3>
+<ul>
+  <li>On est en <span class="t" lang="en">wrong face</span> quand la ligne que l'on joue ne correspond pas à la réalité de sa position sociale ou de sa relation avec l'interlocuteur.</li>
+  <li>Un <span class="t" lang="en">face-threatening act</span> (FTA) est un acte ou une parole qui ne peut pas être concilié avec nos <span class="t" lang="en">face wants</span>.</li>
+</ul>
+</section>
+
+<section id="politesse">
+<h2>6. Brown et Levinson : <span class="t" lang="en">Politeness Theory</span></h2>
+<p>Les FTA révèlent la <span class="t" lang="en">mutual vulnerability of face</span> : en menaçant la face de l'autre, on risque de <strong>perdre la sienne aussi</strong>. La personne qui parle doit donc mettre en balance trois désirs :</p>
+<ol>
+  <li>communiquer la menace (<span class="t" lang="en">the want to communicate the threat</span>) ;</li>
+  <li>être efficace ou aller vite (<span class="t" lang="en">to be efficient or urgent</span>) ;</li>
+  <li>préserver la face de l'interlocuteur (<span class="t" lang="en">to maintain our interactant's face</span>).</li>
+</ol>
+<h3 id="strategies">6.1 Les cinq stratégies</h3>
+<figure>
+<svg viewBox="0 0 680 270" role="img" aria-label="Arbre de décision des cinq stratégies face à un FTA">
+  <path class="ar" d="M20,150 L70,105 M20,150 L70,230 M150,105 L195,60 M150,105 L195,170 M280,60 L320,30 M280,60 L320,110 M460,110 L505,80 M460,110 L505,160"/>
+  <text x="74" y="109">do the FTA</text>
+  <text x="74" y="240">5. don't do the FTA</text>
+  <text x="199" y="64">on record</text>
+  <text x="199" y="180">4. off record</text>
+  <text x="325" y="28">1. without redressive action,</text>
+  <text x="325" y="45">baldly</text>
+  <text x="325" y="114">with redressive action</text>
+  <text x="510" y="82">2. positive politeness</text>
+  <text x="510" y="172">3. negative politeness</text>
+  <text class="s" x="20" y="264">De 1 à 5 : de la stratégie la plus directe à l'abstention.</text>
+</svg>
+<figcaption>D'après la diapo 14. <em lang="en">Baldly</em> : directement, sans enjoliver. <em lang="en">Redressive action</em> : geste qui répare ou adoucit la menace.</figcaption>
+</figure>
+<p class="meta">La diapo donne seulement le schéma. Les définitions ci-dessous suivent la théorie de Brown et Levinson, et les exemples en cabine sont inventés pour ce résumé (hors documents).</p>
+<div class="tbl"><table>
+  <tr><th>Stratégie</th><th>Principe</th><th>Exemple</th></tr>
+  <tr><td>1. <span class="t" lang="en">Bald on record</span></td><td>Dire directement, sans adoucir ; typique de l'urgence</td><td lang="en">“Sit down!”</td></tr>
+  <tr><td>2. <span class="t" lang="en">Positive politeness</span></td><td>Soigner la <strong>positive face</strong> : proximité, approbation, appartenance</td><td lang="en">“You've been so patient. Let's get that bag stowed together.”</td></tr>
+  <tr><td>3. <span class="t" lang="en">Negative politeness</span></td><td>Respecter la <strong>negative face</strong> : ne pas imposer, s'excuser, laisser le choix</td><td lang="en">“I'm sorry to bother you, could you possibly move your bag?”</td></tr>
+  <tr><td>4. <span class="t" lang="en">Off record</span></td><td>Suggérer indirectement, en laissant la possibilité de nier l'intention</td><td lang="en">“That bag is rather close to the emergency exit.”</td></tr>
+  <tr><td>5. <span class="t" lang="en">Don't do the FTA</span></td><td>Renoncer à l'acte menaçant</td><td>Ne rien dire</td></tr>
+</table></div>
+<div class="note"><strong>Lien avec Grice :</strong> la stratégie <span class="t" lang="en">off record</span> passe par une <span class="t" lang="en">conversational implicature</span> : on viole ouvertement une maxime et on laisse l'autre reconstruire le sens (hors documents).</div>
+</section>
+
+<section id="liens">
+<h2>7. Liens avec le cours et l'aviation</h2>
+<p><em>Hors documents : ces rapprochements ne figurent pas sur les diapos.</em></p>
+<ul>
+  <li><strong>Hall :</strong> les cultures <span class="t" lang="en">high-context</span> s'appuient davantage sur les implicatures et les stratégies <span class="t" lang="en">off record</span> ; les cultures <span class="t" lang="en">low-context</span> sur une formulation plus directe. La « face » recoupe le <span class="t" lang="en">face-saving</span> de la week 6.</li>
+  <li><strong>Radiotéléphonie :</strong> la <span class="t" lang="en">standard phraseology</span> vise exactement la qualité, la quantité, la pertinence et la clarté, et laisse peu de place aux sous-entendus.</li>
+  <li><strong>Sécurité :</strong> une politesse qui adoucit trop un message urgent peut le rendre ambigu, comme le « <em lang="en">we request priority</em> » du vol AV052 (week 6). C'est une illustration, pas une analyse de l'accident.</li>
+</ul>
+</section>
+
+<section id="revision">
+<h2>8. Questions de révision</h2>
+<details><summary lang="en">Which four maxims articulate the cooperative principle?</summary><p lang="en">Quality, quantity, relevance and manner.</p></details>
+<details><summary lang="en">Are the maxims prescriptive?</summary><p lang="en">No. They describe the assumptions we make about an utterance.</p></details>
+<details><summary lang="en">Conventional vs conversational implicature?</summary><p lang="en">Conventional: independent of context, conventionalized meaning. Conversational: emerges from context, may be triggered by following or violating the maxims.</p></details>
+<details><summary lang="en">“I'm vegetarian”: which maxim is violated?</summary><p lang="en">Apparently relevance; assuming cooperation, it means “I don't want the beef”.</p><p class="meta">Réponse déduite : la diapo laisse un blanc.</p></details>
+<details><summary lang="en">What is face?</summary><p lang="en">The positive social value a person claims for themselves: how they would like to be regarded by others.</p></details>
+<details><summary lang="en">Positive vs negative face?</summary><p lang="en">Positive: the wish to be liked and approved of. Negative: the wish to be unimpeded and independent. Negative is not the opposite of positive.</p></details>
+<details><summary lang="en">Which three wants must a speaker consider?</summary><p lang="en">Communicating the threat, being efficient or urgent, maintaining the interactant's face.</p></details>
+<details><summary lang="en">The five strategies?</summary><ol lang="en"><li>bald on record</li><li>positive politeness</li><li>negative politeness</li><li>off record</li><li>don't do the FTA</li></ol></details>
+</section>
+
+<section id="references">
+<h2>9. Références</h2>
+<p>Les diapos citent des auteurs et des années, sans bibliographie. Les titres complets sont ajoutés pour retrouver les textes (hors documents).</p>
+<div class="tbl"><table>
+  <tr><th>Cité sur les diapos</th><th>Texte correspondant</th></tr>
+  <tr><td>Grice (1989)</td><td><em>Studies in the Way of Words</em>, Harvard University Press</td></tr>
+  <tr><td>Kempson (2001 : 402)</td><td>Vraisemblablement son chapitre de pragmatique dans <em>The Handbook of Linguistics</em> (Blackwell)</td></tr>
+  <tr><td>Goffman (1967 : 306)</td><td><em>On Face-Work</em>, dans <em>Interaction Ritual</em></td></tr>
+  <tr><td>Brown &amp; Levinson (1989, 2009)</td><td><em>Politeness: Some Universals in Language Usage</em> (1987), Cambridge University Press</td></tr>
+</table></div>
+</section>
+
+<section id="notions">
+<h2>10. Notions clés (EN → FR)</h2>
+<div class="tbl"><table>
+  <tr><th>Terme à retenir</th><th>Sens en français</th></tr>
+  <tr><td><span class="t" lang="en">utterance</span></td><td>énoncé</td></tr>
+  <tr><td><span class="t" lang="en">cooperative principle</span></td><td>principe de coopération</td></tr>
+  <tr><td><span class="t" lang="en">maxim</span></td><td>maxime, règle de conversation supposée</td></tr>
+  <tr><td><span class="t" lang="en">spurious</span> / <span class="t" lang="en">perspicuous</span></td><td>faux / clair, transparent</td></tr>
+  <tr><td><span class="t" lang="en">implicature</span></td><td>sens suggéré sans être dit</td></tr>
+  <tr><td><span class="t" lang="en">face</span>, <span class="t" lang="en">face wants</span></td><td>image sociale de soi, et ce qu'on attend pour elle</td></tr>
+  <tr><td><span class="t" lang="en">face-threatening act (FTA)</span></td><td>acte qui menace la face</td></tr>
+  <tr><td><span class="t" lang="en">redressive action</span></td><td>geste qui répare ou adoucit</td></tr>
+  <tr><td><span class="t" lang="en">on record</span> / <span class="t" lang="en">off record</span></td><td>ouvertement / de façon indirecte, niable</td></tr>
+  <tr><td><span class="t" lang="en">reconcile</span></td><td>concilier</td></tr>
+</table></div>
+</section>
+
+<section id="remarques">
+<h2>11. Points de vigilance</h2>
+<div class="note"><ul>
+  <li><strong>Définitions de <span class="t" lang="en">positive / negative face</span> :</strong> les diapos 10 et 11 les placent sous Goffman, mais leur formulation est celle de <strong>Brown et Levinson</strong> (1987 : 61-62). Goffman est à l'origine de la notion de <span class="t" lang="en">face</span> ; la distinction positive / négative vient de Brown et Levinson. Suivez le cours à l'examen, en le sachant. <a href="https://en.wikipedia.org/wiki/Politeness_theory">Source</a></li>
+  <li><strong>Années :</strong> les diapos citent Brown et Levinson (1989, 2009) ; le livre de référence date de 1987.</li>
+  <li><strong>Page de Goffman :</strong> « 1967 : 306 » renvoie sans doute à une réédition dans un recueil ; dans <em>Interaction Ritual</em>, l'essai commence page 5.</li>
+  <li><strong>Diapo 7 :</strong> « <em>makes same</em> » se lit « <em>makes sense</em> » ; c'est la personne qui écoute, et non « <em>the speaker</em> », qui suppose la pertinence.</li>
+</ul></div>
+</section>
+
+</main>
+</div>
+<script>
+(function () {
+  var toc = document.querySelector("details.toc");
+  if (!toc) return;
+  toc.open = matchMedia("(min-width: 901px)").matches;
+  toc.addEventListener("click", function (e) {
+    if (e.target.tagName === "A" && !matchMedia("(min-width: 901px)").matches) toc.open = false;
+  });
+})();
+</script>
+</body>
+</html>
